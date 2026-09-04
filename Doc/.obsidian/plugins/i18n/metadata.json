@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 2,
+  "sources": {
+    "tet30WkWhg-VxpuH42WzrsevrFNAiwPR": {
+      "id": "tet30WkWhg-VxpuH42WzrsevrFNAiwPR",
+      "plugin": "obsidian42-brat",
+      "title": "BRAT",
+      "type": "plugin",
+      "origin": "cloud",
+      "isActive": false,
+      "checksum": "f14dbec548c453cee4a759c6a02f92862dc3e173294ce5cd9c62cd7a3ee6acb5",
+      "cloud": {
+        "owner": "ljded",
+        "repo": "obsidian-i18n-resources",
+        "hash": "4ce076474ce076474ce076474ce07647"
+      },
+      "updatedAt": 1784883198562,
+      "createdAt": 1784883198562
+    },
+    "u78_0UoRer-96jCF9MPlb6ZLkbwohuP5": {
+      "id": "u78_0UoRer-96jCF9MPlb6ZLkbwohuP5",
+      "plugin": "agent-client",
+      "title": "Agent Client",
+      "type": "plugin",
+      "origin": "cloud",
+      "isActive": false,
+      "checksum": "fdfb0ec7cde11d3b58b3edcc4fd47bf460e395d61a2a7253509704b5519a9d3f",
+      "cloud": {
+        "owner": "sicamocisk",
+        "repo": "obsidian_i18n",
+        "hash": "767b37b7767b37b7767b37b7767b37b7"
+      },
+      "updatedAt": 1784883516951,
+      "createdAt": 1784883324861
+    },
+    "uUxK42mTw_-Y-DGnaKqqQpeO_CMaFle_": {
+      "id": "uUxK42mTw_-Y-DGnaKqqQpeO_CMaFle_",
+      "plugin": "mermaid-zoom",
+      "title": "Mermaid Zoom",
+      "type": "plugin",
+      "origin": "cloud",
+      "isActive": false,
+      "checksum": "cbf20681c2c102d534a2b304f3aff428240e2a36a9b5ddb8bb800a48aa961f75",
+      "cloud": {
+        "owner": "yunrr",
+        "repo": "obsidian-translations",
+        "hash": "32b82e3e32b82e3e32b82e3e32b82e3e"
+      },
+      "updatedAt": 1784883780771,
+      "createdAt": 1784883333011
+    },
+    "nGOmq0XoqCLrri5bKG9UEzeDQf1yCbZ4": {
+      "id": "nGOmq0XoqCLrri5bKG9UEzeDQf1yCbZ4",
+      "plugin": "project-manager",
+      "title": "Project Manager",
+      "type": "plugin",
+      "origin": "cloud",
+      "isActive": false,
+      "checksum": "bb8bab0ec4df477f8020fb0d7bce8588be8de26f68444b2c5582bf9a02d44d51",
+      "cloud": {
+        "owner": "sicamocisk",
+        "repo": "obsidian_i18n",
+        "hash": "1fc2ede41fc2ede41fc2ede41fc2ede4"
+      },
+      "updatedAt": 1784883551973,
+      "createdAt": 1784883341791
+    },
+    "QdY78dYUtkM3cTazJiZLRfNVfQZWkx_W": {
+      "id": "QdY78dYUtkM3cTazJiZLRfNVfQZWkx_W",
+      "plugin": "task-gantt",
+      "title": "Task Gantt",
+      "type": "plugin",
+      "origin": "cloud",
+      "isActive": false,
+      "checksum": "568c6f8d723ce6a711eb13832fe2364dd3674fc24aa4b438b7d43f391c9f39f6",
+      "cloud": {
+        "owner": "sicamocisk",
+        "repo": "obsidian_i18n",
+        "hash": "7d67fd2e7d67fd2e7d67fd2e7d67fd2e"
+      },
+      "updatedAt": 1784883563753,
+      "createdAt": 1784883345812
+    },
+    "eJWU_8kForA3wZ3x4DguX1DG4Ptppjj4": {
+      "id": "eJWU_8kForA3wZ3x4DguX1DG4Ptppjj4",
+      "plugin": "obsidian42-brat",
+      "title": "BRAT",
+      "type": "plugin",
+      "origin": "cloud",
+      "isActive": false,
+      "checksum": "1230fd5f1de55a3af9075ceea551d8f0d9036a564ed068a5ee72e1e697f426b7",
+      "cloud": {
+        "owner": "sicamocisk",
+        "repo": "obsidian_i18n",
+        "hash": "7dadc88c7dadc88c7dadc88c7dadc88c"
+      },
+      "updatedAt": 1784883542485,
+      "createdAt": 1784883355915
+    },
+    "rQIUE_ZJszHbuWAdUaK_HK_VSct38It8": {
+      "id": "rQIUE_ZJszHbuWAdUaK_HK_VSct38It8",
+      "plugin": "runalone-project-manager",
+      "title": "Runalone Project Manager",
+      "type": "plugin",
+      "origin": "cloud",
+      "isActive": false,
+      "checksum": "91f04e418506bc49443434219835ba87996f998063713bce2eea077e17307ec1",
+      "cloud": {
+        "owner": "yunrr",
+        "repo": "obsidian-translations",
+        "hash": "7d4af83c7d4af83c7d4af83c7d4af83c"
+      },
+      "updatedAt": 1784883930187,
+      "createdAt": 1784883930187
+    },
+    "Bsbxk0iTF-6HyXBOZoa93z3JE4EnwUhV": {
+      "id": "Bsbxk0iTF-6HyXBOZoa93z3JE4EnwUhV",
+      "plugin": "project-manager",
+      "title": "Project Manager",
+      "type": "plugin",
+      "origin": "local",
+      "isActive": true,
+      "checksum": "4e122cf9ff6f7acf3589ba92a48a41aec7fdde0fe8e34b51d77037f21e8e7171",
+      "updatedAt": 1784883971113,
+      "createdAt": 1784883971112
+    }
+  }
+}

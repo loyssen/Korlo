@@ -1,0 +1,43 @@
+{
+  "supportExtensions": [
+    "js",
+    "csharp",
+    "cs",
+    "mjs",
+    "json",
+    "python",
+    "py",
+    "bat",
+    "powershell",
+    "json5"
+  ],
+  "lightTheme": "tango",
+  "darkTheme": "monokai",
+  "keyboard": "vscode",
+  "showLineNumbers": true,
+  "fontSize": 21,
+  "fontFamily": [
+    "Consolas",
+    "Courier New",
+    "monospace"
+  ],
+  "tabSize": 4,
+  "snippetsManager": {
+    "location": true,
+    "icon": "activity"
+  },
+  "showPrintMargin": true,
+  "showInvisibles": false,
+  "displayIndentGuides": true,
+  "showFoldWidgets": true,
+  "embedMaxHeight": 500,
+  "wrap": true,
+  "minimap": {
+    "enabled": true,
+    "mode": "always"
+  },
+  "remoteEmbed": {
+    "enabled": false
+  },
+  "useLocalAce": true
+}

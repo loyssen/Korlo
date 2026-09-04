@@ -1,0 +1,8 @@
+{
+  "id": "data-pipeline-launcher",
+  "name": "通用按钮启动器",
+  "version": "2.0.0",
+  "minAppVersion": "1.0.0",
+  "description": "侧边栏可配置按钮：运行命令或 bat/python/powershell 脚本（设置中添加）",
+  "isDesktopOnly": true
+}

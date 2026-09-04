@@ -1,0 +1,22 @@
+{
+  "buttons": [
+    {
+      "id": "start",
+      "name": "启动数据管线服务器",
+      "icon": "play",
+      "type": "script_py",
+      "runner": "uv",
+      "path": "GameData/tools/Program/server.py",
+      "cwd": ""
+    },
+    {
+      "id": "stop",
+      "name": "停止数据管线服务器",
+      "icon": "square",
+      "type": "custom",
+      "program": "curl",
+      "args": "-s --noproxy * -X POST http://127.0.0.1:8712/shutdown",
+      "cwd": ""
+    }
+  ]
+}

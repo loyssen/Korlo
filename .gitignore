@@ -1,0 +1,25 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# .NET
+bin/
+obj/
+*.user
+*.userosscache
+*.suo
+.idea/
+.vs/
+TestResults/
+
+# Rust（Native 算法层）
+target/
+
+# Obsidian 工作区噪音（插件与配置本体保留入库）
+Doc/.obsidian/workspace.json
+Doc/.obsidian/workspace-mobile.json
+Doc/.trash/
+
+# 系统
+.DS_Store
+Thumbs.db

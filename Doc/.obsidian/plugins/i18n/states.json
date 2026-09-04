@@ -1,0 +1,17 @@
+{
+    "plugins": {
+        "obsidian42-brat": {
+            "id": "obsidian42-brat",
+            "isApplied": true,
+            "pluginVersion": "2.2.0",
+            "translationVersion": "1.0.0"
+        },
+        "task-gantt": {
+            "id": "task-gantt",
+            "isApplied": true,
+            "pluginVersion": "2.5.5",
+            "translationVersion": "1.0.1"
+        }
+    },
+    "themes": {}
+}

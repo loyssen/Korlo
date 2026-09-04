@@ -1,0 +1,80 @@
+{
+  "source_dir": "../DuoWei",
+  "class_map_file": "类名映射.duowei",
+  "detail_tables": [
+    {
+      "class": "EventListener",
+      "fields": [
+        "propertyPath",
+        "compareValue",
+        "op",
+        "isOr",
+        "listenEvent"
+      ],
+      "comment": "用途：事件触发后，拿事件携带的属性做比较",
+      "compare": {
+        "struct": "PropertyCompare",
+        "member": "compare",
+        "columns": [
+          "propertyPath",
+          "op",
+          "compareValue"
+        ],
+        "string_columns": [
+          "compareValue"
+        ]
+      }
+    },
+    {
+      "class": "DataCondition",
+      "fields": [
+        "propertyPath",
+        "compareValue",
+        "op",
+        "isOr"
+      ],
+      "comment": "用途：拿数据模块中注册的数据做比较",
+      "compare": {
+        "struct": "PropertyCompare",
+        "member": "compare",
+        "columns": [
+          "propertyPath",
+          "op",
+          "compareValue"
+        ],
+        "string_columns": [
+          "compareValue"
+        ]
+      }
+    }
+  ],
+  "record_struct_tables": [
+    {
+      "table": "游戏事件",
+      "name_field": "路径",
+      "skip_fields": [
+        "名称"
+      ]
+    },
+    {
+      "table": "游戏数据",
+      "name_field": "数据路径",
+      "skip_fields": [
+        "名称"
+      ],
+      "emit": "class",
+      "base_class": "AbstractData"
+    }
+  ],
+  "output": {
+    "json": "../Export",
+    "cs": {
+      "core": "../Export/Generated/Core",
+      "enum": "../Export/Generated/Enum",
+      "event": "../Export/Generated/Event",
+      "actor_data": "../Export/Generated/Actor/Data",
+      "data": "../Export/Generated/Data"
+    }
+  },
+  "namespace": "KFramwork"
+}

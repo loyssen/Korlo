@@ -1,0 +1,4057 @@
+{
+  "showSaveStatus": true,
+  "duoweiImageCellDisplay": "image",
+  "attachmentFolderPath": "",
+  "duoweiNewTableFolder": "多维表格",
+  "duoweiNoteRealtimeSyncDefault": true,
+  "duoweiCreateNoteOnNewRecordDefault": true,
+  "duoweiBackupFolderPath": "",
+  "duoweiAutoBackupEnabled": true,
+  "duoweiAutoBackupIntervalMinutes": 10,
+  "duoweiAutoBackupRetention": 12,
+  "operationLogPersistenceEnabled": true,
+  "operationLogRetention": 500,
+  "feishuDefaultFolderToken": "",
+  "notionDefaultParentPage": "",
+  "feishuOAuthRedirectUri": "http://localhost:17654/oauth/callback",
+  "automationWebhookCredentials": [],
+  "microsoftTodoClientId": "1bc7fd64-8ff3-4a8b-94fe-65039ebee76c",
+  "microsoftTodoTenant": "common",
+  "microsoftTodoCalendarSyncEnabled": false,
+  "microsoftTodoAccessToken": "",
+  "microsoftTodoRefreshToken": "",
+  "microsoftTodoTokenExpiresAt": 0,
+  "googleClientId": "167261226329-edj6louks96bprao3a8tocarpo7k8pll.apps.googleusercontent.com",
+  "googleClientSecret": "",
+  "googleAccessToken": "",
+  "googleRefreshToken": "",
+  "googleTokenExpiresAt": 0,
+  "aiBaseUrl": "https://opencode.ai/zen/go/v1",
+  "aiApiKey": "sk-xXPBnQAkEpJeKQlgeij3rqWosdvEZ5JpC9HQ7Uf1HzBHcD3JGKQuL653MUYsKkj6",
+  "aiModel": "mimo-v2.5-pro",
+  "aiConcurrency": 4,
+  "favTablePath": "多维表格/收藏夹.duowei",
+  "favBilibiliCookie": "",
+  "favZhihuCookie": "",
+  "favXhsCookie": "",
+  "favXhsUserId": "",
+  "favContentFolder": "多维表格/收藏内容",
+  "favClipBatchLimit": 20,
+  "favXhsFetchComments": false,
+  "favXhsIncrementalScrolls": 15,
+  "favXhsFullScrolls": 120,
+  "showFavoriteSyncCommands": true,
+  "showExternalServiceCommands": true,
+  "operationLog": [
+    {
+      "id": "op_mtmrzuif_hcea5uy",
+      "at": "2026-09-04T09:52:55.863Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/鱼种.自动备份.2026-09-04T09-52-55-856Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmrztb9_scpvkzb",
+      "at": "2026-09-04T09:52:54.309Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmrz7pc_meb8wg7",
+      "at": "2026-09-04T09:52:26.304Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/鱼种.自动备份.2026-09-04T09-52-26-292Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmrz7cr_sikbpy3",
+      "at": "2026-09-04T09:52:25.851Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmrmj1e_4lndo78",
+      "at": "2026-09-04T09:42:34.466Z",
+      "type": "edit",
+      "label": "删除列",
+      "detail": "删除 1 列",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmrlhyn_u3tw8vn",
+      "at": "2026-09-04T09:41:46.415Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/关卡.自动备份.2026-09-04T09-41-46-360Z.duoweibak，已清理 1 个旧自动备份",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmrlgde_xmop69b",
+      "at": "2026-09-04T09:41:44.354Z",
+      "type": "edit",
+      "label": "新增字段",
+      "detail": "新增 1 列",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmr33th_d6ekz5k",
+      "at": "2026-09-04T09:27:28.277Z",
+      "type": "edit",
+      "label": "粘贴",
+      "detail": "修改 39 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmr30r7_hkjjxi0",
+      "at": "2026-09-04T09:27:24.307Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmr2waq_8kyvcoo",
+      "at": "2026-09-04T09:27:18.530Z",
+      "type": "edit",
+      "label": "设置数字格式",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmr2rnp_y0pbm0f",
+      "at": "2026-09-04T09:27:12.517Z",
+      "type": "edit",
+      "label": "移动列",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmr2pv9_jlmadti",
+      "at": "2026-09-04T09:27:10.197Z",
+      "type": "edit",
+      "label": "新增字段",
+      "detail": "新增 1 列",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmr1u36_a3f33cy",
+      "at": "2026-09-04T09:26:29.010Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmqzqrh_6q75wjg",
+      "at": "2026-09-04T09:24:51.389Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/关卡.自动备份.2026-09-04T09-24-51-350Z.duoweibak，已清理 1 个旧自动备份",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmqzosj_1h08lks",
+      "at": "2026-09-04T09:24:48.835Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmqj10d_jhzai4d",
+      "at": "2026-09-04T09:11:51.517Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/关卡.自动备份.2026-09-04T09-11-51-491Z.duoweibak，已清理 1 个旧自动备份",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmqilv4_fum2r0q",
+      "at": "2026-09-04T09:11:31.888Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmqdvxp_ufl9vbw",
+      "at": "2026-09-04T09:07:51.661Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/关卡.自动备份.2026-09-04T09-07-51-597Z.duoweibak，已清理 1 个旧自动备份",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmqducb_mx1v6wo",
+      "at": "2026-09-04T09:07:49.595Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmpnov5_22t5vdq",
+      "at": "2026-09-04T08:47:29.441Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/游戏数据.自动备份.2026-09-04T08-47-29-432Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmpnnb4_rvmvqkh",
+      "at": "2026-09-04T08:47:27.424Z",
+      "type": "edit",
+      "label": "删除视图",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmpief3_716ygdb",
+      "at": "2026-09-04T08:43:22.623Z",
+      "type": "edit",
+      "label": "限制为单条关联",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmpi71t_ksrs9ei",
+      "at": "2026-09-04T08:43:13.073Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/事件条件.自动备份.2026-09-04T08-43-13-064Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmpi5hs_8ts4fbb",
+      "at": "2026-09-04T08:43:11.056Z",
+      "type": "edit",
+      "label": "限制为单条关联",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmpad4n_8ron0ce",
+      "at": "2026-09-04T08:37:07.703Z",
+      "type": "edit",
+      "label": "删除列",
+      "detail": "删除 1 列",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmpab6o_fy8ti39",
+      "at": "2026-09-04T08:37:05.184Z",
+      "type": "edit",
+      "label": "删除列",
+      "detail": "删除 1 列",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmpa8lr_qs0xi5t",
+      "at": "2026-09-04T08:37:01.839Z",
+      "type": "edit",
+      "label": "删除列",
+      "detail": "删除 1 列",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmpa8es_5gp3zni",
+      "at": "2026-09-04T08:37:01.588Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/关卡.自动备份.2026-09-04T08-37-01-563Z.duoweibak，已清理 1 个旧自动备份",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmpa6uh_w5hu84z",
+      "at": "2026-09-04T08:36:59.561Z",
+      "type": "edit",
+      "label": "删除列",
+      "detail": "删除 1 列",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmp82gm_zwii8u3",
+      "at": "2026-09-04T08:35:20.566Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/关卡.自动备份.2026-09-04T08-35-20-540Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmp5jic_pi4c8xq",
+      "at": "2026-09-04T08:33:22.692Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/关卡.自动备份.2026-09-04T08-33-22-671Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmp5hy4_j67k9qe",
+      "at": "2026-09-04T08:33:20.668Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmooftz_wpk55go",
+      "at": "2026-09-04T08:20:04.775Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmoobdz_758o3kl",
+      "at": "2026-09-04T08:19:59.015Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmonybb_ec5ji8o",
+      "at": "2026-09-04T08:19:42.071Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmonvrb_fbloj9c",
+      "at": "2026-09-04T08:19:38.759Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmont88_3offnve",
+      "at": "2026-09-04T08:19:35.480Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmonpls_a5m7bw3",
+      "at": "2026-09-04T08:19:30.784Z",
+      "type": "edit",
+      "label": "设置关联目标表格",
+      "detail": "修改 3 行 3 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmon3vk_5qhutvz",
+      "at": "2026-09-04T08:19:02.624Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmon1se_xhe4th8",
+      "at": "2026-09-04T08:18:59.918Z",
+      "type": "edit",
+      "label": "更新单选",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmomzvb_4zqecyl",
+      "at": "2026-09-04T08:18:57.431Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmomnwv_y43qeqv",
+      "at": "2026-09-04T08:18:41.935Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmomel2_5uxe5bz",
+      "at": "2026-09-04T08:18:29.846Z",
+      "type": "edit",
+      "label": "更新单选",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmombpy_h8g4qyk",
+      "at": "2026-09-04T08:18:26.134Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmom0d3_vwrf7jz",
+      "at": "2026-09-04T08:18:11.415Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmolpb2_rcct1jo",
+      "at": "2026-09-04T08:17:57.086Z",
+      "type": "edit",
+      "label": "新增行",
+      "detail": "新增 1 行",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmolnoc_kih2gdc",
+      "at": "2026-09-04T08:17:54.972Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmolfpi_vzvgnak",
+      "at": "2026-09-04T08:17:44.646Z",
+      "type": "edit",
+      "label": "新增行",
+      "detail": "新增 1 行",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmol0nm_9e4xeva",
+      "at": "2026-09-04T08:17:25.138Z",
+      "type": "undo",
+      "label": "撤销",
+      "detail": "设置关联目标表格",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmoks3l_2bicovi",
+      "at": "2026-09-04T08:17:14.049Z",
+      "type": "edit",
+      "label": "设置关联目标表格",
+      "detail": "修改 3 行 3 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmohtru_ms96s0j",
+      "at": "2026-09-04T08:14:56.250Z",
+      "type": "edit",
+      "label": "设置数字格式",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmohpeb_1i5fcgt",
+      "at": "2026-09-04T08:14:50.579Z",
+      "type": "edit",
+      "label": "设置数字格式",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmohfa5_c1v2ruv",
+      "at": "2026-09-04T08:14:37.469Z",
+      "type": "edit",
+      "label": "设置数字格式",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmogzy4_kq4bt0x",
+      "at": "2026-09-04T08:14:17.596Z",
+      "type": "edit",
+      "label": "设置数字格式",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmogtuz_rni559v",
+      "at": "2026-09-04T08:14:09.707Z",
+      "type": "edit",
+      "label": "设置数字格式",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmogkx7_65rmh1u",
+      "at": "2026-09-04T08:13:58.123Z",
+      "type": "edit",
+      "label": "设置数字格式",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmogf9o_7r877bq",
+      "at": "2026-09-04T08:13:50.796Z",
+      "type": "edit",
+      "label": "设置数字格式",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmoc4wh_br8tx66",
+      "at": "2026-09-04T08:10:30.737Z",
+      "type": "edit",
+      "label": "新增选项",
+      "detail": "修改 1 行 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmobtpv_taae4bc",
+      "at": "2026-09-04T08:10:16.243Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/阵型.自动备份.2026-09-04T08-10-16-225Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmn19h9_kyi9d2o",
+      "at": "2026-09-04T07:34:03.837Z",
+      "type": "edit",
+      "label": "删除列",
+      "detail": "删除 1 列",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmn0km6_jbfi9mu",
+      "at": "2026-09-04T07:33:31.614Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmn0fz0_wmzro1x",
+      "at": "2026-09-04T07:33:25.596Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/事件条件.自动备份.2026-09-04T07-33-25-591Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmn0esf_0ufpg1u",
+      "at": "2026-09-04T07:33:24.063Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmmfiuu_tt38oip",
+      "at": "2026-09-04T07:17:09.558Z",
+      "type": "edit",
+      "label": "设置数字格式",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmmemh1_hryaoa5",
+      "at": "2026-09-04T07:16:27.589Z",
+      "type": "edit",
+      "label": "重命名选项",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmmdnx4_lxjp8be",
+      "at": "2026-09-04T07:15:42.808Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/事件监听.自动备份.2026-09-04T07-15-42-792Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmmawzu_1uisrv6",
+      "at": "2026-09-04T07:13:34.602Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmmarb1_pjflerc",
+      "at": "2026-09-04T07:13:27.229Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/事件监听.自动备份.2026-09-04T07-13-27-222Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmmapqu_ctjyfl4",
+      "at": "2026-09-04T07:13:25.206Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmm1k4z_dq7wbbu",
+      "at": "2026-09-04T07:06:18.035Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/TImeline.自动备份.2026-09-04T07-06-18-006Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmm0it2_7l7s7cc",
+      "at": "2026-09-04T07:05:29.654Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/群阵.自动备份.2026-09-04T07-05-29-590Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmlou46_pqufrcl",
+      "at": "2026-09-04T06:56:24.438Z",
+      "type": "edit",
+      "label": "粘贴",
+      "detail": "修改 1219 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmlorkp_cwdcufc",
+      "at": "2026-09-04T06:56:21.145Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmlol7r_idh31de",
+      "at": "2026-09-04T06:56:12.903Z",
+      "type": "edit",
+      "label": "移动列",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmlofq1_jmd6y20",
+      "at": "2026-09-04T06:56:05.785Z",
+      "type": "edit",
+      "label": "移动列",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmloa9b_blm2wi0",
+      "at": "2026-09-04T06:55:58.703Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/群阵.自动备份.2026-09-04T06-55-58-599Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmlo8mp_x7toins",
+      "at": "2026-09-04T06:55:56.593Z",
+      "type": "edit",
+      "label": "新增字段",
+      "detail": "新增 1 列",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmllk74_zwxgg96",
+      "at": "2026-09-04T06:53:51.616Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmlkkvs_ud4b78x",
+      "at": "2026-09-04T06:53:05.848Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmlkhf1_8oiddvw",
+      "at": "2026-09-04T06:53:01.357Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmljnj7_qbtvsuv",
+      "at": "2026-09-04T06:52:22.627Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmlhc46_erruz42",
+      "at": "2026-09-04T06:50:34.518Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmlc10x_2n3u8wi",
+      "at": "2026-09-04T06:46:26.865Z",
+      "type": "edit",
+      "label": "清空单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmlbkyt_ssmekpj",
+      "at": "2026-09-04T06:46:06.053Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmlbi9v_zlesvob",
+      "at": "2026-09-04T06:46:02.563Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmlbezx_orygj0k",
+      "at": "2026-09-04T06:45:58.317Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmlb6ny_bewnjc3",
+      "at": "2026-09-04T06:45:47.518Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmlaxfz_rufbgwk",
+      "at": "2026-09-04T06:45:35.567Z",
+      "type": "edit",
+      "label": "设置关联目标表格",
+      "detail": "修改 4 行 4 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmlavvy_6912q99",
+      "at": "2026-09-04T06:45:33.550Z",
+      "type": "edit",
+      "label": "修改字段类型",
+      "detail": "修改 4 行 4 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmlaubc_pgo66lb",
+      "at": "2026-09-04T06:45:31.512Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/关卡.自动备份.2026-09-04T06-45-31-486Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmlasr0_vzzcx1g",
+      "at": "2026-09-04T06:45:29.484Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtml5t4f_vedhvyi",
+      "at": "2026-09-04T06:41:36.687Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtml4ium_9g8mi3q",
+      "at": "2026-09-04T06:40:36.718Z",
+      "type": "edit",
+      "label": "限制为单条关联",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtml44qq_e6fd3b4",
+      "at": "2026-09-04T06:40:18.434Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/游戏事件.自动备份.2026-09-04T06-40-18-401Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkzeob_j90wc2f",
+      "at": "2026-09-04T06:36:38.027Z",
+      "type": "edit",
+      "label": "删除视图",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkzcq3_q9agh7k",
+      "at": "2026-09-04T06:36:35.499Z",
+      "type": "edit",
+      "label": "删除视图",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkz9ub_1sr0hl1",
+      "at": "2026-09-04T06:36:31.763Z",
+      "type": "edit",
+      "label": "删除视图",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkyxrm_usdcbmk",
+      "at": "2026-09-04T06:36:16.114Z",
+      "type": "edit",
+      "label": "更新单选",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkysqy_5f7sp22",
+      "at": "2026-09-04T06:36:09.610Z",
+      "type": "edit",
+      "label": "更新单选",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkxtcn_x3pib2e",
+      "at": "2026-09-04T06:35:23.735Z",
+      "type": "edit",
+      "label": "重命名选项",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkxma2_z4szdma",
+      "at": "2026-09-04T06:35:14.570Z",
+      "type": "edit",
+      "label": "更新单选",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkxj26_3s1wtoj",
+      "at": "2026-09-04T06:35:10.398Z",
+      "type": "edit",
+      "label": "新增选项",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkx51f_9zxglhi",
+      "at": "2026-09-04T06:34:52.227Z",
+      "type": "edit",
+      "label": "更新单选",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkwqo3_9nbo5xm",
+      "at": "2026-09-04T06:34:33.603Z",
+      "type": "edit",
+      "label": "更新单选",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkwnxv_iwkjt9a",
+      "at": "2026-09-04T06:34:30.067Z",
+      "type": "edit",
+      "label": "更新单选",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkwk16_uaf6cyd",
+      "at": "2026-09-04T06:34:25.002Z",
+      "type": "edit",
+      "label": "更新单选",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkwfyr_fxzin6l",
+      "at": "2026-09-04T06:34:19.731Z",
+      "type": "edit",
+      "label": "更新单选",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkwcb6_c1azkf9",
+      "at": "2026-09-04T06:34:14.994Z",
+      "type": "edit",
+      "label": "更新单选",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkw5sf_jqwl0fo",
+      "at": "2026-09-04T06:34:06.543Z",
+      "type": "edit",
+      "label": "新增选项",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkw1vp_c4mosoj",
+      "at": "2026-09-04T06:34:01.477Z",
+      "type": "edit",
+      "label": "新增选项",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkvx0e_8e3mrhr",
+      "at": "2026-09-04T06:33:55.166Z",
+      "type": "edit",
+      "label": "新增选项",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkvtdy_yh8tpua",
+      "at": "2026-09-04T06:33:50.470Z",
+      "type": "edit",
+      "label": "新增选项",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkvjn1_sw4mibc",
+      "at": "2026-09-04T06:33:37.837Z",
+      "type": "edit",
+      "label": "新增选项",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkvchg_g7it32y",
+      "at": "2026-09-04T06:33:28.565Z",
+      "type": "edit",
+      "label": "修改字段类型",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkv07c_mk8zm08",
+      "at": "2026-09-04T06:33:12.648Z",
+      "type": "edit",
+      "label": "新增字段",
+      "detail": "新增 1 列",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkumm3_f30ve5o",
+      "at": "2026-09-04T06:32:55.035Z",
+      "type": "edit",
+      "label": "粘贴",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkul8z_bwubkmo",
+      "at": "2026-09-04T06:32:53.267Z",
+      "type": "edit",
+      "label": "更新单选",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkuhya_xyyn60g",
+      "at": "2026-09-04T06:32:48.994Z",
+      "type": "edit",
+      "label": "更新单选",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkue10_qu8z10i",
+      "at": "2026-09-04T06:32:43.908Z",
+      "type": "edit",
+      "label": "新增选项",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmku4li_w6l11hc",
+      "at": "2026-09-04T06:32:31.686Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmktu72_u5q56ct",
+      "at": "2026-09-04T06:32:18.206Z",
+      "type": "edit",
+      "label": "粘贴",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkttm1_blv3gtg",
+      "at": "2026-09-04T06:32:17.449Z",
+      "type": "edit",
+      "label": "粘贴",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmktq9n_umypyg1",
+      "at": "2026-09-04T06:32:13.115Z",
+      "type": "edit",
+      "label": "粘贴",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkto3m_d4jc4s4",
+      "at": "2026-09-04T06:32:10.306Z",
+      "type": "edit",
+      "label": "更新单选",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmktks4_une997q",
+      "at": "2026-09-04T06:32:06.004Z",
+      "type": "edit",
+      "label": "粘贴",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmktfuc_v37cz8c",
+      "at": "2026-09-04T06:31:59.604Z",
+      "type": "edit",
+      "label": "粘贴",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmktdpy_mlcgbzf",
+      "at": "2026-09-04T06:31:56.854Z",
+      "type": "edit",
+      "label": "粘贴",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmktd6o_b59s66s",
+      "at": "2026-09-04T06:31:56.160Z",
+      "type": "edit",
+      "label": "粘贴",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmktcp1_ofvrjpl",
+      "at": "2026-09-04T06:31:55.525Z",
+      "type": "edit",
+      "label": "粘贴",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkt9h7_f7nbxf9",
+      "at": "2026-09-04T06:31:51.355Z",
+      "type": "edit",
+      "label": "粘贴",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkt8hf_rbusx0a",
+      "at": "2026-09-04T06:31:50.067Z",
+      "type": "edit",
+      "label": "粘贴",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkt7lz_on7py50",
+      "at": "2026-09-04T06:31:48.935Z",
+      "type": "edit",
+      "label": "粘贴",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkt5n0_ga6q6pz",
+      "at": "2026-09-04T06:31:46.380Z",
+      "type": "edit",
+      "label": "粘贴",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkt4ot_n46r6w4",
+      "at": "2026-09-04T06:31:45.149Z",
+      "type": "edit",
+      "label": "粘贴",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkt3kh_ktc9qmd",
+      "at": "2026-09-04T06:31:43.697Z",
+      "type": "edit",
+      "label": "粘贴",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkt36f_56ykakr",
+      "at": "2026-09-04T06:31:43.191Z",
+      "type": "edit",
+      "label": "粘贴",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmksyqx_lrsjkwb",
+      "at": "2026-09-04T06:31:37.449Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmks8cn_wb7bnm1",
+      "at": "2026-09-04T06:31:03.239Z",
+      "type": "edit",
+      "label": "粘贴",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkrylm_z2yr811",
+      "at": "2026-09-04T06:30:50.602Z",
+      "type": "edit",
+      "label": "更新单选",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkrw9h_p61gcls",
+      "at": "2026-09-04T06:30:47.573Z",
+      "type": "edit",
+      "label": "粘贴",
+      "detail": "修改 12 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkrtqj_qpw1k0w",
+      "at": "2026-09-04T06:30:44.299Z",
+      "type": "edit",
+      "label": "更新单选",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkrq5d_s142k6c",
+      "at": "2026-09-04T06:30:39.649Z",
+      "type": "edit",
+      "label": "新增选项",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkrhvo_3f1geq2",
+      "at": "2026-09-04T06:30:28.932Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkr3o3_y4mhgq9",
+      "at": "2026-09-04T06:30:10.515Z",
+      "type": "edit",
+      "label": "新增选项",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkqdu3_0urib9k",
+      "at": "2026-09-04T06:29:37.035Z",
+      "type": "edit",
+      "label": "新增选项",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkq842_5qutiu8",
+      "at": "2026-09-04T06:29:29.618Z",
+      "type": "edit",
+      "label": "新增选项",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkpy0r_a8l4bi0",
+      "at": "2026-09-04T06:29:16.539Z",
+      "type": "edit",
+      "label": "新增选项",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkp8sz_0sp6anr",
+      "at": "2026-09-04T06:28:43.859Z",
+      "type": "edit",
+      "label": "新增选项",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkop2o_2xzk8ho",
+      "at": "2026-09-04T06:28:18.288Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/游戏事件.自动备份.2026-09-04T06-28-18-273Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkonil_h7h6hrs",
+      "at": "2026-09-04T06:28:16.269Z",
+      "type": "edit",
+      "label": "新增字段",
+      "detail": "新增 1 列",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkho20_b9dnqwz",
+      "at": "2026-09-04T06:22:50.376Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/类名映射.自动备份.2026-09-04T06-22-50-359Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmkhmaf_3fz022a",
+      "at": "2026-09-04T06:22:48.087Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmjpwyo_29sxzox",
+      "at": "2026-09-04T06:01:15.552Z",
+      "type": "edit",
+      "label": "删除列",
+      "detail": "删除 1 列",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtmjosa3_8n57lkb",
+      "at": "2026-09-04T06:00:22.827Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/关卡.自动备份.2026-09-04T06-00-22-804Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl7uqrn_r7n2lt6",
+      "at": "2026-09-03T07:41:19.235Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/事件监听.自动备份.2026-09-03T07-41-19-214Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl7a6at_ni3x3u2",
+      "at": "2026-09-03T07:25:19.589Z",
+      "type": "edit",
+      "label": "删除列",
+      "detail": "删除 1 列",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl75ltu_r5sd1m0",
+      "at": "2026-09-03T07:21:46.434Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl72jtn_l9t6i0c",
+      "at": "2026-09-03T07:19:23.867Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl729ek_l3lbcjv",
+      "at": "2026-09-03T07:19:10.364Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl71zmi_bgw2x1e",
+      "at": "2026-09-03T07:18:57.690Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl71pkc_hi2uhwz",
+      "at": "2026-09-03T07:18:44.652Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl71egi_wdzhq80",
+      "at": "2026-09-03T07:18:30.258Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl7156s_igafzbb",
+      "at": "2026-09-03T07:18:18.244Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl70u3g_kry6x7k",
+      "at": "2026-09-03T07:18:03.868Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl70j2k_1y90mac",
+      "at": "2026-09-03T07:17:49.580Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl707jf_xlpkorf",
+      "at": "2026-09-03T07:17:34.635Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl6zzaa_nenjocq",
+      "at": "2026-09-03T07:17:23.938Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl6zqdk_nnrygkf",
+      "at": "2026-09-03T07:17:12.392Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/关卡.自动备份.2026-09-03T07-17-12-373Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl6zot8_vyp1edl",
+      "at": "2026-09-03T07:17:10.364Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl6z1ys_j9nf63t",
+      "at": "2026-09-03T07:16:40.756Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl6yrk4_ictihxs",
+      "at": "2026-09-03T07:16:27.268Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl6yga2_1yutgw3",
+      "at": "2026-09-03T07:16:12.650Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl6xrzw_4fz212u",
+      "at": "2026-09-03T07:15:41.180Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl6xah7_080xlf5",
+      "at": "2026-09-03T07:15:18.475Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl6wwcq_ank4t73",
+      "at": "2026-09-03T07:15:00.170Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl6wljm_ppwx4hr",
+      "at": "2026-09-03T07:14:46.162Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl6w9ay_554x402",
+      "at": "2026-09-03T07:14:30.298Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl6vr7m_okjft3g",
+      "at": "2026-09-03T07:14:06.850Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl6vhe4_v7t4cro",
+      "at": "2026-09-03T07:13:54.124Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl6va6k_6qqxnn3",
+      "at": "2026-09-03T07:13:44.780Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl6v4ay_kyxyc9c",
+      "at": "2026-09-03T07:13:37.162Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl6uvx8_pkm24mu",
+      "at": "2026-09-03T07:13:26.300Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl6up4y_8ep3uj9",
+      "at": "2026-09-03T07:13:17.506Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl6ugsc_ql6hcnq",
+      "at": "2026-09-03T07:13:06.684Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl6u4ib_l4ou77u",
+      "at": "2026-09-03T07:12:50.771Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl6tqr6_g14ngjw",
+      "at": "2026-09-03T07:12:32.946Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl6tg9v_uph47pr",
+      "at": "2026-09-03T07:12:19.363Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl6t5vf_1sbkxbs",
+      "at": "2026-09-03T07:12:05.883Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl6stx0_a6l6cj7",
+      "at": "2026-09-03T07:11:50.388Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl6s3o2_0j2hiox",
+      "at": "2026-09-03T07:11:16.370Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl6rfnf_drz8e3h",
+      "at": "2026-09-03T07:10:45.243Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl6qnk4_d1u4m4j",
+      "at": "2026-09-03T07:10:08.836Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl6q317_zxa9pwm",
+      "at": "2026-09-03T07:09:42.235Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl6pgpo_e64jayv",
+      "at": "2026-09-03T07:09:13.308Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl6oi4i_mxhjm8n",
+      "at": "2026-09-03T07:08:28.482Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl6nn9f_nlkphcz",
+      "at": "2026-09-03T07:07:48.483Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl6mgle_zarvwj5",
+      "at": "2026-09-03T07:06:53.186Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/关卡.自动备份.2026-09-03T07-06-53-165Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl6mf16_egmu42h",
+      "at": "2026-09-03T07:06:51.162Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl62csj_e7o40p0",
+      "at": "2026-09-03T06:51:15.139Z",
+      "type": "edit",
+      "label": "删除列",
+      "detail": "删除 1 列",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl5yuwq_y0io33r",
+      "at": "2026-09-03T06:48:31.994Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl5x8r9_ce681yn",
+      "at": "2026-09-03T06:47:16.629Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/关卡.自动备份.2026-09-03T06-47-16-617Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl5n0p3_sb46gbf",
+      "at": "2026-09-03T06:39:19.623Z",
+      "type": "edit",
+      "label": "设置数字格式",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl5mq1x_73ntlbr",
+      "at": "2026-09-03T06:39:05.829Z",
+      "type": "edit",
+      "label": "设置数字格式",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl5mgz1_elhtv5e",
+      "at": "2026-09-03T06:38:54.061Z",
+      "type": "edit",
+      "label": "移动列",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl5m5dz_6g3ssz0",
+      "at": "2026-09-03T06:38:39.047Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl5lgek_62zmyea",
+      "at": "2026-09-03T06:38:06.668Z",
+      "type": "undo",
+      "label": "撤销",
+      "detail": "编辑字段",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl5ldn9_a6gvi6i",
+      "at": "2026-09-03T06:38:03.093Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl5jbt8_ttptse1",
+      "at": "2026-09-03T06:36:27.404Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/关卡.自动备份.2026-09-03T06-36-27-251Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl5jboq_gh2ib42",
+      "at": "2026-09-03T06:36:27.242Z",
+      "type": "edit",
+      "label": "AI 生成前 5 行",
+      "detail": "修改 5 行 5 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl5hq1f_g4dx6td",
+      "at": "2026-09-03T06:35:12.531Z",
+      "type": "edit",
+      "label": "配置 AI 生成",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl5gqbk_rp2a8z5",
+      "at": "2026-09-03T06:34:26.240Z",
+      "type": "undo",
+      "label": "撤销",
+      "detail": "AI 生成前 5 行",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl5gl51_wf11six",
+      "at": "2026-09-03T06:34:19.525Z",
+      "type": "edit",
+      "label": "AI 生成前 5 行",
+      "detail": "修改 5 行 5 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl5fi9f_xjhvj0q",
+      "at": "2026-09-03T06:33:29.139Z",
+      "type": "edit",
+      "label": "配置 AI 生成",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl55pr4_ofpjpn1",
+      "at": "2026-09-03T06:25:52.288Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/路径.自动备份.2026-09-03T06-25-52-211Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl53hzu_3nuuta7",
+      "at": "2026-09-03T06:24:08.922Z",
+      "type": "edit",
+      "label": "删除行",
+      "detail": "删除 2 行",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl53doq_pu88obq",
+      "at": "2026-09-03T06:24:03.338Z",
+      "type": "edit",
+      "label": "新增行",
+      "detail": "新增 1 行",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl53bpu_bqzp6l2",
+      "at": "2026-09-03T06:24:00.786Z",
+      "type": "edit",
+      "label": "新增行",
+      "detail": "新增 1 行",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl52nj5_ilx0dq5",
+      "at": "2026-09-03T06:23:29.441Z",
+      "type": "edit",
+      "label": "新增选项",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl52l35_9zii9wi",
+      "at": "2026-09-03T06:23:26.273Z",
+      "type": "edit",
+      "label": "新增选项",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl52ip6_e0rxjcu",
+      "at": "2026-09-03T06:23:23.178Z",
+      "type": "edit",
+      "label": "新增选项",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl52eh6_oijymde",
+      "at": "2026-09-03T06:23:17.706Z",
+      "type": "edit",
+      "label": "新增选项",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl52ay3_osjs6cg",
+      "at": "2026-09-03T06:23:13.131Z",
+      "type": "edit",
+      "label": "重命名选项",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl527vn_trmqxy0",
+      "at": "2026-09-03T06:23:09.155Z",
+      "type": "edit",
+      "label": "重命名选项",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl51v7t_sfw7imi",
+      "at": "2026-09-03T06:22:52.745Z",
+      "type": "edit",
+      "label": "修改字段类型",
+      "detail": "修改 7 行 7 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl51u5m_taujryg",
+      "at": "2026-09-03T06:22:51.370Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl51p6v_xt8rex9",
+      "at": "2026-09-03T06:22:44.935Z",
+      "type": "edit",
+      "label": "粘贴",
+      "detail": "修改 7 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl51o6r_qnypk4c",
+      "at": "2026-09-03T06:22:43.635Z",
+      "type": "edit",
+      "label": "新增字段",
+      "detail": "新增 1 列",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl513hl_c999rz9",
+      "at": "2026-09-03T06:22:16.809Z",
+      "type": "edit",
+      "label": "删除行",
+      "detail": "删除 1 行",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl511d6_f4a2f8h",
+      "at": "2026-09-03T06:22:14.058Z",
+      "type": "edit",
+      "label": "删除行",
+      "detail": "删除 14 行",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl50xte_x83dxa5",
+      "at": "2026-09-03T06:22:09.458Z",
+      "type": "edit",
+      "label": "删除行",
+      "detail": "删除 1 行",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl50kyf_gii0khv",
+      "at": "2026-09-03T06:21:52.791Z",
+      "type": "edit",
+      "label": "粘贴",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl50iwa_t1j7evz",
+      "at": "2026-09-03T06:21:50.122Z",
+      "type": "edit",
+      "label": "更新单选",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl50fti_d1wrw68",
+      "at": "2026-09-03T06:21:46.134Z",
+      "type": "undo",
+      "label": "撤销",
+      "detail": "粘贴",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl50etl_g8vjt6u",
+      "at": "2026-09-03T06:21:44.841Z",
+      "type": "edit",
+      "label": "粘贴",
+      "detail": "修改 2 行 2 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl509ii_dl952nn",
+      "at": "2026-09-03T06:21:37.962Z",
+      "type": "edit",
+      "label": "粘贴",
+      "detail": "修改 14 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl5049f_8cr2i6j",
+      "at": "2026-09-03T06:21:31.155Z",
+      "type": "edit",
+      "label": "更新单选",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl4ztvf_r368kro",
+      "at": "2026-09-03T06:21:17.691Z",
+      "type": "edit",
+      "label": "新增选项",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl4zqgy_w9fr3pb",
+      "at": "2026-09-03T06:21:13.282Z",
+      "type": "edit",
+      "label": "新增选项",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl4zn7f_6le36e5",
+      "at": "2026-09-03T06:21:09.051Z",
+      "type": "edit",
+      "label": "新增选项",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl4zisq_vks5jmp",
+      "at": "2026-09-03T06:21:03.338Z",
+      "type": "edit",
+      "label": "新增选项",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl4zd5s_qndxthe",
+      "at": "2026-09-03T06:20:56.032Z",
+      "type": "edit",
+      "label": "重命名选项",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl4zaob_2q643gi",
+      "at": "2026-09-03T06:20:52.811Z",
+      "type": "edit",
+      "label": "重命名选项",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl4yx62_gjikeeg",
+      "at": "2026-09-03T06:20:35.306Z",
+      "type": "edit",
+      "label": "清空单元格",
+      "detail": "修改 15 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl4yr8r_md4vpvt",
+      "at": "2026-09-03T06:20:27.627Z",
+      "type": "edit",
+      "label": "修改字段类型",
+      "detail": "修改 15 行 15 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl4ypaz_nkuip86",
+      "at": "2026-09-03T06:20:25.115Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl4yfno_t7ldh2k",
+      "at": "2026-09-03T06:20:12.612Z",
+      "type": "edit",
+      "label": "粘贴",
+      "detail": "新增 14 行，修改 1 行 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl4yd3e_m26adit",
+      "at": "2026-09-03T06:20:09.290Z",
+      "type": "edit",
+      "label": "新增行",
+      "detail": "新增 1 行",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl4ycci_t4tyden",
+      "at": "2026-09-03T06:20:08.322Z",
+      "type": "edit",
+      "label": "新增行",
+      "detail": "新增 1 行",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl4w4e1_e4ik8fu",
+      "at": "2026-09-03T06:18:24.697Z",
+      "type": "edit",
+      "label": "新增选项",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl4vr3v_wfdqyqk",
+      "at": "2026-09-03T06:18:07.483Z",
+      "type": "edit",
+      "label": "粘贴",
+      "detail": "修改 1219 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl4vofe_xl0croa",
+      "at": "2026-09-03T06:18:04.010Z",
+      "type": "edit",
+      "label": "更新单选",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl4vfuy_lgb0bnq",
+      "at": "2026-09-03T06:17:52.906Z",
+      "type": "edit",
+      "label": "新增选项",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl4v7fy_fpxacgo",
+      "at": "2026-09-03T06:17:41.998Z",
+      "type": "edit",
+      "label": "删除选项",
+      "detail": "修改 1219 行 1219 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl4v6oz_x53nua3",
+      "at": "2026-09-03T06:17:41.027Z",
+      "type": "edit",
+      "label": "删除选项",
+      "detail": "修改 1 行 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl4v2al_0t3yrew",
+      "at": "2026-09-03T06:17:35.325Z",
+      "type": "edit",
+      "label": "修改字段类型",
+      "detail": "修改 1220 行 1220 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl4uk7p_2ql0z6z",
+      "at": "2026-09-03T06:17:11.893Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl4twhd_g2j7ws0",
+      "at": "2026-09-03T06:16:41.137Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl4ry8i_oghwu0h",
+      "at": "2026-09-03T06:15:10.098Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl4rie8_is07f0w",
+      "at": "2026-09-03T06:14:49.568Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/TImeline.自动备份.2026-09-03T06-14-49-427Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl4rgql_6dsao85",
+      "at": "2026-09-03T06:14:47.421Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl413bx_0h5mze1",
+      "at": "2026-09-03T05:54:16.989Z",
+      "type": "export",
+      "label": "导出 CSV",
+      "detail": "E:\\Downloads\\事件监听-20260903-1354.csv，15 行",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtl2wh0y_7gnu61m",
+      "at": "2026-09-03T05:22:41.842Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/路径.自动备份.2026-09-03T05-22-41-834Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkyn2cb_omyha4q",
+      "at": "2026-09-03T03:23:24.443Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/生成条件事件.自动备份.2026-09-03T03-23-24-248Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkyn0n9_1vgnhhc",
+      "at": "2026-09-03T03:23:22.245Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtky9ha4_4uzilnl",
+      "at": "2026-09-03T03:12:50.620Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/TImeline.自动备份.2026-09-03T03-12-50-560Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtky6n74_0qe7fgr",
+      "at": "2026-09-03T03:10:38.320Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtky61ei_2o66jx5",
+      "at": "2026-09-03T03:10:10.074Z",
+      "type": "edit",
+      "label": "限制为单条关联",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtky5dpq_d2bpwzw",
+      "at": "2026-09-03T03:09:39.374Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtky4q89_4f33k0c",
+      "at": "2026-09-03T03:09:08.937Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtky38e5_amt4ob0",
+      "at": "2026-09-03T03:07:59.165Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/生成条件事件.自动备份.2026-09-03T03-07-59-112Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtky373n_lpfkvx6",
+      "at": "2026-09-03T03:07:57.491Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkxrjgx_55qdjc2",
+      "at": "2026-09-03T02:58:53.649Z",
+      "type": "edit",
+      "label": "设置数字格式",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkxrc86_mcjxiyg",
+      "at": "2026-09-03T02:58:44.262Z",
+      "type": "undo",
+      "label": "撤销",
+      "detail": "设置数字格式",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkxrah6_irqwrge",
+      "at": "2026-09-03T02:58:41.994Z",
+      "type": "edit",
+      "label": "设置数字格式",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkxjj4o_2rxxm0w",
+      "at": "2026-09-03T02:52:39.960Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/群阵.自动备份.2026-09-03T02-52-39-915Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkxjiwf_mcadscy",
+      "at": "2026-09-03T02:52:39.663Z",
+      "type": "edit",
+      "label": "修改字段类型",
+      "detail": "修改 1220 行 1220 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkxjhg6_3rtnrwk",
+      "at": "2026-09-03T02:52:37.782Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkx5ygp_4x8pev7",
+      "at": "2026-09-03T02:42:06.649Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkx5vjd_oznsma7",
+      "at": "2026-09-03T02:42:02.857Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkx5lvf_ec6zmf7",
+      "at": "2026-09-03T02:41:50.331Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkx5jbu_yogogek",
+      "at": "2026-09-03T02:41:47.034Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/类名映射.自动备份.2026-09-03T02-41-47-026Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkx5hs0_uux7nml",
+      "at": "2026-09-03T02:41:45.024Z",
+      "type": "edit",
+      "label": "新增行",
+      "detail": "新增 1 行",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkwo5yu_syckq2a",
+      "at": "2026-09-03T02:28:16.566Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkwo33y_zbqx8x4",
+      "at": "2026-09-03T02:28:12.862Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkwnvg1_4j1tm0r",
+      "at": "2026-09-03T02:28:02.929Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/生成条件事件.自动备份.2026-09-03T02-28-02-895Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkwntve_axu0gyb",
+      "at": "2026-09-03T02:28:00.890Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkw6tt3_sa4q8w5",
+      "at": "2026-09-03T02:14:47.655Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/生成条件事件.自动备份.2026-09-03T02-14-47-613Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkw38ij_smvhf3q",
+      "at": "2026-09-03T02:12:00.091Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkw2tup_srpx1pw",
+      "at": "2026-09-03T02:11:41.089Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkw0q2u_xviybuw",
+      "at": "2026-09-03T02:10:02.886Z",
+      "type": "edit",
+      "label": "粘贴",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkvy5rk_x2m5qci",
+      "at": "2026-09-03T02:08:03.248Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkvwg8j_p52t477",
+      "at": "2026-09-03T02:06:43.507Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkvw7k5_2xnfk4b",
+      "at": "2026-09-03T02:06:32.261Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkvvzx2_ie6j68g",
+      "at": "2026-09-03T02:06:22.358Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkvtbfl_k3mbw1o",
+      "at": "2026-09-03T02:04:17.313Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkvsyts_g86ghgk",
+      "at": "2026-09-03T02:04:00.976Z",
+      "type": "edit",
+      "label": "新增行",
+      "detail": "新增 1 行",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkvsvy8_99mb34s",
+      "at": "2026-09-03T02:03:57.248Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkvrv1k_3swyy0w",
+      "at": "2026-09-03T02:03:09.416Z",
+      "type": "edit",
+      "label": "新增行",
+      "detail": "新增 1 行",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkvrsdm_55qaa9w",
+      "at": "2026-09-03T02:03:05.962Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkvrm1b_z3c91pq",
+      "at": "2026-09-03T02:02:57.743Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkvre9k_1lspzdd",
+      "at": "2026-09-03T02:02:47.672Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkvr9zt_80ycucm",
+      "at": "2026-09-03T02:02:42.137Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkvr420_svmk9en",
+      "at": "2026-09-03T02:02:34.440Z",
+      "type": "edit",
+      "label": "新增行",
+      "detail": "新增 1 行",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkvr1fa_4uikzj5",
+      "at": "2026-09-03T02:02:31.030Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/关卡.自动备份.2026-09-03T02-02-30-994Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkveb70_x2fic1v",
+      "at": "2026-09-03T01:52:37.164Z",
+      "type": "edit",
+      "label": "粘贴",
+      "detail": "修改 8 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkvea37_y3chlms",
+      "at": "2026-09-03T01:52:35.731Z",
+      "type": "edit",
+      "label": "粘贴",
+      "detail": "修改 8 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkve2sp_0it4gvm",
+      "at": "2026-09-03T01:52:26.281Z",
+      "type": "edit",
+      "label": "粘贴",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkve1lr_yti23n2",
+      "at": "2026-09-03T01:52:24.735Z",
+      "type": "edit",
+      "label": "粘贴",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkvdxeo_n51arha",
+      "at": "2026-09-03T01:52:19.296Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkvdt38_s25b9of",
+      "at": "2026-09-03T01:52:13.700Z",
+      "type": "undo",
+      "label": "撤销",
+      "detail": "更新关联记录",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkvdryg_0haud02",
+      "at": "2026-09-03T01:52:12.232Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkvdq5s_5bow607",
+      "at": "2026-09-03T01:52:09.904Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkvdn7s_2guz64u",
+      "at": "2026-09-03T01:52:06.088Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkvdjns_fof7fny",
+      "at": "2026-09-03T01:52:01.480Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkvdg1k_329c0k8",
+      "at": "2026-09-03T01:51:56.792Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkvdbw0_cb60fmd",
+      "at": "2026-09-03T01:51:51.408Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkvd7g0_wquxc5a",
+      "at": "2026-09-03T01:51:45.648Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkvczlk_0hxaux3",
+      "at": "2026-09-03T01:51:35.480Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkvcv60_fa5whjv",
+      "at": "2026-09-03T01:51:29.736Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkvcrkx_wyn52p4",
+      "at": "2026-09-03T01:51:25.089Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkvcjqp_59x132z",
+      "at": "2026-09-03T01:51:14.929Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkvcesg_iqa8ixr",
+      "at": "2026-09-03T01:51:08.512Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkvc56g_rfrrokq",
+      "at": "2026-09-03T01:50:56.056Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkvblef_bnl2lv8",
+      "at": "2026-09-03T01:50:30.424Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkvakk7_vpzcg42",
+      "at": "2026-09-03T01:49:42.679Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkv9vdb_qhszjzw",
+      "at": "2026-09-03T01:49:10.031Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkv997r_yvy1pmn",
+      "at": "2026-09-03T01:48:41.319Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/关卡.自动备份.2026-09-03T01-48-41-299Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkv97nj_wminj74",
+      "at": "2026-09-03T01:48:39.295Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkv8gxk_xi7ju7n",
+      "at": "2026-09-03T01:48:04.664Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkv80t4_0umrssx",
+      "at": "2026-09-03T01:47:43.768Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkv7vd3_7vjbsz8",
+      "at": "2026-09-03T01:47:36.711Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkv7ahs_48w5vn8",
+      "at": "2026-09-03T01:47:09.664Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkv6q1s_imh4i0j",
+      "at": "2026-09-03T01:46:43.168Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkv62tc_io1fxu3",
+      "at": "2026-09-03T01:46:13.056Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkv5c40_ialvbb8",
+      "at": "2026-09-03T01:45:38.448Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkv4pco_4s4qwum",
+      "at": "2026-09-03T01:45:08.952Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkv4ars_0wdrghg",
+      "at": "2026-09-03T01:44:50.056Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkv3n34_mxbngmx",
+      "at": "2026-09-03T01:44:19.360Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkv33dl_in8q876",
+      "at": "2026-09-03T01:43:53.817Z",
+      "type": "edit",
+      "label": "删除行",
+      "detail": "删除 1 行",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkv30nd_gbroye1",
+      "at": "2026-09-03T01:43:50.281Z",
+      "type": "edit",
+      "label": "更新关联记录",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkv207i_xtcq97g",
+      "at": "2026-09-03T01:43:03.054Z",
+      "type": "edit",
+      "label": "新建关联记录",
+      "detail": "新增 1 行",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkv1ls2_tmnl4gs",
+      "at": "2026-09-03T01:42:44.354Z",
+      "type": "edit",
+      "label": "修改字段类型",
+      "detail": "修改 40 行 40 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkv1984_v3znoet",
+      "at": "2026-09-03T01:42:28.084Z",
+      "type": "edit",
+      "label": "粘贴",
+      "detail": "修改 40 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkv110c_1dgidiq",
+      "at": "2026-09-03T01:42:17.436Z",
+      "type": "edit",
+      "label": "移动列",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkv0y6y_a3bg40q",
+      "at": "2026-09-03T01:42:13.786Z",
+      "type": "edit",
+      "label": "新增字段",
+      "detail": "新增 1 列",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkv0gbj_qxdwt08",
+      "at": "2026-09-03T01:41:50.623Z",
+      "type": "undo",
+      "label": "撤销",
+      "detail": "修改字段类型",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkv082g_xqtnzks",
+      "at": "2026-09-03T01:41:39.928Z",
+      "type": "edit",
+      "label": "修改字段类型",
+      "detail": "修改 40 行 40 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkv03kh_nybw5wi",
+      "at": "2026-09-03T01:41:34.097Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkuz6em_3zf39kr",
+      "at": "2026-09-03T01:40:51.118Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkuykd3_iv43zvm",
+      "at": "2026-09-03T01:40:22.551Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkuwylf_qf4f69q",
+      "at": "2026-09-03T01:39:07.683Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkuww69_lc3qmz5",
+      "at": "2026-09-03T01:39:04.545Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkuw2ve_gwp1846",
+      "at": "2026-09-03T01:38:26.570Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/群阵.自动备份.2026-09-03T01-38-26-523Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkujxk3_gyfzi0h",
+      "at": "2026-09-03T01:28:59.811Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkudxib_xelaav0",
+      "at": "2026-09-03T01:24:19.811Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkudtns_40x1y4v",
+      "at": "2026-09-03T01:24:14.824Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkudcci_s52apcl",
+      "at": "2026-09-03T01:23:52.386Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkud6aw_ji3g4b7",
+      "at": "2026-09-03T01:23:44.552Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkucrtd_8fetrra",
+      "at": "2026-09-03T01:23:25.777Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtku8azk_43woj8e",
+      "at": "2026-09-03T01:19:57.344Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtku81kp_fg31asa",
+      "at": "2026-09-03T01:19:45.145Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/生成条件事件.自动备份.2026-09-03T01-19-45-123Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtku2ihu_qf9cw16",
+      "at": "2026-09-03T01:15:27.138Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtku21ov_dp939uv",
+      "at": "2026-09-03T01:15:05.359Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtktz8at_orc7cr6",
+      "at": "2026-09-03T01:12:53.957Z",
+      "type": "edit",
+      "label": "删除列",
+      "detail": "删除 2 列",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtktyx0k_zyydi75",
+      "at": "2026-09-03T01:12:39.332Z",
+      "type": "edit",
+      "label": "平铺显示任务",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtktysbp_0fu532g",
+      "at": "2026-09-03T01:12:33.253Z",
+      "type": "edit",
+      "label": "嵌套显示子任务",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtktybct_ivkq34k",
+      "at": "2026-09-03T01:12:11.261Z",
+      "type": "edit",
+      "label": "取消分组",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkty8y5_x0sc24z",
+      "at": "2026-09-03T01:12:08.141Z",
+      "type": "edit",
+      "label": "设置分组字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkty5sn_xkc49hf",
+      "at": "2026-09-03T01:12:04.055Z",
+      "type": "edit",
+      "label": "平铺显示任务",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkty1ee_2dyly9d",
+      "at": "2026-09-03T01:11:58.358Z",
+      "type": "edit",
+      "label": "启用子任务",
+      "detail": "新增 2 列",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtktxorp_v1ca99h",
+      "at": "2026-09-03T01:11:41.989Z",
+      "type": "edit",
+      "label": "取消分组",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtktxjvh_o8e6zka",
+      "at": "2026-09-03T01:11:35.645Z",
+      "type": "edit",
+      "label": "设置分组字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtktwc06_5gmwqmv",
+      "at": "2026-09-03T01:10:38.790Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtktvwfd_4vzssef",
+      "at": "2026-09-03T01:10:18.601Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtkttq0n_iafh48v",
+      "at": "2026-09-03T01:08:36.983Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtktt9cl_9pg12ms",
+      "at": "2026-09-03T01:08:15.381Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtktsxp1_pyorhzt",
+      "at": "2026-09-03T01:08:00.277Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/生成条件事件.自动备份.2026-09-03T01-08-00-251Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjxk3wx_pjug06a",
+      "at": "2026-09-02T10:05:20.721Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjxjqxj_i090tmn",
+      "at": "2026-09-02T10:05:03.895Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjxjdyr_evk6wl9",
+      "at": "2026-09-02T10:04:47.091Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjxiq2t_jo783dy",
+      "at": "2026-09-02T10:04:16.133Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjxil5s_yd71iud",
+      "at": "2026-09-02T10:04:09.760Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjxht0k_19jw4ch",
+      "at": "2026-09-02T10:03:33.284Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/TImeline.自动备份.2026-09-02T10-03-33-248Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjxg2df_8syys0t",
+      "at": "2026-09-02T10:02:12.099Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/关卡.自动备份.2026-09-02T10-02-12-076Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjxg0t4_0cm2y5l",
+      "at": "2026-09-02T10:02:10.072Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjx80zx_b3593dw",
+      "at": "2026-09-02T09:55:57.069Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjx7yk1_efws2be",
+      "at": "2026-09-02T09:55:53.905Z",
+      "type": "edit",
+      "label": "新增行",
+      "detail": "新增 1 行",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjx4f6x_fhb7tu9",
+      "at": "2026-09-02T09:53:08.841Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjx4bit_we90d6h",
+      "at": "2026-09-02T09:53:04.085Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjx3zgh_yyrbrng",
+      "at": "2026-09-02T09:52:48.449Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjx3ujt_v6t2y4z",
+      "at": "2026-09-02T09:52:42.089Z",
+      "type": "edit",
+      "label": "修改字段类型",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjx3ob7_rk3ymc6",
+      "at": "2026-09-02T09:52:34.003Z",
+      "type": "edit",
+      "label": "新增选项",
+      "detail": "修改 1 行 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjx3h83_b1rawsn",
+      "at": "2026-09-02T09:52:24.819Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjx3avk_w4hnu4u",
+      "at": "2026-09-02T09:52:16.592Z",
+      "type": "edit",
+      "label": "新增行",
+      "detail": "新增 1 行",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjx38hy_x16q33d",
+      "at": "2026-09-02T09:52:13.510Z",
+      "type": "edit",
+      "label": "删除列",
+      "detail": "删除 1 列",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjx36jp_azldlu4",
+      "at": "2026-09-02T09:52:10.981Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjx327w_dn5oms1",
+      "at": "2026-09-02T09:52:05.372Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjx2w5l_clffr79",
+      "at": "2026-09-02T09:51:57.513Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/类名映射.自动备份.2026-09-02T09-51-57-503Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjx2ulb_zpp7a0g",
+      "at": "2026-09-02T09:51:55.487Z",
+      "type": "edit",
+      "label": "新增行",
+      "detail": "新增 1 行",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjwl9uv_qlwx97f",
+      "at": "2026-09-02T09:38:15.463Z",
+      "type": "edit",
+      "label": "修改字段类型",
+      "detail": "修改 81 行 81 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjwl8u0_aq16ihi",
+      "at": "2026-09-02T09:38:14.136Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjwk3o0_t1qj7df",
+      "at": "2026-09-02T09:37:20.784Z",
+      "type": "edit",
+      "label": "修改字段类型",
+      "detail": "修改 556 行 556 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjwk2kt_a1oesh5",
+      "at": "2026-09-02T09:37:19.373Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjwje4i_1a03l6r",
+      "at": "2026-09-02T09:36:47.682Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjwj83u_smwzghg",
+      "at": "2026-09-02T09:36:39.882Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjwijzn_l6mrf71",
+      "at": "2026-09-02T09:36:08.627Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjwicjr_h9oot8y",
+      "at": "2026-09-02T09:35:58.983Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjwh315_jh70d42",
+      "at": "2026-09-02T09:34:59.993Z",
+      "type": "edit",
+      "label": "修改字段类型",
+      "detail": "修改 329 行 329 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjwgbwh_1vm6by3",
+      "at": "2026-09-02T09:34:24.833Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjwf1qi_xq55ffn",
+      "at": "2026-09-02T09:33:25.002Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/鱼种.自动备份.2026-09-02T09-33-24-983Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjw7rj2_33i9c5t",
+      "at": "2026-09-02T09:27:45.182Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjw3vu3_727dopy",
+      "at": "2026-09-02T09:24:44.139Z",
+      "type": "edit",
+      "label": "粘贴",
+      "detail": "修改 864 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjw3tp2_r003iao",
+      "at": "2026-09-02T09:24:41.366Z",
+      "type": "edit",
+      "label": "修改字段类型",
+      "detail": "修改 864 行 864 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjw1jws_l6mhmr1",
+      "at": "2026-09-02T09:22:55.372Z",
+      "type": "edit",
+      "label": "粘贴",
+      "detail": "修改 864 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjw1ier_p62f6nk",
+      "at": "2026-09-02T09:22:53.427Z",
+      "type": "edit",
+      "label": "新增字段",
+      "detail": "新增 1 列",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjw0xdr_0n25hsi",
+      "at": "2026-09-02T09:22:26.175Z",
+      "type": "edit",
+      "label": "新增字段",
+      "detail": "新增 1 列",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjw0li8_1e9o3z1",
+      "at": "2026-09-02T09:22:10.784Z",
+      "type": "edit",
+      "label": "删除列",
+      "detail": "删除 1 列",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjw00qu_17yzm04",
+      "at": "2026-09-02T09:21:43.878Z",
+      "type": "edit",
+      "label": "删除列",
+      "detail": "删除 1 列",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjvyvmq_nk29smi",
+      "at": "2026-09-02T09:20:50.594Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjvyh9l_7c53upc",
+      "at": "2026-09-02T09:20:31.977Z",
+      "type": "edit",
+      "label": "移动列",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjvxvzo_h5hb9cx",
+      "at": "2026-09-02T09:20:04.404Z",
+      "type": "edit",
+      "label": "新增字段",
+      "detail": "新增 1 列",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjvw7fp_5ab2btc",
+      "at": "2026-09-02T09:18:45.925Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/TImeline.自动备份.2026-09-02T09-18-45-887Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjvrkne_u241vgp",
+      "at": "2026-09-02T09:15:09.770Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjvfdzi_ls00uqx",
+      "at": "2026-09-02T09:05:41.262Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/事件条件.自动备份.2026-09-02T09-05-41-241Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjuq3t1_imjvqqn",
+      "at": "2026-09-02T08:46:01.669Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjuq0it_ufrwopy",
+      "at": "2026-09-02T08:45:57.413Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjupr9n_f60xyjm",
+      "at": "2026-09-02T08:45:45.419Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjupmpo_zeb072k",
+      "at": "2026-09-02T08:45:39.516Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjupcsi_3n4fhbc",
+      "at": "2026-09-02T08:45:26.658Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjunzvo_i7o9ram",
+      "at": "2026-09-02T08:44:23.268Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/阵型.自动备份.2026-09-02T08-44-23-233Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjhxbr5_48p0dly",
+      "at": "2026-09-02T02:47:43.553Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjhxab4_suerw9v",
+      "at": "2026-09-02T02:47:41.680Z",
+      "type": "undo",
+      "label": "撤销",
+      "detail": "粘贴",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjhx9hu_lxx8m7z",
+      "at": "2026-09-02T02:47:40.626Z",
+      "type": "edit",
+      "label": "粘贴",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjhx094_9emfc6d",
+      "at": "2026-09-02T02:47:28.648Z",
+      "type": "edit",
+      "label": "粘贴",
+      "detail": "修改 2 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjhwy45_mvj0jub",
+      "at": "2026-09-02T02:47:25.878Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/鱼种.自动备份.2026-09-02T02-47-25-865Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjhwwk3_nwnl2me",
+      "at": "2026-09-02T02:47:23.859Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjhrw5f_z3y4mou",
+      "at": "2026-09-02T02:43:30.051Z",
+      "type": "edit",
+      "label": "更新筛选",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjhriaz_1yhlbv8",
+      "at": "2026-09-02T02:43:12.107Z",
+      "type": "edit",
+      "label": "更新筛选",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjhr9v8_aw68qu8",
+      "at": "2026-09-02T02:43:01.172Z",
+      "type": "edit",
+      "label": "重命名视图",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjhqseb_oyublds",
+      "at": "2026-09-02T02:42:38.531Z",
+      "type": "edit",
+      "label": "新建视图",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjhqq7p_4rp46ah",
+      "at": "2026-09-02T02:42:35.701Z",
+      "type": "edit",
+      "label": "重命名视图",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjhpxcj_7y8ynyk",
+      "at": "2026-09-02T02:41:58.291Z",
+      "type": "edit",
+      "label": "批量设置值",
+      "detail": "修改 7 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjhpn51_7hkfzfp",
+      "at": "2026-09-02T02:41:45.061Z",
+      "type": "undo",
+      "label": "撤销",
+      "detail": "批量设置值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjhpihw_ce12yn8",
+      "at": "2026-09-02T02:41:39.044Z",
+      "type": "edit",
+      "label": "批量设置值",
+      "detail": "修改 5 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjhozkr_reixprj",
+      "at": "2026-09-02T02:41:14.523Z",
+      "type": "edit",
+      "label": "批量设置值",
+      "detail": "修改 19 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjho6k4_tdc48kb",
+      "at": "2026-09-02T02:40:36.916Z",
+      "type": "edit",
+      "label": "更新筛选",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjho461_hu0jt4h",
+      "at": "2026-09-02T02:40:33.817Z",
+      "type": "edit",
+      "label": "删除视图",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjhnxk1_6zyf4xa",
+      "at": "2026-09-02T02:40:25.249Z",
+      "type": "edit",
+      "label": "删除视图",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjhnviq_dwz2hc5",
+      "at": "2026-09-02T02:40:22.610Z",
+      "type": "edit",
+      "label": "删除视图",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjhnszi_kovp9oi",
+      "at": "2026-09-02T02:40:19.326Z",
+      "type": "edit",
+      "label": "删除视图",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjhnplj_vjbbslw",
+      "at": "2026-09-02T02:40:14.935Z",
+      "type": "edit",
+      "label": "新建视图",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjhmg8h_xdyflix",
+      "at": "2026-09-02T02:39:16.145Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/游戏数据.自动备份.2026-09-02T02-39-16-103Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjhdco8_961reqv",
+      "at": "2026-09-02T02:32:11.624Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/关卡.自动备份.2026-09-02T02-32-11-587Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtjgravq_2v57w62",
+      "at": "2026-09-02T02:15:02.870Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/群阵.自动备份.2026-09-02T02-15-02-840Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mti2y929_i73jv6y",
+      "at": "2026-09-01T03:00:46.305Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/生成条件事件.自动备份.2026-09-01T03-00-46-286Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mti0v9o5_g3w4z8m",
+      "at": "2026-09-01T02:02:27.893Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/群阵.自动备份.2026-09-01T02-02-27-859Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtgw209i_vnixzfy",
+      "at": "2026-08-31T06:59:58.038Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/TImeline.自动备份.2026-08-31T06-59-58-027Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtgw1yph_mxo2gid",
+      "at": "2026-08-31T06:59:56.021Z",
+      "type": "edit",
+      "label": "编辑字段",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtgsmqqx_oigjbau",
+      "at": "2026-08-31T05:24:07.017Z",
+      "type": "edit",
+      "label": "修改字段类型",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtgsltag_7l86oiv",
+      "at": "2026-08-31T05:23:23.656Z",
+      "type": "edit",
+      "label": "新增字段",
+      "detail": "新增 1 列",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtgsle1e_fywgiwm",
+      "at": "2026-08-31T05:23:03.890Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/阵型.自动备份.2026-08-31T05-23-03-865Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mte4c0rh_wiypln6",
+      "at": "2026-08-29T08:28:23.645Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mte4bwx9_m8z25r5",
+      "at": "2026-08-29T08:28:18.669Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mte4bv5h_30clzq9",
+      "at": "2026-08-29T08:28:16.373Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mte4bomd_f7dnl5f",
+      "at": "2026-08-29T08:28:07.909Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mte4bl6e_zg9b3ih",
+      "at": "2026-08-29T08:28:03.446Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mte4bjjp_kraqh6x",
+      "at": "2026-08-29T08:28:01.333Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mte4bhoe_qnhsufk",
+      "at": "2026-08-29T08:27:58.910Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mte4bfm5_2acmgsv",
+      "at": "2026-08-29T08:27:56.237Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mte4bdzq_urd375w",
+      "at": "2026-08-29T08:27:54.134Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mte4b6qk_a7nulek",
+      "at": "2026-08-29T08:27:44.732Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mte4b404_6npj0w0",
+      "at": "2026-08-29T08:27:41.188Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mte4b2nw_6l1egnx",
+      "at": "2026-08-29T08:27:39.452Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mte4b09q_5qypvb2",
+      "at": "2026-08-29T08:27:36.350Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mte4ayr9_2bltw63",
+      "at": "2026-08-29T08:27:34.389Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mte4ax51_t6bdyd4",
+      "at": "2026-08-29T08:27:32.293Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mte4aveu_qmmk3q7",
+      "at": "2026-08-29T08:27:30.054Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mte4atsd_xevli4j",
+      "at": "2026-08-29T08:27:27.949Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mte4aqqc_zjwsb2r",
+      "at": "2026-08-29T08:27:23.988Z",
+      "type": "edit",
+      "label": "编辑单元格",
+      "detail": "修改 1 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mte49how_g78vdvh",
+      "at": "2026-08-29T08:26:25.616Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/DuoWei/路径.自动备份.2026-08-29T08-26-25-584Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtcl0dmn_5b0k18h",
+      "at": "2026-08-28T06:39:41.567Z",
+      "type": "edit",
+      "label": "粘贴",
+      "detail": "修改 7 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtcl0ct3_lz1l0q3",
+      "at": "2026-08-28T06:39:40.503Z",
+      "type": "edit",
+      "label": "设置关联目标表格",
+      "detail": "修改 7 行 7 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtcl0bhr_mevdw0w",
+      "at": "2026-08-28T06:39:38.799Z",
+      "type": "edit",
+      "label": "修改字段类型",
+      "detail": "修改 7 行 7 个值",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtckxwzz_glcdk88",
+      "at": "2026-08-28T06:37:46.703Z",
+      "type": "edit",
+      "label": "删除列",
+      "detail": "删除 3 列",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtckxhge_5l4m6fq",
+      "at": "2026-08-28T06:37:26.558Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/Test/事件条件.自动备份.2026-08-28T06-37-26-550Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtckxfww_nj5gtp2",
+      "at": "2026-08-28T06:37:24.560Z",
+      "type": "import",
+      "label": "导入 FishingMachine_事件条件.csv",
+      "detail": "导入 7 行",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtckxfwe_1cvaibh",
+      "at": "2026-08-28T06:37:24.542Z",
+      "type": "edit",
+      "label": "导入 FishingMachine_事件条件.csv",
+      "detail": "新增 7 行，新增 5 列",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtckwmg5_ma2qbzy",
+      "at": "2026-08-28T06:36:46.373Z",
+      "type": "edit",
+      "label": "删除列",
+      "detail": "删除 1 列",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtckwl7p_hxipmdq",
+      "at": "2026-08-28T06:36:44.773Z",
+      "type": "edit",
+      "label": "删除列",
+      "detail": "删除 1 列",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtckwk7q_jxgziap",
+      "at": "2026-08-28T06:36:43.478Z",
+      "type": "edit",
+      "label": "删除列",
+      "detail": "删除 1 列",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtckwi4x_dtgu4id",
+      "at": "2026-08-28T06:36:40.785Z",
+      "type": "edit",
+      "label": "移动列",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtckwb8h_dq37zwb",
+      "at": "2026-08-28T06:36:31.841Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/GameData/Test/游戏数据.自动备份.2026-08-28T06-36-31-831Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtckw9om_0zerfdp",
+      "at": "2026-08-28T06:36:29.830Z",
+      "type": "import",
+      "label": "导入 FishingMachine_游戏数据.csv",
+      "detail": "导入 7 行",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtckw9oa_rn4zhu7",
+      "at": "2026-08-28T06:36:29.818Z",
+      "type": "edit",
+      "label": "导入 FishingMachine_游戏数据.csv",
+      "detail": "新增 7 行，新增 2 列",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtckq5lx_b8cx5n3",
+      "at": "2026-08-28T06:31:44.613Z",
+      "type": "system",
+      "label": "自动备份",
+      "detail": "多维表格备份/未命名多维表格.自动备份.2026-08-28T06-31-44-584Z.duoweibak",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtckf6p0_bxo49mu",
+      "at": "2026-08-28T06:23:12.804Z",
+      "type": "export",
+      "label": "导出 TSV",
+      "detail": "D:\\Unity\\Project\\DragonBreakSea\\DragonBreakSeaDoc\\GameData\\dsv\\TImeline-20260828-1422.tsv，41 行",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtckebux_24692fw",
+      "at": "2026-08-28T06:22:32.841Z",
+      "type": "export",
+      "label": "导出 TSV",
+      "detail": "D:\\Unity\\Project\\DragonBreakSeaHPGamepaly\\DragonBreakSeaDoc\\GameData\\dsv\\TImeline-20260828-1422.tsv，41 行",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtcjwheb_3njnjdm",
+      "at": "2026-08-28T06:08:40.211Z",
+      "type": "edit",
+      "label": "更新筛选",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtcjwby7_gubhlou",
+      "at": "2026-08-28T06:08:33.151Z",
+      "type": "edit",
+      "label": "重命名视图",
+      "detail": "更新表格状态",
+      "status": "ok"
+    },
+    {
+      "id": "op_mtcjw1re_9y22ke5",
+      "at": "2026-08-28T06:08:19.946Z",
+      "type": "edit",
+      "label": "新建视图",
+      "detail": "更新表格状态",
+      "status": "ok"
+    }
+  ],
+  "automation": {
+    "schemaVersion": 1,
+    "rules": [],
+    "history": [],
+    "journal": [],
+    "processedEventIds": [],
+    "completedActionKeys": [],
+    "schedules": [],
+    "loopCursors": []
+  }
+}

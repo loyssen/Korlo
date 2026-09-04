@@ -1,0 +1,89 @@
+{
+  "rootFolder": "",
+  "recurse": true,
+  "statuses": [
+    {
+      "id": "todo",
+      "label": "待办",
+      "color": "#9aa0a6"
+    },
+    {
+      "id": "in-progress",
+      "label": "进行中",
+      "color": "#3b82f6"
+    },
+    {
+      "id": "blocked",
+      "label": "已阻塞",
+      "color": "#ef4444"
+    },
+    {
+      "id": "done",
+      "label": "已完成",
+      "color": "#22c55e"
+    }
+  ],
+  "defaultZoom": "周",
+  "dateFormat": "YYYY/MM/DD",
+  "tz": "system",
+  "detailWidth": 380,
+  "visibleColumns": [
+    "start",
+    "end"
+  ],
+  "columnWidths": {
+    "end": 252,
+    "start": 113,
+    "name": 40
+  },
+  "sortBy": "start",
+  "sortDir": "asc",
+  "filters": [],
+  "filterMatch": "all",
+  "filterPresets": [],
+  "tagColors": [],
+  "folderColors": [],
+  "notify": {
+    "discordWebhook": "",
+    "slackWebhook": "",
+    "teamsWebhook": "",
+    "notifyStart": true,
+    "notifyEnd": true,
+    "leads": [
+      "1d",
+      "1h",
+      "10m"
+    ],
+    "sent": {}
+  },
+  "gcal": {
+    "clientId": "",
+    "clientSecret": "",
+    "refreshToken": "",
+    "calendarId": "",
+    "calendarName": "",
+    "pushEnabled": true,
+    "pullEnabled": true,
+    "optInOnly": true,
+    "scopeFolder": "",
+    "pullIntervalMin": 5,
+    "deleteEventOnTaskDelete": true,
+    "onEventDeleted": "unlink",
+    "syncToken": "",
+    "lastSync": 0,
+    "lastError": "",
+    "state": {}
+  },
+  "keys": {
+    "start": "start",
+    "end": "end",
+    "status": "status",
+    "assignee": "assignee",
+    "after": "after",
+    "progress": "progress",
+    "milestone": "milestone",
+    "parent": "parent",
+    "gcalId": "gcalId",
+    "gcal": "gcal"
+  }
+}

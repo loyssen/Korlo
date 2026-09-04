@@ -1,0 +1,9 @@
+{
+  "id": "duowei-table-pro",
+  "name": "Duowei Table Pro",
+  "version": "1.1.0",
+  "minAppVersion": "1.11.4",
+  "description": "Duowei Table Pro：Obsidian 本地多维表格，支持高级字段、视图与同步能力。",
+  "author": "peyote",
+  "isDesktopOnly": false
+}
