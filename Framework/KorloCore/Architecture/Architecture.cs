@@ -2,17 +2,20 @@ namespace Korlo.Core;
 
 /// <summary>
 /// 架构中枢实现。纯实例类，无静态状态——测试与多架构场景各自持有实例互不污染；
-/// 游戏入口可通过 <see cref="Current"/> 挂全局句柄（由适配层在启动/销毁时赋值/清除）。
+/// 游戏入口可通过 <see cref="Interface"/> 挂全局访问点（由适配层在启动/销毁时赋值/清除）。
 /// </summary>
 public class Architecture : IArchitecture
 {
-    private static Architecture? _current;
+    private static IArchitecture? _interface;
 
-    /// <summary>当前全局架构句柄。适配层启动时赋值、销毁时清除；测试中一般不使用。</summary>
-    public static Architecture? Current
+    /// <summary>
+    /// 全局架构访问点（对应 QF 的 <c>Architecture&lt;T&gt;.Interface</c>）。
+    /// 与 QF 的差别：不懒创建——适配层启动时赋值、销毁时清除，未赋值即为 null（暴露接线错误而非静默兜底）。
+    /// </summary>
+    public static IArchitecture? Interface
     {
-        get => _current;
-        set => _current = value;
+        get => _interface;
+        set => _interface = value;
     }
 
     private readonly IocContainer _container = new();
@@ -217,7 +220,7 @@ public class Architecture : IArchitecture
         _datas.Clear();
         _container.Clear();
 
-        if (Current == this) Current = null;
+        if (Interface == this) Interface = null;
         Initialized = false;
     }
 

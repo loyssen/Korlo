@@ -14,13 +14,13 @@ config/name="Korlo"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
-[physics]
-
-3d/physics_engine="Jolt Physics"
-
 [dotnet]
 
 project="Game/KorloDemo.csproj"
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
 
 [rendering]
 

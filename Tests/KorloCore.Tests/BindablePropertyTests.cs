@@ -42,7 +42,7 @@ public class BindablePropertyTests
     }
 
     [Fact]
-    public void RegisterWithInitValue_FiresImmediatelyWithCurrent()
+    public void RegisterWithInitValue_FiresImmediatelyWithValue()
     {
         var prop = new BindableProperty<int>(42);
         var received = new List<int>();

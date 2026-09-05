@@ -83,25 +83,32 @@ public class ArchitectureTests
     }
 
     [Fact]
-    public void Current_SetAndClearedByDeinit()
+    public void Interface_SetAndClearedByDeinit()
     {
         var arch = new Architecture();
-        Architecture.Current = arch;
-        Assert.Same(arch, Architecture.Current);
+        Architecture.Interface = arch;
+        Assert.Same(arch, Architecture.Interface);
 
         arch.Deinit();
-        Assert.Null(Architecture.Current);
+        Assert.Null(Architecture.Interface);
     }
 
     [Fact]
-    public void Deinit_DoesNotClearForeignCurrent()
+    public void Deinit_DoesNotClearForeignInterface()
     {
         var archA = new Architecture();
         var archB = new Architecture();
-        Architecture.Current = archB;
+        Architecture.Interface = archB;
 
         archA.Deinit();
-        Assert.Same(archB, Architecture.Current);
+        Assert.Same(archB, Architecture.Interface);
+    }
+
+    [Fact]
+    public void Interface_DefaultsToNull_NoLazyCreation()
+    {
+        // 与 QF 的差别：不自动创建，未接线即 null
+        Assert.Null(Architecture.Interface);
     }
 
     [Fact]

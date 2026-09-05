@@ -80,6 +80,6 @@ public interface IArchitecture
     /// </summary>
     void Initialize();
 
-    /// <summary>反初始化：按 Module → System → Data 的逆序注销，清空容器与 Current。</summary>
+    /// <summary>反初始化：按 Module → System → Data 的逆序注销，清空容器与 Interface 全局访问点。</summary>
     void Deinit();
 }
