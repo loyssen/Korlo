@@ -29,4 +29,20 @@
 ```bash
 dotnet build Korlo.sln        # 构建全部 C# 工程
 dotnet test                   # 跑单元测试
+godot-mono --headless --path . --quit-after 95   # 无头跑 Demo 场景
 ```
+
+## 数据管线
+
+策划在 Obsidian 多维表格（`Doc/GameData/DuoWei/*.duowei`）编辑数据 → 导出直出 → 运行时按需灌装：
+
+```bash
+python3 Doc/GameData/tools/Program/duowei_export.py   # 导出（FAIL=0 才算过）
+```
+
+- **json 产物** → `res://GameData/`（运行时加载位，随 commit 提交）
+- **生成 C#** → `Game/Data/Generated/`（生成类：ActorData 派生的模板类 + 事件/枚举/条件结构）
+- **运行时**：数据域 `OnDataInit` 挂懒灌装器（`RegisterLazyFill<T> + JsonTemplateLoader`），
+  系统声明的类型首次 `EnsureLoaded` 时才读 json——未声明的类型永不加载
+- 管线配置：`Doc/GameData/tools/config.json`（输出目录 / 生成命名空间 `Korlo.Core` / 向量命名空间 `Godot`）
+- 编辑指引详见 `Doc/GameData/README.md`（公司文档库随附，Korlo 化泛化待阶段 4）

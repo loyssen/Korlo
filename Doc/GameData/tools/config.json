@@ -67,14 +67,14 @@
     }
   ],
   "output": {
-    "json": "../../../Assets/StreamingAssets/KJson",
+    "json": "../../../GameData",
     "cs": {
-      "core": "../Export/Generated/Core",
-      "enum": "../Export/Generated/Enum",
-      "event": "../Export/Generated/Event",
-      "actor_data": "../Export/Generated/Actor/Data",
-      "data": "../Export/Generated/Data"
+      "core": "../../../Game/Data/Generated/Core",
+      "enum": "../../../Game/Data/Generated/Enum",
+      "event": "../../../Game/Data/Generated/Event",
+      "actor_data": "../../../Game/Data/Generated/Actor/Data",
+      "data": "../../../Game/Data/Generated/Data"
     }
   },
-  "namespace": "KFramwork"
+  "namespace": "Korlo.Core"
 }

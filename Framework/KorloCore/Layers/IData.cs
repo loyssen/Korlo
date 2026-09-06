@@ -33,8 +33,8 @@ public abstract class AbstractData : IData
     /// <summary>索引条件支持：子数据对象类型（供条件系统解析路径类型名）。</summary>
     public virtual Type? GetSubModelType() => null;
 
-    /// <summary>数据初始化（灌装模板/恢复持久化状态等）。</summary>
-    protected abstract void OnInit();
+    /// <summary>数据初始化（灌装模板/恢复持久化状态等）。默认空——数据管线生成类不实现此方法也能编译。</summary>
+    protected virtual void OnInit() { }
 
     protected virtual void OnDeinit() { }
 }

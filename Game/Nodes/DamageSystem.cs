@@ -5,37 +5,31 @@ using Korlo.Godot;
 namespace Korlo.Demo;
 
 /// <summary>
-/// 演示玩法系统：声明消费 DemoFishData（含子类 DemoSharkData 可见），
-/// 验证整条链——场景装配 → 数据灌装 → 从实例分配 → 系统取数 → 逐帧驱动。
+/// 演示玩法系统：声明消费管线生成的 FishData，验证数据管线闭环——
+/// 场景装配 → 懒灌装（EnsureLoaded 首次读 json）→ 从实例分配 → 系统取数 → 逐帧驱动。
 /// </summary>
 public partial class DamageSystem : GameplaySystemNode<DemoGameDomain>, IUpdate
 {
     private int _frame;
     private int _instanceCount;
 
-    public override Type[] UsedActorTypes => new[] { typeof(DemoFishData) };
+    public override Type[] UsedActorTypes => new[] { typeof(FishData) };
 
     protected override void OnDomainBound()
     {
-        // DataView 已就绪（分配先于注册——时序陷阱已消解）；Domain 已绑定
-        var templates = DataView!.GetTemplates<DemoFishData>();
-        var sharks = DataView.GetTemplates<DemoSharkData>();
-        GD.Print($"[Demo] 伤害系统就绪：{templates.Count} 个鱼种模板（其中鲨鱼 {sharks.Count} 个，含子类口径），"
-                 + $"玩家槽位：[0]全局={Domain![0] != null}，[1]玩家={Domain[1] != null}，DataReady={DataReady}");
+        // DataView 已就绪（分配先于注册）；FishData 来自数据管线（懒灌装已触发）
+        var templates = DataView!.GetTemplates<FishData>();
+        var withHp = templates.Count(t => t.Hp > 0);
+        GD.Print($"[Demo] 伤害系统就绪：{templates.Count} 个鱼种模板（管线懒灌装，其中 Hp>0 共 {withHp}），"
+                 + $"玩家槽位：[0]全局={Domain![0] != null}，DataReady={DataReady}");
 
         // 场上活实例（经模块唯一写入口注册——主数据 O(1)，从实例共享桶自动可见）
         var module = this.GetModule<GameplayModule>();
         for (var i = 0; i < 3; i++)
-        {
-            var fish = new DemoFishData { Id = $"910{i + 1}", Name = $"游动鱼{i + 1}", Hp = 30 };
-            module.RegisterInstance(fish.Id, fish);
-        }
+            module.RegisterInstance($"910{i + 1}", new FishData { Id = $"910{i + 1}", Name = $"游动鱼{i + 1}", Hp = 30 });
 
-        var shark = new DemoSharkData { Id = "9201", Name = "巡游鲨", Hp = 100, BiteDamage = 5 };
-        module.RegisterInstance(shark.Id, shark);
-
-        _instanceCount = 4;
-        this.RegisterTick(); // 逐帧驱动（UpdateDispatcherNode）
+        _instanceCount = 3;
+        this.RegisterTick(); // 逐帧驱动（UpdateDispatcher）
     }
 
     public void OnUpdate(double delta)
@@ -43,7 +37,7 @@ public partial class DamageSystem : GameplaySystemNode<DemoGameDomain>, IUpdate
         _frame++;
         if (_frame % 30 != 0) return;
 
-        var alive = DataView!.GetAll<DemoFishData>();
+        var alive = DataView!.GetAll<FishData>();
         GD.Print($"[Demo] 第 {_frame} 帧：场上活体 {alive.Count}/{_instanceCount}（GetAll 走共享索引桶，主侧增删自动可见）");
 
         // 第 60 帧回收一条实例，验证"主删从失"
@@ -51,7 +45,7 @@ public partial class DamageSystem : GameplaySystemNode<DemoGameDomain>, IUpdate
         {
             this.GetModule<GameplayModule>().UnregisterInstance("9101");
             _instanceCount--;
-            GD.Print($"[Demo] 回收 9101：当前可见 {DataView.GetAll<DemoFishData>().Count}");
+            GD.Print($"[Demo] 回收 9101：当前可见 {DataView.GetAll<FishData>().Count}");
         }
     }
 }

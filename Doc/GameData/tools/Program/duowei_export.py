@@ -1287,7 +1287,8 @@ def main():
             continue
         usings = [ns]
         if any(t in "\n".join(body) for t in VECTOR_TYPES):
-            usings.append("UnityEngine")
+            # 向量类型的宿主命名空间可配置（默认 Godot：Godot.Vector2 与 UnityEngine.Vector2 同名）
+            usings.append(cfg.get("vector_namespace", "Godot"))
         cs_texts[(d, name + ".cs")] = cs_file(usings, body)
 
     by_cat = {}
