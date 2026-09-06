@@ -9,6 +9,6 @@ namespace Korlo.Demo;
 /// 框架节点基类（KorloGodot 库）经继承进入场景——游戏层在此类上补游戏级配置/扩展。
 /// </summary>
 [GlobalClass]
-public partial class GameManagerNode : ArchitectureViewNode
+public partial class GameManager : ArchitectureViewNode
 {
 }

@@ -9,7 +9,7 @@ namespace Korlo.Demo;
 /// OnInit 把玩法数据域注册进架构（注册即初始化 → 域 OnDataInit → 注册 DataFiller）。
 /// 将来数据管线接入后，此处改为批量注册数据管线装载的域与懒灌装器（阶段 3）。
 /// </summary>
-public partial class DemoDataModuleNode : ModuleNode
+public partial class DataModule : ModuleNode
 {
     protected override void OnInit()
     {

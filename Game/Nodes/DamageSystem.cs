@@ -8,7 +8,7 @@ namespace Korlo.Demo;
 /// 演示玩法系统：声明消费 DemoFishData（含子类 DemoSharkData 可见），
 /// 验证整条链——场景装配 → 数据灌装 → 从实例分配 → 系统取数 → 逐帧驱动。
 /// </summary>
-public partial class DemoDamageSystemNode : GameplaySystemNode<DemoGameDomain>, IUpdate
+public partial class DamageSystem : GameplaySystemNode<DemoGameDomain>, IUpdate
 {
     private int _frame;
     private int _instanceCount;
@@ -24,7 +24,7 @@ public partial class DemoDamageSystemNode : GameplaySystemNode<DemoGameDomain>, 
                  + $"玩家槽位：[0]全局={Domain![0] != null}，[1]玩家={Domain[1] != null}，DataReady={DataReady}");
 
         // 场上活实例（经模块唯一写入口注册——主数据 O(1)，从实例共享桶自动可见）
-        var module = this.GetModule<DemoGameplayModuleNode>();
+        var module = this.GetModule<GameplayModule>();
         for (var i = 0; i < 3; i++)
         {
             var fish = new DemoFishData { Id = $"910{i + 1}", Name = $"游动鱼{i + 1}", Hp = 30 };
@@ -49,7 +49,7 @@ public partial class DemoDamageSystemNode : GameplaySystemNode<DemoGameDomain>, 
         // 第 60 帧回收一条实例，验证"主删从失"
         if (_frame == 60)
         {
-            this.GetModule<DemoGameplayModuleNode>().UnregisterInstance("9101");
+            this.GetModule<GameplayModule>().UnregisterInstance("9101");
             _instanceCount--;
             GD.Print($"[Demo] 回收 9101：当前可见 {DataView.GetAll<DemoFishData>().Count}");
         }
