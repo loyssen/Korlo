@@ -63,3 +63,8 @@ script = ExtResource("14")
 offset_left = 20.0
 offset_top = 12.0
 text = "分数 0"
+
+[node name="HintLabel" type="Label" parent="HUD/Hud"]
+offset_left = 20.0
+offset_top = 40.0
+text = "按 C 投币开始"
