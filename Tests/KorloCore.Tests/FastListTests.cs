@@ -86,7 +86,7 @@ public class FastListTests
     {
         var list = new FastList<int> { 1, 2, 3 };
         list.Clear();
-        Assert.Equal(0, list.Count);
+        Assert.Empty(list);
     }
 
     [Fact]

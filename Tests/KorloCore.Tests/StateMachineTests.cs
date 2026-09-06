@@ -15,7 +15,6 @@ public class StateMachineTests
     {
         public bool WantRun;
         public bool WantJump;
-        public bool WantLand;
     }
 
     [Fact]
