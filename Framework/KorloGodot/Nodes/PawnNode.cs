@@ -1,0 +1,37 @@
+using Godot;
+using Korlo.Core;
+
+namespace Korlo.Adapter;
+
+/// <summary>
+/// 池化对象节点基类（对应 Unity 版 Pawn）。
+/// 池模块（PoolModuleNode）管理其节点树挂载、进程启停与销毁；
+/// 子类按需重写 <see cref="ApplyPoolActive"/> 处理视觉可见性（Node2D/Node3D 子类设置 Visible）。
+/// </summary>
+[GlobalClass]
+public partial class PawnNode : Node, IPooled
+{
+    /// <summary>池回收键（池模块租借时写入，回收时据此定位池）。</summary>
+    public Type? PoolType { get; set; }
+
+    /// <summary>注册名键（分组随机命中时为实际变体名）。</summary>
+    public string PoolName { get; set; } = string.Empty;
+
+    /// <summary>从池中租出时触发（进程已恢复；可见性经 ApplyPoolActive(true)）。</summary>
+    public virtual void OnSpawn()
+    {
+    }
+
+    /// <summary>归还池前触发（之后进程停用 + ApplyPoolActive(false)）。</summary>
+    public virtual void OnDespawn()
+    {
+    }
+
+    /// <summary>
+    /// 池激活状态应用（默认空——纯逻辑节点无可见性概念；
+    /// 视觉节点子类重写为 Visible 赋值，等价 Unity 的 SetActive 可见性部分）。
+    /// </summary>
+    protected internal virtual void ApplyPoolActive(bool active)
+    {
+    }
+}

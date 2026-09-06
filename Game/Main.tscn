@@ -1,10 +1,12 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://Game/Nodes/GameManager.cs" id="1"]
 [ext_resource type="Script" path="res://Game/Nodes/DataModule.cs" id="2"]
 [ext_resource type="Script" path="res://Game/Nodes/UpdateDispatcher.cs" id="3"]
-[ext_resource type="Script" path="res://Game/Nodes/GameplayModule.cs" id="4"]
-[ext_resource type="Script" path="res://Game/Nodes/DamageSystem.cs" id="5"]
+[ext_resource type="Script" path="res://Game/Nodes/PoolModule.cs" id="4"]
+[ext_resource type="Script" path="res://Game/Nodes/GameplayModule.cs" id="5"]
+[ext_resource type="Script" path="res://Game/Nodes/DamageSystem.cs" id="6"]
+[ext_resource type="Script" path="res://Game/Nodes/FishSpawnSystem.cs" id="7"]
 
 [node name="GameManager" type="Node"]
 script = ExtResource("1")
@@ -15,8 +17,14 @@ script = ExtResource("2")
 [node name="UpdateDispatcher" type="Node" parent="."]
 script = ExtResource("3")
 
-[node name="Gameplay" type="Node" parent="."]
+[node name="Pool" type="Node" parent="."]
 script = ExtResource("4")
 
-[node name="DamageSystem" type="Node" parent="Gameplay"]
+[node name="Gameplay" type="Node" parent="."]
 script = ExtResource("5")
+
+[node name="DamageSystem" type="Node" parent="Gameplay"]
+script = ExtResource("6")
+
+[node name="FishSpawnSystem" type="Node" parent="Gameplay"]
+script = ExtResource("7")
