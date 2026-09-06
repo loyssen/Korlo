@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Korlo"
 run/main_scene="res://Game/Main.tscn"
-config/features=PackedStringArray("4.6", "Forward Plus")
+config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [dotnet]
@@ -26,4 +26,4 @@ project="Game/KorloDemo.csproj"
 
 [rendering]
 
-rendering_device/driver.windows="d3d12"
+renderer/rendering_method="gl_compatibility"
