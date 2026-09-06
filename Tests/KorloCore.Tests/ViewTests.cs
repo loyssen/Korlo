@@ -2,7 +2,7 @@ using Korlo.Core;
 
 namespace KorloCore.Tests;
 
-public class ViewRegistryTests
+public class ViewModuleCoreTests
 {
     private class FakeView : IView
     {
@@ -23,7 +23,7 @@ public class ViewRegistryTests
     [Fact]
     public void Lifecycle_ClosedOpenOpens_ShownReopen_ClosedCloseHides()
     {
-        var registry = new ViewRegistry();
+        var registry = new ViewModuleCore();
         var view = new FakeView();
         registry.Register(view);
 
@@ -45,7 +45,7 @@ public class ViewRegistryTests
     [Fact]
     public void PlayerZone_KeyedByTypeAndPlayerId()
     {
-        var registry = new ViewRegistry();
+        var registry = new ViewModuleCore();
         var p1 = new FakeView { PlayerId = 1 };
         var p2 = new FakeViewB { PlayerId = 2 };
         registry.Register(p1);
@@ -59,7 +59,7 @@ public class ViewRegistryTests
     [Fact]
     public void IsOpen_TracksState()
     {
-        var registry = new ViewRegistry();
+        var registry = new ViewModuleCore();
         registry.Register(new FakeView());
 
         Assert.False(registry.IsOpen(typeof(FakeView)));

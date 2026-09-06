@@ -6,14 +6,14 @@ namespace Korlo.Adapter;
 /// <summary>
 /// 视觉模块节点（对应 Unity 版 ViewModule）：
 /// 1. 视图管理——扫描区域子节点（Global=playerId 0 / P1~PN=玩家 N）注册 ViewNode，
-///    OpenView/CloseView/GetView/IsViewOpen（生命周期语义见 ViewRegistry）；
+///    OpenView/CloseView/GetView/IsViewOpen（生命周期语义见 ViewModuleCore）；
 /// 2. 特效管理——CreateEffect 经对象池租借；EnqueueEffect 排队按序播放（奖励演出不并发）。
 /// 模块自身 _Process 驱动特效队列。
 /// </summary>
 [GlobalClass]
 public partial class ViewModuleNode : ModuleNode
 {
-    private readonly ViewRegistry _registry = new();
+    private readonly ViewModuleCore _registry = new();
     private readonly EffectQueue _effectQueue = new();
 
     protected override void OnBeforeRegisterChildren(IArchitecture architecture) =>

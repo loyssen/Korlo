@@ -23,11 +23,12 @@ public interface IView
 }
 
 /// <summary>
-/// 视图注册表：全局视图按类型键，玩家视图按 (类型, 玩家) 双键。
+/// 视觉模块逻辑核（ViewModuleNode 与未来其他宿主共用）：视图登记与开合生命周期管理——
+/// 全局视图按类型键，玩家视图按 (类型, 玩家) 双键；
 /// 生命周期语义（Unity 版对齐）：Closed→Open 走 OnOpen；Open→Open 走 OnShow；
 /// Open→Close 走 OnClose；Closed→Close 走 OnHide。
 /// </summary>
-public class ViewRegistry
+public class ViewModuleCore
 {
     private readonly Dictionary<Type, IView> _globalViews = new();
     private readonly Dictionary<(Type, int), IView> _playerViews = new();
@@ -90,7 +91,7 @@ public class ViewRegistry
             return playerView;
         }
 
-        KorloLog.Error($"[ViewRegistry] {(playerId == 0 ? "全局" : $"玩家 {playerId} 的")}视图 {type.Name} 未注册");
+        KorloLog.Error($"[ViewModuleCore] {(playerId == 0 ? "全局" : $"玩家 {playerId} 的")}视图 {type.Name} 未注册");
         return null;
     }
 }
