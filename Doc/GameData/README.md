@@ -64,19 +64,6 @@ uv run GameData/tools/Program/duowei_export.py
 4. 「**保存到多维表格**」——服务端最小手术写回（只改几何字段+revision+updatedAt），可回 Obsidian 刷新核对
 5. **落地**：编辑器内点「**应用数据到游戏**」（duowei_export 直出 .duowei→json+C#，绿色/红色状态条直接回显结果），或同场景 A 第 2~3 步（直出 → Play）
 
-### 场景 C：我想在 Unity 内单条快速测试（不改源头）
-
-1. Unity 菜单 `游戏配置/角色编辑器` →「Luban 鱼种测试」（或 `游戏配置/关卡编辑器` →「Luban 关卡测试」）
-2. 改单条参数 →「保存此条」——只写 `StreamingAssets/luban/`，**不动 .duowei/xlsx 源头**
-3. Play 验证 → 顶部横幅会提示测试态 →「一键还原」回干净基线
-4. 满意的改动回场景 A/B 落到源头（源头是唯一事实，测试态不持久）
-
-### 场景 D：我想圈定测试关卡子集
-
-1. `游戏配置/关卡编辑器` 勾选目标关卡 → 生成 Test/ 子集
-2. ⚠ 留意 Unity Console 日志确认生成范围（避免误圈全量）
-3. 测试完清除勾选还原
-
 ## 数据流向图
 
 ```
@@ -87,7 +74,6 @@ GameData/DuoWei/*.duowei  ──直出──▶  GameData/Export/*.json + Export
 ```
 
 > **唯一编辑源警示**：`.duowei` 是唯一源头；Export / Generated 全是生成物，手改会被下次生成覆盖。改数据一律回 DuoWei/（点位类经编辑器+本地服务，其余直接 Obsidian）。
-> **Xlsx 目录**：旧中间表格管线（.duowei → xlsx → Luban gen）的派生产物，直出管线不经过也不更新它；目录仅作历史参照留存，删除不影响直出链路。
 
 ## 工具清单
 
@@ -100,8 +86,6 @@ GameData/DuoWei/*.duowei  ──直出──▶  GameData/Export/*.json + Export
 | `GameData/tools/View/导出工具.html` | 导出配置编辑 + 一键导出页面（统计回显） | 服务启动后打开（http://127.0.0.1:8712 或 HTML Reader） | config.json ⇄ 表单；一键 `uv run Program/duowei_export.py` |
 | `GameData/tools/View/阵型点集编辑器.html` | 阵型点位拖拽编辑（多组/硬校验/撤销重做） | 浏览器/HTML Reader 直接打开（连本地服务 8712） | 阵型.duowei ⇄ 画布（经 server.py；含「应用数据到游戏」直出） |
 | `GameData/tools/View/路径点编辑器.html` | 路径点位与随机参数编辑（Custom/Random 双形态） | 浏览器/HTML Reader 直接打开（连本地服务 8712） | 路径.duowei ⇄ 画布（经 server.py；含「应用数据到游戏」直出） |
-| Unity 角色编辑器（Luban 鱼种测试） | 单条快速测试 | Unity 菜单 `游戏配置/角色编辑器` | StreamingAssets 直改 + 一键还原 |
-| Unity 关卡编辑器（Luban 关卡测试） | 单关快速测试 + Test 子集 | Unity 菜单 `游戏配置/关卡编辑器` | 同上 |
 
 ## 在 Obsidian 中使用点位编辑器（推荐方式）
 
@@ -111,7 +95,7 @@ GameData/DuoWei/*.duowei  ──直出──▶  GameData/Export/*.json + Export
 
 ## 打包后更新机台数据
 
-机台数据部署工具随旧中间表格管线一并退役——当前直出管线产物在 `GameData/Export`（json + Generated C#），机台同步方式待负责人定夺后在此登记。
+机台/分发同步方式待定夺后在此登记。
 
 ## 常见问题
 

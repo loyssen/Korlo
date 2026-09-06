@@ -46,4 +46,4 @@ python3 Doc/GameData/tools/Program/duowei_export.py   # 导出（FAIL=0 才算�
 - **运行时**：数据域 `OnDataInit` 挂懒灌装器（`RegisterLazyFill<T> + JsonTemplateLoader`），
   系统声明的类型首次 `EnsureLoaded` 时才读 json——未声明的类型永不加载
 - 管线配置：`Doc/GameData/tools/config.json`（输出目录 / 生成命名空间 `Korlo.Core` / 向量命名空间 `Godot`）
-- 编辑指引详见 `Doc/GameData/README.md`（公司文档库随附，Korlo 化泛化待阶段 4）
+- 编辑指引详见 `Doc/GameData/README.md`

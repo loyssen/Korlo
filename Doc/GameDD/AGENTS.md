@@ -1,6 +1,6 @@
 # 详细设计与开发文档编写规范及约束
 
-> **职责边界（多会话协作）**：本目录为**详细设计层**（LTPHDoc/GameDD/），本规范只约束 `GameDD/` 下的设计文档。
+> **职责边界（多会话协作）**：本目录为**详细设计层**（GameDD/），本规范只约束 `GameDD/` 下的设计文档。
 > 策划规范见 `GamePlan/AGENTS.md`；代码规范见仓库根 `AGENTS.md`（Korlo 协作总纲，含代码纪律）；
 > 设计文档必须标注来源策划（`来源: [[GamePlan/...]]`）；frontmatter `状态` 为跨会话唯一权威，流转 `策划中 → 开发中 → 已实现 ⇄ 修复中`。
 > 改文档必须同步更新状态/版本/更新日期；策划变更时对应设计文档状态改 `修复中` 并同步内容。
@@ -50,7 +50,7 @@ graph TD
 ### 1.2 文档目录结构
 
 ```
-LTPHDoc/GameDD/（详细设计与开发）
+GameDD/（详细设计与开发）
 ├── 总体设计.md / 框架设计文档.md / 文档索引.md    ← 根层
 （开发管理不在此目录：库根一级目录 GameDM/，队长/任务管理维护）
 │
@@ -463,8 +463,8 @@ milestone: false
 
 | 术语               | 说明                                                     |
 | ---------------- | ------------------------------------------------------ |
-| Module           | 模块，KFramework 模块基类（MonoBehaviour），管理业务能力集合，可注册子 System |
-| System           | 系统，KFramework 系统基类（MonoBehaviour），具体业务逻辑               |
+| Module           | 模块（ModuleNode），管理业务能力集合，收集注册子 System |
+| System           | 系统（SystemNode），具体业务逻辑 |
 | Controller       | 控制，表现层基类，处理输入/视图                                       |
 | Model           | 模型，纯 C# 数据模型（基接口 `IModel`；项目数据接口 `IData : IModel`，`AbstractData : AbstractModel, IData`） |
 | Pawn             | 实体对象，对象池基类，所有可池化实体的根                                   |
