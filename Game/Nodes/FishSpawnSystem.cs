@@ -57,7 +57,8 @@ public partial class FishSpawnSystem : SystemNode, IUpdate
         if (effect != null)
         {
             effect.Setup("+10", victim.Position);
-            view.EnqueueEffect(effect); // 队列按序播放（奖励演出不并发）
+            effect.Play(); // 小额飘字直 Play 并发（各自独立 0.8s 淡出）；
+                           // EnqueueEffect 队列是给大奖演出按序播放用的（不并发）
         }
 
         DespawnFish(victim);
