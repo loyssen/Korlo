@@ -12,34 +12,34 @@ namespace Korlo.Demo;
 /// </summary>
 public partial class PreviewFlow : FlowStateNode<PlayerFlowState>
 {
-    public PreviewFlow() => State = PlayerFlowState.Preview;
+	public PreviewFlow() => State = PlayerFlowState.Preview;
 
-    private int _frame;
+	private int _frame;
 
-    public override FlowTransition<PlayerFlowState>[]? Transitions => new[]
-    {
-        new FlowTransition<PlayerFlowState>(PlayerFlowState.Playing,
-            new Condition("DemoGameDomain.Coins", CompareOp.GreaterEqual, 1)),
-    };
+	public override FlowTransition<PlayerFlowState>[]? Transitions => new[]
+	{
+		new FlowTransition<PlayerFlowState>(PlayerFlowState.Playing,
+			new Condition("DemoGameDomain.Coins", CompareOp.GreaterEqual, 1)),
+	};
 
-    public override void OnEnter() =>
-        GD.Print("[Flow] 进入 Preview（待机吸引）——按 C 或回车投币开始");
+	public override void OnEnter() =>
+		GD.Print("[Flow] 进入 Preview（待机吸引）——按 C 或回车投币开始");
 
-    public override void OnUpdate()
-    {
-        if (DisplayServer.GetName() == "headless")
-        {
-            // 等 400 帧（关卡时间轴首批鱼入场）再投币——覆盖击杀/特效路径
-            if (++_frame < 400) return;
-            var line = GetLine<PlayerFlowLine>()!;
-            line.Architecture!.GetData<DemoGameDomain>().Coins.Value = 1;
-            GD.Print("[Flow] headless 自跑：模拟投币");
-            return;
-        }
+	public override void OnUpdate()
+	{
+		if (DisplayServer.GetName() == "headless")
+		{
+			// 等 400 帧（关卡时间轴首批鱼入场）再投币——覆盖击杀/特效路径
+			if (++_frame < 400) return;
+			var line = GetLine<PlayerFlowLine>()!;
+			line.Architecture!.GetData<DemoGameDomain>().Coins.Value = 1;
+			GD.Print("[Flow] headless 自跑：模拟投币");
+			return;
+		}
 
-        if (!Input.IsKeyPressed(Key.C) && !Input.IsKeyPressed(Key.Enter)) return;
+		if (!Input.IsKeyPressed(Key.C) && !Input.IsKeyPressed(Key.Enter)) return;
 
-        GetLine<PlayerFlowLine>()!.Architecture!.GetData<DemoGameDomain>().Coins.Value = 1;
-        GD.Print("[Flow] 投币信号 → Coins=1（数据驱动转换，下一帧生效）");
-    }
+		GetLine<PlayerFlowLine>()!.Architecture!.GetData<DemoGameDomain>().Coins.Value = 1;
+		GD.Print("[Flow] 投币信号 → Coins=1（数据驱动转换，下一帧生效）");
+	}
 }

@@ -10,7 +10,18 @@ namespace Korlo.Adapter;
 /// </summary>
 public partial class ViewNode : Control, IView, IController
 {
-    public bool IsOpenState { get; set; }
+    private bool _isOpenState;
+
+    /// <summary>开合状态（注册表管理；联动 Visible——对应 Unity 版 SetActive 语义）。</summary>
+    public bool IsOpenState
+    {
+        get => _isOpenState;
+        set
+        {
+            _isOpenState = value;
+            Visible = value;
+        }
+    }
 
     public int PlayerId { get; set; }
 

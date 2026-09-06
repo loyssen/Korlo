@@ -17,10 +17,13 @@ public partial class ScoreEffect : EffectNode
 
     public override bool IsEffectEnded => _elapsed >= Duration;
 
+    public override void OnSpawn() => _elapsed = 0; // 池复用重置（否则上次残留 ≥ 时长，入队即被判已结束）
+
     public void Setup(string text, Vector2 position)
     {
         _text = text;
         Position = position;
+        _elapsed = 0;
     }
 
     public override void Play()
