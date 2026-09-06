@@ -26,14 +26,14 @@ script = ExtResource("3")
 [node name="Pool" type="Node" parent="."]
 script = ExtResource("4")
 
+[node name="FishSpawnSystem" type="Node" parent="Pool"]
+script = ExtResource("7")
+
 [node name="Gameplay" type="Node" parent="."]
 script = ExtResource("5")
 
 [node name="DamageSystem" type="Node" parent="Gameplay"]
 script = ExtResource("6")
-
-[node name="FishSpawnSystem" type="Node" parent="Gameplay"]
-script = ExtResource("7")
 
 [node name="Flow" type="Node" parent="."]
 script = ExtResource("8")

@@ -10,26 +10,26 @@ namespace Korlo.Demo;
 /// </summary>
 public partial class PreviewFlow : FlowStateNode<PlayerFlowState>
 {
-    public PreviewFlow() => State = PlayerFlowState.Preview;
+	public PreviewFlow() => State = PlayerFlowState.Preview;
 
-    private int _frame;
+	private int _frame;
 
-    public override FlowTransition<PlayerFlowState>[]? Transitions => new[]
-    {
-        new FlowTransition<PlayerFlowState>(PlayerFlowState.Playing,
-            new Condition("DemoGameDomain.Coins", CompareOp.GreaterEqual, 1)),
-    };
+	public override FlowTransition<PlayerFlowState>[]? Transitions => new[]
+	{
+		new FlowTransition<PlayerFlowState>(PlayerFlowState.Playing,
+			new Condition("DemoGameDomain.Coins", CompareOp.GreaterEqual, 1)),
+	};
 
-    public override void OnEnter() =>
-        GD.Print("[Flow] 进入 Preview（待机吸引，等待投币）");
+	public override void OnEnter() =>
+		GD.Print("[Flow] 进入 Preview（待机吸引，等待投币）");
 
-    public override void OnUpdate()
-    {
-        _frame++;
-        if (_frame != 20) return;
+	public override void OnUpdate()
+	{
+		_frame++;
+		if (_frame != 20) return;
 
-        var line = GetLine<PlayerFlowLine>()!;
-        line.Architecture!.GetData<DemoGameDomain>().Coins.Value = 1;
-        GD.Print("[Flow] 第 20 帧：投币信号 → Coins=1（数据驱动转换，下一帧生效）");
-    }
+		var line = GetLine<PlayerFlowLine>()!;
+		line.Architecture!.GetData<DemoGameDomain>().Coins.Value = 1;
+		GD.Print("[Flow] 第 20 帧：投币信号 → Coins=1（数据驱动转换，下一帧生效）");
+	}
 }
