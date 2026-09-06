@@ -10,8 +10,8 @@
   - FishData
   - FishGroupData
 状态: 已实现
-版本: 2
-更新日期: 2026-09-02
+版本: 3
+更新日期: 2026-09-05
 ---
 
 # FishSpawnSystem 鱼生成系统
@@ -88,5 +88,5 @@ WaveFish.Execute(FishEvent)
 
 ## 五、相关文档
 
-- [WaveSystem系统](../../流程与视觉/流程/场景流程/WaveSystem系统.md)
-- [鱼](鱼.md)
+- [WaveSystem系统](../流程与视觉/流程/场景流程/WaveSystem系统.md)
+- [鱼](鱼/鱼.md)

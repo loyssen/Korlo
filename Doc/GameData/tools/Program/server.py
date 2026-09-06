@@ -49,7 +49,9 @@ PNA 预检放行，file:// 页面也能 fetch）:
           path (Random):    BoundInner + BoundOuter + WaypointCount（三键须齐，禁 Points）
         路径表为前缀分组形态（Custom-Points / Random-BoundInner 等，无 Type 列）：
         记录形态按填充组判定（Random 组任一有值即 Random，否则 Custom），
-        逻辑字段名经 columns 映射写回物理列。
+        逻辑字段名经 columns 映射解析物理列。列名匹配统一走 strip_type 文法
+        （物理列剥 `>类型` 后缀再比对，如 Offsets>List<Vector2>），读写一律
+        落真实列 fid——列名带任意类型后缀零影响。
         几何文本先 parse → 按 Fmt-R 重序列化再写（幂等）；写前整文件 JSON 校验，
         写后重读断言（不一致自动回滚写前原文并报错，不静默）。
 
@@ -114,9 +116,17 @@ TABLES = {
 }
 
 
+def strip_type(name):
+    """物理列名 → 规格化名：剥 `>类型` 后缀（取首个 `>` 前部分，与导出器
+    parse_name 同一文法）。列名匹配统一先规格化——物理列带任意类型后缀
+    都不影响 required 校验与逻辑名→物理列解析。"""
+    return str(name).partition(">")[0]
+
+
 def _col(alias, logical):
-    """逻辑字段名 → 物理列名（无映射的表原样返回）。"""
-    return TABLES[alias].get("columns", {}).get(logical, logical)
+    """逻辑字段名 → 规格化物理列名（无映射的表原样返回；统一走 strip_type，
+    与 fmap 的「剥后缀名 → fid」键空间对齐）。"""
+    return strip_type(TABLES[alias].get("columns", {}).get(logical, logical))
 
 STARTED = time.strftime("%Y-%m-%dT%H:%M:%S")
 EXPORT_LOCK = threading.Lock()
@@ -330,9 +340,14 @@ def load_doc(alias):
     if (not isinstance(doc, dict) or not isinstance(doc.get("fields"), list)
             or not isinstance(doc.get("records"), list)):
         raise RuntimeError("%s 不是合法 .duowei 多维表格（缺 fields/records）" % spec["file"])
-    fmap = {}   # 字段名 → 字段 id
+    # 列名文法规格化：物理字段名剥 >类型 后缀建映射，读写一律落真实列 fid
+    # （列名再加/改类型后缀零影响；required/columns 逻辑契约不变）
+    fmap = {}   # 规格化字段名（strip_type 后）→ 字段 id
     for f in doc["fields"]:
-        fmap[f.get("name")] = f.get("id")
+        key = strip_type(f.get("name"))
+        if key in fmap:
+            raise RuntimeError("%s 存在规格化后同名的字段: %s" % (spec["file"], key))
+        fmap[key] = f.get("id")
     missing = [n for n in spec["required"] if n not in fmap]
     if missing:
         raise RuntimeError("%s 缺字段: %s" % (spec["file"], "/".join(missing)))

@@ -10,8 +10,8 @@
   - CustomPathConfig
   - FormationData
 状态: 已实现
-版本: 3
-更新日期: 2026-09-02
+版本: 4
+更新日期: 2026-09-05
 ---
 
 # SplinePathSystem 路径系统
@@ -112,7 +112,7 @@ SplinePathSystem 统一加载路径/阵型独立 JSON 配置，供 `FishData.Pat
 
 ## 四、相关文档
 
-- [鱼](鱼.md)
+- [鱼](鱼/鱼.md)
 - [FishSpawnSystem系统](FishSpawnSystem系统.md)
-- [框架设计文档](../../框架设计文档.md)
+- [框架设计文档](../框架设计文档.md)
 

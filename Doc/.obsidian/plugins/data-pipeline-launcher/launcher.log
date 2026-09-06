@@ -1,0 +1,46 @@
+2026-09-04T03:26:28.914Z plugin loaded, basePath=D:\Unity\Project\DragonBreakSeaHPGamepaly\LTPHDoc
+2026-09-04T03:26:30.196Z start requested
+2026-09-04T03:26:30.228Z uv spawned
+[export-tools 11:26:30] duowei-export-tools v2.0.0 listening on http://127.0.0.1:8712/ （repo=D:\Unity\Project\DragonBreakSeaHPGamepaly；duowei=D:\Unity\Project\DragonBreakSeaHPGamepaly\LTPHDoc\GameData\DuoWei；停止: 关闭本窗口 / POST /shutdown）
+[export-tools 11:26:40] 127.0.0.1 "GET /ping HTTP/1.1" 200 -
+[export-tools 11:26:40] 127.0.0.1 "GET /config HTTP/1.1" 200 -
+[export-tools 11:26:42] 127.0.0.1 "GET /list?table=path HTTP/1.1" 200 -
+[export-tools 11:26:48] 127.0.0.1 "GET /list?table=path HTTP/1.1" 200 -
+[export-tools 11:26:50] 127.0.0.1 "POST /shutdown HTTP/1.1" 200 -
+[export-tools 11:26:50] shutdown requested.
+2026-09-04T03:26:50.430Z stop: shutdown posted
+2026-09-04T03:26:50.645Z uv exited code=0
+2026-09-04T03:29:26.790Z plugin loaded, basePath=D:\Unity\Project\DragonBreakSeaHPGamepaly\LTPHDoc
+2026-09-04T03:29:28.731Z start requested
+2026-09-04T03:29:28.768Z uv spawned
+[export-tools 11:29:28] duowei-export-tools v2.0.0 listening on http://127.0.0.1:8712/ （repo=D:\Unity\Project\DragonBreakSeaHPGamepaly；duowei=D:\Unity\Project\DragonBreakSeaHPGamepaly\LTPHDoc\GameData\DuoWei；停止: 关闭本窗口 / POST /shutdown）
+[export-tools 11:29:33] 127.0.0.1 "GET /ping HTTP/1.1" 200 -
+[export-tools 11:29:33] 127.0.0.1 "GET /config HTTP/1.1" 200 -
+[export-tools 11:29:35] 127.0.0.1 "POST /shutdown HTTP/1.1" 200 -
+[export-tools 11:29:35] shutdown requested.
+2026-09-04T03:29:35.067Z stop: shutdown posted
+2026-09-04T03:29:35.276Z uv exited code=0
+2026-09-04T03:29:45.300Z plugin loaded, basePath=D:\Unity\Project\DragonBreakSeaHPGamepaly\LTPHDoc
+2026-09-04T03:29:48.915Z start requested
+2026-09-04T03:29:48.942Z uv spawned
+[export-tools 11:29:49] duowei-export-tools v2.0.0 listening on http://127.0.0.1:8712/ （repo=D:\Unity\Project\DragonBreakSeaHPGamepaly；duowei=D:\Unity\Project\DragonBreakSeaHPGamepaly\LTPHDoc\GameData\DuoWei；停止: 关闭本窗口 / POST /shutdown）
+[export-tools 11:29:52] 127.0.0.1 "GET /list?table=path HTTP/1.1" 200 -
+[export-tools 11:29:53] 127.0.0.1 "GET /ping HTTP/1.1" 200 -
+[export-tools 11:29:53] 127.0.0.1 "GET /config HTTP/1.1" 200 -
+[export-tools 11:31:05] export start: uv run LTPHDoc/GameData/tools/duowei_export.py (cwd=D:\Unity\Project\DragonBreakSeaHPGamepaly)
+[export-tools 11:31:06] export done: exit=0 0.2s
+[export-tools 11:31:06] 127.0.0.1 "POST /export HTTP/1.1" 200 -
+[export-tools 11:31:42] 127.0.0.1 "POST /shutdown HTTP/1.1" 200 -
+[export-tools 11:31:42] shutdown requested.
+2026-09-04T03:31:42.329Z stop: shutdown posted
+2026-09-04T03:31:42.544Z uv exited code=0
+2026-09-04T03:41:12.597Z start requested
+2026-09-04T03:41:12.597Z backend missing: D:\Unity\Project\DragonBreakSeaHPGamepaly\LTPHDoc\GameData\tools\导出工具后端.py
+2026-09-04T05:16:16.735Z start requested
+2026-09-04T05:16:16.736Z backend missing: D:\Unity\Project\DragonBreakSeaHPGamepaly\LTPHDoc\GameData\tools\导出工具后端.py
+2026-09-04T05:16:22.535Z start requested
+2026-09-04T05:16:22.536Z backend missing: D:\Unity\Project\DragonBreakSeaHPGamepaly\LTPHDoc\GameData\tools\导出工具后端.py
+2026-09-04T05:16:22.831Z start requested
+2026-09-04T05:16:22.831Z backend missing: D:\Unity\Project\DragonBreakSeaHPGamepaly\LTPHDoc\GameData\tools\导出工具后端.py
+2026-09-04T05:16:46.247Z start requested
+2026-09-04T05:16:46.248Z backend missing: D:\Unity\Project\DragonBreakSeaHPGamepaly\LTPHDoc\GameData\tools\导出工具后端.py

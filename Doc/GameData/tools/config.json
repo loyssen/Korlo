@@ -67,7 +67,7 @@
     }
   ],
   "output": {
-    "json": "../Export",
+    "json": "../../../Assets/StreamingAssets/KJson",
     "cs": {
       "core": "../Export/Generated/Core",
       "enum": "../Export/Generated/Enum",

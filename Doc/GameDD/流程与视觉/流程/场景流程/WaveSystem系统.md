@@ -7,8 +7,8 @@
 关联数据:
   - FishWaveData
 状态: 已实现
-版本: 3
-更新日期: 2026-09-02
+版本: 4
+更新日期: 2026-09-05
 ---
 
 # WaveSystem 关卡系统
@@ -128,7 +128,7 @@ graph TD
 ## 五、相关文档
 
 - [游戏流程](场景流程.md)
-- [FishSpawnSystem系统](FishSpawnSystem系统.md)
+- [FishSpawnSystem系统](../../../实体/FishSpawnSystem系统.md)
 - [鱼](../../../实体/鱼/鱼.md)
 
 
