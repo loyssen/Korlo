@@ -11,4 +11,7 @@ namespace Korlo.Demo;
 [GlobalClass]
 public partial class GameManager : ArchitectureViewNode
 {
+    /// <summary>装配完成后打开常驻 HUD。</summary>
+    protected override void OnAssembled() =>
+        GetArchitecture().GetModule<GameViewModule>().OpenView<HudView>();
 }

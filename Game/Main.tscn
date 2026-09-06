@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene load_steps=21 format=3]
 
 [ext_resource type="Script" path="res://Game/Nodes/GameManager.cs" id="1"]
 [ext_resource type="Script" path="res://Game/Nodes/DataModule.cs" id="2"]
@@ -12,12 +12,15 @@
 [ext_resource type="Script" path="res://Game/Flow/LoadingFlow.cs" id="16"]
 [ext_resource type="Script" path="res://Game/Flow/GeneratingFlow.cs" id="17"]
 [ext_resource type="Script" path="res://Game/Flow/RunningFlow.cs" id="18"]
+[ext_resource type="Script" path="res://Game/Nodes/GameViewModule.cs" id="19"]
+[ext_resource type="Script" path="res://Game/Nodes/HudView.cs" id="20"]
+[ext_resource type="Script" path="res://Game/Nodes/GameOverView.cs" id="21"]
 [ext_resource type="Script" path="res://Game/Flow/PlayerFlowLine.cs" id="9"]
 [ext_resource type="Script" path="res://Game/Flow/GunPawn.cs" id="10"]
 [ext_resource type="Script" path="res://Game/Flow/PreviewFlow.cs" id="11"]
 [ext_resource type="Script" path="res://Game/Flow/PlayingFlow.cs" id="12"]
 [ext_resource type="Script" path="res://Game/Flow/ExitFlow.cs" id="13"]
-[ext_resource type="Script" path="res://Game/Nodes/Hud.cs" id="14"]
+
 
 [node name="GameManager" type="Node"]
 script = ExtResource("1")
@@ -70,17 +73,69 @@ script = ExtResource("12")
 [node name="Exit" type="Node" parent="Flow/PlayerLine"]
 script = ExtResource("13")
 
-[node name="HUD" type="CanvasLayer" parent="."]
+[node name="View" type="Node" parent="."]
+script = ExtResource("19")
 
-[node name="Hud" type="Node" parent="HUD"]
-script = ExtResource("14")
+[node name="Global" type="Control" parent="View"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
 
-[node name="ScoreLabel" type="Label" parent="HUD/Hud"]
+[node name="HudView" type="Control" parent="View/Global"]
+script = ExtResource("20")
+mouse_filter = 2
+
+[node name="ScoreLabel" type="Label" parent="View/Global/HudView"]
+layout_mode = 0
 offset_left = 20.0
 offset_top = 12.0
 text = "分数 0"
 
-[node name="HintLabel" type="Label" parent="HUD/Hud"]
+[node name="HintLabel" type="Label" parent="View/Global/HudView"]
+layout_mode = 0
 offset_left = 20.0
 offset_top = 40.0
 text = "按 C 投币开始"
+
+[node name="GameOverView" type="Control" parent="View/Global"]
+script = ExtResource("21")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -80.0
+offset_right = 150.0
+offset_bottom = 80.0
+
+[node name="Title" type="Label" parent="View/Global/GameOverView"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 8.0
+offset_right = 300.0
+offset_bottom = 36.0
+theme_override_font_sizes/font_size = 28
+text = "本局结束"
+horizontal_alignment = 1
+
+[node name="FinalScore" type="Label" parent="View/Global/GameOverView"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 48.0
+offset_right = 300.0
+offset_bottom = 76.0
+theme_override_font_sizes/font_size = 22
+text = "最终分数 0"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="View/Global/GameOverView"]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 104.0
+offset_right = 200.0
+offset_bottom = 136.0
+text = "再来一局"

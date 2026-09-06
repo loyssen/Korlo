@@ -1,0 +1,46 @@
+using Korlo.Core;
+using Godot;
+using Korlo.Adapter;
+
+namespace Korlo.Demo;
+
+/// <summary>
+/// 常驻 HUD 视图（正规 View 形态）：OnOpen 时绑定数据域（打开时机晚于架构装配，
+/// 免首帧轮询）；操作提示随流程状态刷新。
+/// </summary>
+public partial class HudView : ViewNode
+{
+    private Label? _scoreLabel;
+    private Label? _hintLabel;
+
+    public override void _Ready()
+    {
+        _scoreLabel = GetNode<Label>("ScoreLabel");
+        _hintLabel = GetNode<Label>("HintLabel");
+    }
+
+    public override void OnOpen()
+    {
+        var domain = this.GetData<DemoGameDomain>();
+        void Refresh(int value) => _scoreLabel!.Text = $"分数 {value}";
+        domain.Score.Register(Refresh);
+        Refresh(domain.Score.Value);
+    }
+
+    public override void _Process(double delta)
+    {
+        _hintLabel!.Text = CurrentStateHint();
+    }
+
+    private string CurrentStateHint()
+    {
+        var line = GetArchitecture().GetModule<DemoFlowModule>().GetFlowline<PlayerFlowLine>();
+        return line?.CurrentState switch
+        {
+            PlayerFlowState.Preview => "按 C 投币开始",
+            PlayerFlowState.Playing => "空格开火（12 发）",
+            PlayerFlowState.Exit => "结算中…",
+            _ => "",
+        };
+    }
+}

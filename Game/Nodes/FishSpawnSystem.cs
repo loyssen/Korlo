@@ -26,6 +26,7 @@ public partial class FishSpawnSystem : SystemNode, IUpdate
             preload: 3, weight: 7);
         pool.RegisterFactory<FishPawn2D>("fishA_02", () => new FishPawn2D { BodyColor = Variant02 },
             weight: 3);
+        pool.RegisterFactory<ScoreEffect>("score", () => new ScoreEffect());
 
         // 活动域：视口 ± 边界余量（出界即完成回收）
         var rect = GetViewport().GetVisibleRect();
@@ -51,6 +52,14 @@ public partial class FishSpawnSystem : SystemNode, IUpdate
         if (_alive.Count == 0) return;
 
         var victim = _alive[_random.Next(_alive.Count)];
+        var view = this.GetModule<GameViewModule>();
+        var effect = view.CreateEffect<ScoreEffect>("score");
+        if (effect != null)
+        {
+            effect.Setup("+10", victim.Position);
+            view.EnqueueEffect(effect); // 队列按序播放（奖励演出不并发）
+        }
+
         DespawnFish(victim);
         // System→Data 为上层改下层：方法直调（Command 轨道是对 Controller 层的要求）
         this.GetData<DemoGameDomain>().Score.Value += 10;

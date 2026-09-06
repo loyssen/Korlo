@@ -35,9 +35,27 @@ public partial class ArchitectureViewNode : ControllerNode
         var modules = new List<ModuleNode>();
         CollectModules(this, modules);
         foreach (var module in modules)
+        {
             architecture.RegisterModule(module.GetType(), module);
 
+            // 框架基类别名注册（同一实例多键）：游戏桩类（如 PoolModule : PoolModuleNode）
+            // 按具体类型注册，框架代码按基类型取模块（GetModule<PoolModuleNode>）须经别名解析；
+            // 止于 ModuleNode 本身（多模块会撞键）
+            for (var t = module.GetType().BaseType;
+                 t != null && t != typeof(ModuleNode) && t.Namespace == nameof(Korlo.Adapter);
+                 t = t.BaseType)
+            {
+                architecture.RegisterModule(t, module);
+            }
+        }
+
         architecture.Initialize();
+        OnAssembled();
+    }
+
+    /// <summary>架构装配完成钩子（Initialize 之后调用；常驻视图打开等一次性启动动作在此）。</summary>
+    protected virtual void OnAssembled()
+    {
     }
 
     public override void _ExitTree()
