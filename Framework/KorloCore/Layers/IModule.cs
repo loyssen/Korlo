@@ -30,9 +30,16 @@ public abstract class ModuleBase : IModule
     /// <summary>加入子级系统（适配层扫描场景子节点后按顺序喂入；也可代码装配）。</summary>
     public void AddSystem(ISystem system) => _childSystems.Add(system);
 
+    /// <summary>子级系统清单（只读；收集/分配编排用）。</summary>
+    protected IReadOnlyList<ISystem> ChildSystems => _childSystems;
+
     void IInitializable.Init()
     {
         var architecture = ((IBelongToArchitecture)this).GetArchitecture();
+
+        // 子级系统注册前编排点：需要在其 OnInit 前完成准备（如数据灌装/视图分配）的模块在此覆盖
+        OnBeforeRegisterChildren(architecture);
+
         foreach (var system in _childSystems)
         {
             // 以运行时类型为键注册，注册即初始化（模块初始化期间架构已处于初始化态）
@@ -42,10 +49,17 @@ public abstract class ModuleBase : IModule
         OnInit();
     }
 
+    /// <summary>
+    /// 子级系统注册前的编排点（默认空）。此时系统已收集但尚未注册进架构（未触发其 OnInit）——
+    /// 需要为子系统预备数据/视图的模块（如 GameplayModuleBase 的灌装与从实例分配）在此完成，
+    /// 使子系统 OnInit 内即可安全取用。
+    /// </summary>
+    protected virtual void OnBeforeRegisterChildren(IArchitecture architecture) { }
+
     void IInitializable.Deinit() => OnDeinit();
 
     /// <summary>子级系统全部就绪后的模块初始化入口。</summary>
-    protected abstract void OnInit();
+    protected virtual void OnInit() { }
 
     protected virtual void OnDeinit() { }
 }
