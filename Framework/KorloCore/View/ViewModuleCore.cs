@@ -119,6 +119,7 @@ public interface IQueuedEffect
 public class EffectQueue
 {
     private readonly Queue<IQueuedEffect> _queue = new();
+    private IQueuedEffect? _playing;
 
     public int Count => _queue.Count;
 
@@ -129,12 +130,32 @@ public class EffectQueue
         _queue.Enqueue(effect);
     }
 
-    /// <summary>逐帧驱动：队首结束则出队；就绪则显示并开始播放。</summary>
+    /// <summary>
+    /// 逐帧驱动：队首只播一次（播过即进入"播完等结束"态——每帧重复 Play 会把
+    /// 特效计时反复清零导致永不结束、队列死锁）；结束则出队，下一个再播。
+    /// </summary>
     public void Tick()
     {
-        if (!_queue.TryPeek(out var effect)) return;
+        if (!_queue.TryPeek(out var effect))
+        {
+            _playing = null;
+            return;
+        }
 
-        if (effect.IsEffectEnded)
+        if (ReferenceEquals(_playing, effect))
+        {
+            // 播放中：等结束出队（null 判定兜底——特效被外部释放）
+            if (effect == null || effect.IsEffectEnded)
+            {
+                _queue.Dequeue();
+                _playing = null;
+            }
+
+            return;
+        }
+
+        // 新队首：未播先过时（池复用未重置等）直接丢弃；就绪则显示并开始播放（一次）
+        if (effect == null || effect.IsEffectEnded)
         {
             _queue.Dequeue();
             return;
@@ -144,8 +165,13 @@ public class EffectQueue
         {
             effect.SetActive(true);
             effect.Play();
+            _playing = effect;
         }
     }
 
-    public void Clear() => _queue.Clear();
+    public void Clear()
+    {
+        _queue.Clear();
+        _playing = null;
+    }
 }

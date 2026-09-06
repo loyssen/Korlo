@@ -121,4 +121,36 @@ public class EffectQueueTests
 
         Assert.Equal(0, effect.Plays);
     }
+
+    [Fact]
+    public void PlayingHead_NotReplayedEachTick()
+    {
+        // 回归：每帧重复 Play 会把特效计时反复清零 → 永不结束 → 队列死锁
+        var queue = new EffectQueue();
+        var effect = new FakeEffect();
+        queue.Enqueue(effect);
+
+        queue.Tick();
+        queue.Tick();
+        queue.Tick(); // 播放中：不再重播
+
+        Assert.Equal(1, effect.Plays);
+    }
+
+    [Fact]
+    public void StaleHead_EndedBeforePlay_IsDropped()
+    {
+        // 池复用未重置计时的特效入队即已结束：直接丢弃出队，不播放
+        var queue = new EffectQueue();
+        var stale = new FakeEffect { Ended = true };
+        var next = new FakeEffect();
+        queue.Enqueue(stale);
+        queue.Enqueue(next);
+
+        queue.Tick(); // stale 被丢弃
+        queue.Tick(); // next 正常播放
+
+        Assert.Equal(0, stale.Plays);
+        Assert.Equal(1, next.Plays);
+    }
 }
