@@ -5,6 +5,14 @@
     <RootNamespace>Korlo.Demo</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <!-- 主工程：Godot 项目根在仓库根（project.godot 处）——
+         源生成器按根计算 res:// 脚本路径，构建产物输出到根 .godot/mono/temp/bin（引擎游戏模式的装配位置）。
+         OutputPath 需显式覆写：Sdk.props 先于本文件求值，仅设 GodotProjectDir 不会重算输出路径 -->
+    <GodotProjectDir>$(MSBuildThisFileDirectory)../</GodotProjectDir>
+    <BaseOutputPath>$(MSBuildThisFileDirectory)../.godot/mono/temp/bin/</BaseOutputPath>
+    <OutputPath>$(MSBuildThisFileDirectory)../.godot/mono/temp/bin/$(Configuration)/</OutputPath>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)../.godot/mono/temp/obj/</BaseIntermediateOutputPath>
+    <IntermediateOutputPath>$(MSBuildThisFileDirectory)../.godot/mono/temp/obj/$(Configuration)/</IntermediateOutputPath>
   </PropertyGroup>
 
   <ItemGroup>

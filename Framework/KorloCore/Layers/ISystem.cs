@@ -2,10 +2,11 @@ namespace Korlo.Core;
 
 /// <summary>
 /// 系统层接口。多表现层共享的业务逻辑容器，
-/// 能力：获取 System/Data/Utility、收发 Event、注册监听。
+/// 能力：获取 Module/System/Data/Utility、收发 Event、注册监听
+/// （Module 与 System 可互相获取协作——对应 Unity 版设计约定）。
 /// </summary>
-public interface ISystem : IBelongToArchitecture, ICanSetArchitecture, ICanGetSystem, ICanGetData,
-    ICanGetUtility, ICanRegisterEvent, ICanSendEvent, IInitializable
+public interface ISystem : IBelongToArchitecture, ICanSetArchitecture, ICanGetModule, ICanGetSystem,
+    ICanGetData, ICanGetUtility, ICanRegisterEvent, ICanSendEvent, IInitializable
 {
 }
 

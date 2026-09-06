@@ -11,12 +11,14 @@ config_version=5
 [application]
 
 config/name="Korlo"
+run/main_scene="res://Game/Main.tscn"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
 [dotnet]
 
 project="Game/KorloDemo.csproj"
+project/assembly_name="KorloDemo"
 
 [physics]
 

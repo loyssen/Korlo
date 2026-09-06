@@ -23,6 +23,11 @@ public partial class ArchitectureViewNode : ControllerNode
         if (_architecture != null)
             return; // 幂等（重复 Ready 防护）
 
+        // Core 日志接管为引擎日志（组合根职责：框架日志从这里起进 Godot 控制台）
+        Core.KorloLog.InfoSink = m => GD.Print(m);
+        Core.KorloLog.WarningSink = m => GD.PushWarning(m);
+        Core.KorloLog.ErrorSink = m => GD.PushError(m);
+
         var architecture = new Core.Architecture();
         _architecture = architecture;
         Core.Architecture.Interface = architecture;

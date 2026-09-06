@@ -30,14 +30,30 @@ public partial class ModuleNode : Node, IModule
     /// <summary>加入子级系统（代码装配用；场景扫描在 _Ready 自动完成）。</summary>
     public void AddSystem(ISystem system) => _childSystems.Add(system);
 
+    /// <summary>子级系统清单（只读；收集/分配编排用）。</summary>
+    protected IReadOnlyList<ISystem> ChildSystems => _childSystems;
+
+    /// <summary>所属架构（_Ready 收集完成后可用；注册前为 null）。</summary>
+    protected IArchitecture? Architecture => _architecture;
+
     void IInitializable.Init()
     {
         var architecture = ((IBelongToArchitecture)this).GetArchitecture();
+
+        // 子级系统注册前编排点（与 Core ModuleBase 对等）：需要在其 OnInit 前完成准备的模块在此覆盖
+        OnBeforeRegisterChildren(architecture);
+
         foreach (var system in _childSystems)
             architecture.RegisterSystem(system.GetType(), system);
 
         OnInit();
     }
+
+    /// <summary>
+    /// 子级系统注册前的编排点（默认空；与 Core 的 ModuleBase.OnBeforeRegisterChildren 对等）。
+    /// 此时系统已收集（_Ready 完成）但尚未注册进架构——数据/视图预备在此完成。
+    /// </summary>
+    protected virtual void OnBeforeRegisterChildren(IArchitecture architecture) { }
 
     void IInitializable.Deinit() => OnDeinit();
 

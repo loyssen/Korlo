@@ -10,7 +10,7 @@ namespace Korlo.Core;
 /// 未分配（注册前/释放后）取数 → DataView 取用一次性告警 + null。
 /// 泛型域契约与自动绑定见 <see cref="GameplaySystem{T}"/>。
 /// </summary>
-public abstract class GameplaySystem : AbstractSystem
+public abstract class GameplaySystem : AbstractSystem, IGameplaySystem
 {
     /// <summary>
     /// 本系统所属数据域类型（多域路由键；泛型子类返回 typeof(T)，非泛型系统为 null）。
@@ -54,7 +54,21 @@ public abstract class GameplaySystem : AbstractSystem
         }
     }
 
-    /// <summary>分配从实例（internal：模块 CollectAndAssign 调用；告警标记复位）。</summary>
+    /// <summary>分配从实例（接口口：模块 CollectAndAssign 调用；告警标记复位）。</summary>
+    void IGameplaySystem.AssignDataView(GameplayData view) => AssignDataView(view);
+
+    /// <summary>
+    /// 释放从实例（接口口：壳模块注销路径调用）。释放后可经重跑 Recollect 重新分配；
+    /// 从实例整体丢弃即可，共享的类型索引内层容器不动。
+    /// </summary>
+    void IGameplaySystem.ReleaseDataView() => ReleaseDataView();
+
+    bool IGameplaySystem.DataReady
+    {
+        get => DataReady;
+        set => DataReady = value;
+    }
+
     internal void AssignDataView(GameplayData view)
     {
         _dataView = view;
