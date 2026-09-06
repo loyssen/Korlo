@@ -26,11 +26,18 @@ public partial class PlayingFlow : FlowStateNode<PlayerFlowState>
     {
         _elapsed++;
 
-        // 状态操作面影响玩法主体（主动玩法：玩家信号→主体）
+        // 状态操作面影响玩法主体（主动玩法：玩家信号→主体）；
+        // 每次开火击杀一条场上鱼——经架构事件通知对象侧（FishSpawnSystem 移除并计分）
         var gun = GetLine<PlayerFlowLine>()!.Actor;
         if (gun != null && _elapsed % 15 == 0)
         {
             gun.FiredCount++;
+            GetLine<PlayerFlowLine>()!.Architecture!.SendEvent(new FishKilledEvent
+            {
+                FishName = "游动鱼",
+                PlayerId = 1,
+                Volume = 10,
+            });
             GD.Print($"[Flow] Playing 第 {_elapsed} 帧：主体开火（累计 {gun.FiredCount}）");
         }
     }

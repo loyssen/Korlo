@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://Game/Nodes/GameManager.cs" id="1"]
 [ext_resource type="Script" path="res://Game/Nodes/DataModule.cs" id="2"]
@@ -13,6 +13,7 @@
 [ext_resource type="Script" path="res://Game/Flow/PreviewFlow.cs" id="11"]
 [ext_resource type="Script" path="res://Game/Flow/PlayingFlow.cs" id="12"]
 [ext_resource type="Script" path="res://Game/Flow/ExitFlow.cs" id="13"]
+[ext_resource type="Script" path="res://Game/Nodes/Hud.cs" id="14"]
 
 [node name="GameManager" type="Node"]
 script = ExtResource("1")
@@ -52,3 +53,13 @@ script = ExtResource("12")
 
 [node name="Exit" type="Node" parent="Flow/PlayerLine"]
 script = ExtResource("13")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Hud" type="Node" parent="HUD"]
+script = ExtResource("14")
+
+[node name="ScoreLabel" type="Label" parent="HUD/Hud"]
+offset_left = 20.0
+offset_top = 12.0
+text = "分数 0"

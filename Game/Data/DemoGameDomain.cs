@@ -14,6 +14,9 @@ public class DemoGameDomain : GameplayData
     /// <summary>投币数（流程条件消费：演示数据驱动转换）。</summary>
     public BindableProperty<int> Coins = new(0);
 
+    /// <summary>分数（击杀计分；HUD 订阅显示）。</summary>
+    public BindableProperty<int> Score = new(0);
+
     public override void OnDataInit()
     {
         base.OnDataInit();

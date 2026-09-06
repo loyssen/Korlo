@@ -5,54 +5,90 @@ using Korlo.Core;
 namespace Korlo.Demo;
 
 /// <summary>
-/// 鱼群生成系统——对象生成职责，归属 Pool 模块（系统的归属跟模块领域走：
-/// Gameplay 模块下才是玩法系统）。注册分组变体（fishA_01 权重 7 / fishA_02 权重 3），
-/// 验证加权随机、租借/归还复用（同引用）、池描述观测。
+/// 鱼群生成系统（Pool 模块）：注册视觉鱼变体并持续生成——左侧入场向右游动，
+/// 出界自动回池；订阅击杀事件（玩法侧经事件通知对象侧）随机移除场上鱼并计分。
 /// </summary>
 public partial class FishSpawnSystem : SystemNode, IUpdate
 {
-    private readonly List<PawnNode> _alive = new();
-    private PawnNode? _recycled;
+    private static readonly Color Variant01 = Colors.CornflowerBlue;
+    private static readonly Color Variant02 = Colors.Gold;
+
+    private readonly FastList<FishPawn2D> _alive = new();
+    private System.Numerics.Vector2 _boundsMin;
+    private System.Numerics.Vector2 _boundsMax;
     private int _frame;
+    private Random _random = new();
 
     protected override void OnInit()
     {
         var pool = this.GetModule<PoolModule>();
-        pool.RegisterFactory<FishPawn>("fishA_01", () => new FishPawn(), preload: 1, weight: 7);
-        pool.RegisterFactory<FishPawn>("fishA_02", () => new FishPawn(), weight: 3);
-        GD.Print($"[Pool] 已注册分组 fishA（01 权重7 / 02 权重3）。{string.Join("; ", pool.Describe())}");
-        this.RegisterTick(); // 逐帧驱动（UpdateDispatcher）
+        pool.RegisterFactory<FishPawn2D>("fishA_01", () => new FishPawn2D { BodyColor = Variant01 },
+            preload: 3, weight: 7);
+        pool.RegisterFactory<FishPawn2D>("fishA_02", () => new FishPawn2D { BodyColor = Variant02 },
+            weight: 3);
+
+        // 活动域：视口 ± 边界余量（出界即完成回收）
+        var rect = GetViewport().GetVisibleRect();
+        _boundsMin = new System.Numerics.Vector2(-80f, -80f);
+        _boundsMax = new System.Numerics.Vector2(rect.Size.X + 80f, rect.Size.Y + 80f);
+
+        // 击杀事件（玩法侧发出）→ 对象侧移除 + 计分（数据变更走 Command）
+        this.RegisterEvent<FishKilledEvent>(OnFishKilled);
+
+        GD.Print("[Pool] 已注册视觉鱼分组 fishA（01 蓝×7 / 02 金×3），鱼将持续游过屏幕");
+
+        this.RegisterTick(); // 逐帧驱动
+    }
+
+    private void OnFishKilled(FishKilledEvent e)
+    {
+        if (_alive.Count == 0) return;
+
+        var victim = _alive[_random.Next(_alive.Count)];
+        DespawnFish(victim);
+        // System→Data 为上层改下层：方法直调（Command 轨道是对 Controller 层的要求）
+        this.GetData<DemoGameDomain>().Score.Value += 10;
+
+        GD.Print($"[Pool] 击杀 {e.FishName}（玩家 {e.PlayerId}）→ 回收 {victim.PoolName}，+10 分");
     }
 
     public void OnUpdate(double delta)
     {
         _frame++;
-        var pool = this.GetModule<PoolModule>();
 
-        switch (_frame)
+        // 每 40 帧补充一批（画面持续有鱼）
+        if (_frame % 40 == 0)
         {
-            case 15:
-                for (var i = 0; i < 5; i++)
-                {
-                    var fish = pool.Spawn<FishPawn>("fishA"); // 组名 → 加权随机变体
-                    if (fish == null) continue;
-                    _alive.Add(fish);
-                    GD.Print($"[Pool] spawn#{i + 1}：变体={fish.PoolName}（实例 {fish.GetInstanceId():X}，OnSpawn 第 {fish.SpawnCount} 次）");
-                }
-
-                break;
-            case 45:
-                _recycled = _alive[0];
-                pool.Despawn(_recycled); // 归还 → OnDespawn + 停进程 + 入缓存
-                GD.Print($"[Pool] despawn 实例 {_recycled.GetInstanceId():X}（缓存复用待验证）");
-                break;
-            case 75:
-                // 精确名租借（确定性命中归还实例所在的池）——验证同引用复用
-                var again = pool.Spawn<FishPawn>("fishA_01");
-                var reused = again != null && again.GetInstanceId() == _recycled?.GetInstanceId();
-                GD.Print($"[Pool] 再租借 fishA_01 → 实例 {again?.GetInstanceId():X}，"
-                         + $"与归还实例同引用={reused}（OnSpawn 第 {again?.SpawnCount} 次，池复用{(reused ? "✓" : "✗")}）");
-                break;
+            SpawnFish();
+            SpawnFish();
         }
+    }
+
+    private void SpawnFish()
+    {
+        var fish = this.GetModule<PoolModule>().Spawn<FishPawn2D>("fishA");
+        if (fish == null) return;
+
+        // 装配移动：左侧场外入场，向右游，速度随机
+        var ctx = fish.Mover.Context;
+        ctx.Position = new System.Numerics.Vector2(-60f, 60f + _random.NextSingle() * (_boundsMax.Y - 120f));
+        ctx.Direction = System.Numerics.Vector2.UnitX;
+        ctx.Speed = 80f + _random.NextSingle() * 100f;
+        ctx.BoundsMin = _boundsMin;
+        ctx.BoundsMax = _boundsMax;
+        fish.Mover.SetStrategy(new LinearMove());
+
+        // 出界回收（池复用去重：先减后加）
+        fish.RecycleRequested -= OnFishRecycle;
+        fish.RecycleRequested += OnFishRecycle;
+        _alive.Add(fish);
+    }
+
+    private void OnFishRecycle(FishPawn2D fish) => DespawnFish(fish);
+
+    private void DespawnFish(FishPawn2D fish)
+    {
+        _alive.Remove(fish);
+        this.GetModule<PoolModule>().Despawn(fish);
     }
 }

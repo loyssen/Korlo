@@ -1,0 +1,38 @@
+using Godot;
+using Korlo.Adapter;
+using Korlo.Core;
+
+namespace Korlo.Adapter;
+
+/// <summary>
+/// 2D 视觉池化节点：ApplyPoolActive 联动 Visible（池内休眠 = 隐藏 + 停进程，
+/// 等价 Unity SetActive）。移动由 <see cref="MoverCore"/> 驱动（引擎无关坐标，此处同步）。
+/// </summary>
+public partial class PawnNode2D : Node2D, IPawnNode
+{
+    /// <summary>池回收键（池模块租借时写入）。</summary>
+    public Type? PoolType { get; set; }
+
+    /// <summary>注册名键（分组随机命中时为实际变体名）。</summary>
+    public string PoolName { get; set; } = string.Empty;
+
+    /// <summary>移动驱动器（引擎无关；_Process 同步到节点坐标；生成方装配策略）。</summary>
+    public MoverCore Mover { get; } = new();
+
+    public override void _Process(double delta)
+    {
+        Mover.Tick(delta);
+        Position = new Vector2(Mover.Context.Position.X, Mover.Context.Position.Y);
+    }
+
+    public virtual void OnSpawn()
+    {
+    }
+
+    public virtual void OnDespawn()
+    {
+    }
+
+    /// <summary>池激活状态：进程由池模块管理，此处联动可见性。</summary>
+    public virtual void ApplyPoolActive(bool active) => Visible = active;
+}

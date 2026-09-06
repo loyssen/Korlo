@@ -12,13 +12,13 @@ namespace Korlo.Adapter;
 [GlobalClass]
 public partial class PoolModuleNode : ModuleNode
 {
-    private TypedPoolHub<PawnNode> _hub = null!;
+    private TypedPoolHub<IPawnNode> _hub = null!;
 
     /// <summary>池枢纽（双键/分组/加权随机语义见 TypedPoolHub）。</summary>
-    public TypedPoolHub<PawnNode> Hub => _hub;
+    public TypedPoolHub<IPawnNode> Hub => _hub;
 
     protected override void OnBeforeRegisterChildren(IArchitecture architecture) =>
-        _hub = new TypedPoolHub<PawnNode>(onDestroy: node => node.QueueFree());
+        _hub = new TypedPoolHub<IPawnNode>(onDestroy: node => ((Node)node).QueueFree());
 
     protected override void OnDeinit() => _hub.Clear();
 
@@ -33,19 +33,19 @@ public partial class PoolModuleNode : ModuleNode
     /// <param name="preload">预加载数量</param>
     /// <param name="weight">分组随机权重（0=永不随机出现）</param>
     public void RegisterScene<T>(string name, PackedScene scene, int preload = 0, int weight = 1)
-        where T : PawnNode =>
+        where T : Node, IPawnNode =>
         RegisterFactory(name, () => scene.Instantiate<T>(), preload, weight);
 
     /// <summary>注册代码构造的变体到池（无场景资产时使用；参数语义同 RegisterScene）。</summary>
     public void RegisterFactory<T>(string name, Func<T> factory, int preload = 0, int weight = 1)
-        where T : PawnNode =>
+        where T : Node, IPawnNode =>
         Hub.Register(typeof(T), name, () => WrapFactory(factory), preload, weight,
             GetCategoryType(typeof(T)));
 
     // ══════════ Spawn / Despawn ══════════
 
     /// <summary>从池租借（精确名优先，miss 时同名分组加权随机）；租出实例已挂树、恢复进程与可见性。</summary>
-    public T? Spawn<T>(string name = "") where T : PawnNode
+    public T? Spawn<T>(string name = "") where T : Node, IPawnNode
     {
         var pawn = (T?)Hub.Spawn<T>(name);
         if (pawn == null) return null;
@@ -57,12 +57,12 @@ public partial class PoolModuleNode : ModuleNode
     }
 
     /// <summary>归还池（OnDespawn → 停用进程与可见性 → 入缓存）。</summary>
-    public void Despawn(PawnNode pawn)
+    public void Despawn(IPawnNode pawn)
     {
-        if (pawn == null) return;
+        if (pawn is not Node node) return;
 
         pawn.OnDespawn();
-        pawn.ProcessMode = ProcessModeEnum.Disabled;
+        node.ProcessMode = ProcessModeEnum.Disabled;
         pawn.ApplyPoolActive(false);
         Hub.Despawn(pawn);
     }
@@ -74,7 +74,7 @@ public partial class PoolModuleNode : ModuleNode
     /// 工厂包装：实例化后挂本模块子树并置为池内休眠态（停用进程 + 不可见），
     /// 租出时经 Spawn 恢复。
     /// </summary>
-    private T WrapFactory<T>(Func<T> factory) where T : PawnNode
+    private T WrapFactory<T>(Func<T> factory) where T : Node, IPawnNode
     {
         var node = factory();
         AddChild(node);
