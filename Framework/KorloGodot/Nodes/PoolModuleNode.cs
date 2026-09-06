@@ -26,7 +26,7 @@ public partial class PoolModuleNode : ModuleNode
 
     /// <summary>
     /// 注册场景变体到池。注册名含 `_` 自动归入前缀分组（Spawn(组名) 按权重随机选变体）；
-    /// 分类键自动推导（继承链上直接派生 PawnNode 的类型——Spawn&lt;Fish&gt; 与具体子类共享同池）。
+    /// 分类键自动推导（继承链上直接派生 PawnNode 的类型——Spawn&lt;基类&gt; 与具体子类共享同池）。
     /// </summary>
     /// <param name="name">注册名（场景变体名）</param>
     /// <param name="scene">场景（根节点须为 T）</param>
@@ -85,7 +85,7 @@ public partial class PoolModuleNode : ModuleNode
 
     /// <summary>
     /// 分类类型推导（Unity 版 GetCategoryType 语义）：继承链上直接派生 PawnNode 的类型
-    /// （TianWang → Fish；Fish 自身 → Fish 即实际类型，不另挂分类键）。
+    /// （Titan → Enemy；Enemy 自身即实际类型，不另挂分类键）。
     /// </summary>
     private static Type? GetCategoryType(Type type)
     {

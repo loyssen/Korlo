@@ -20,8 +20,8 @@ public interface IPooled
 /// 语义：
 /// - 双键索引：每 (类型, 名称) 一个独立 <see cref="ObjectPool{T}"/>；
 /// - 分类键共享：Register 的 categoryType 与实际类型共享同一池
-///   （如 Spawn&lt;Fish&gt; 与 Spawn&lt;TianWang&gt; 同名共享——适配层按继承链自动推分类）；
-/// - 分组随机：注册名含 <c>_</c> 自动归入前缀分组（如 fishA_01/fishA_02 → 组 fishA），
+///   （如 Spawn&lt;Enemy&gt; 与 Spawn&lt;Boss&gt; 同名共享——适配层按继承链自动推分类）；
+/// - 分组随机：注册名含 <c>_</c> 自动归入前缀分组（如 Enemy_01/Enemy_02 → 组 Enemy），
 ///   Spawn(组名) 时按 weight 加权随机选变体（0=该变体永不随机出现；全 0 回退均匀）；
 /// - 精确 Spawn(变体名) 不受分组影响。
 /// </summary>
@@ -77,7 +77,7 @@ public class TypedPoolHub<TBase> where TBase : class, IPooled
             }
         }
 
-        // 下划线分组：fishA_01 → 组 fishA
+        // 下划线分组：Enemy_01 → 组 Enemy
         var idx = name.IndexOf('_');
         if (idx > 0)
         {
@@ -101,7 +101,7 @@ public class TypedPoolHub<TBase> where TBase : class, IPooled
         if (_pools.TryGetValue((type, name), out var pool))
             return DoSpawn(pool, type, name);
 
-        // 2. 分组加权随机（如 fishA → 从 fishA_01/fishA_02 中按权重选）
+        // 2. 分组加权随机（如 Enemy → 从 Enemy_01/Enemy_02 中按权重选）
         if (name.Length > 0 && _groups.TryGetValue(name, out var group))
         {
             var candidates = new List<string>();
