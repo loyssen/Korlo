@@ -15,6 +15,9 @@ public class StateMachine<TState, TContext> where TState : struct, Enum
         public Action? Update;
         public Action? LateUpdate;
         public Action? FixedUpdate;
+
+        /// <summary>是否已进入（未进入过的状态不触发 Exit——修正 Unity 版初始态被虚发 Exit 的怪癖）。</summary>
+        public bool Entered;
     }
 
     private sealed class Transition
@@ -113,13 +116,17 @@ public class StateMachine<TState, TContext> where TState : struct, Enum
 
     public void ChangeState(TState newState)
     {
-        if (_states.TryGetValue(_currentState, out var current))
+        if (_states.TryGetValue(_currentState, out var current) && current.Entered)
             current.Exit?.Invoke();
 
         _currentState = newState;
         _runningTState = newState;
         _runningState = _states.TryGetValue(newState, out var next) ? next : null;
-        _runningState?.Enter?.Invoke();
+        if (_runningState != null)
+        {
+            _runningState.Entered = true;
+            _runningState.Enter?.Invoke();
+        }
     }
 
     /// <summary>逐帧驱动：全局/当前态转换检查优先，命中即换态并结束本帧回调。</summary>

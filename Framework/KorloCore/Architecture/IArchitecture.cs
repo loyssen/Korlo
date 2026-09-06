@@ -52,6 +52,9 @@ public interface IArchitecture
     /// <summary>按运行时 Type 获取（供条件系统按类型名解析路径）。</summary>
     object GetByType(Type type);
 
+    /// <summary>已注册的全部数据类型（条件系统按类型短名反查；流程线数据条件解析用）。</summary>
+    IEnumerable<Type> GetRegisteredDataTypes();
+
     // ---- 命令与查询 ----
 
     void SendCommand<TCommand>(TCommand command) where TCommand : ICommand;

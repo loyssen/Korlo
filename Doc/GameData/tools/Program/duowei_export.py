@@ -1079,7 +1079,7 @@ def body_subclass(model, sub):
     return L
 
 
-def collect_cs_files(builder):
+def collect_cs_files(builder, cfg):
     """全部模型 → {文件名（=类型名）: (类别, namespace 级代码行)}，每类型一个文件。
 
     类别（对应 output.cs 配置的子目录）：
@@ -1095,7 +1095,12 @@ def collect_cs_files(builder):
         if builder.declare(name, origin):
             files[name] = (cat, body)
 
+    # 框架核心已提供的枚举跳过发射（唯一所有权在 Core；生成类经 using 引用），
+    # 成员枚举名仍按 ename 引用——发射侧只跳过 enum 文件本身
+    core_enum_skip = set(cfg.get("core_enums", []))
     for em in builder.enum_registry.values():
+        if em.name in core_enum_skip:
+            continue
         add(em.name, "enum（表 %s）" % em.owner, body_enum(em), "enum")
     for sm in builder.struct_registry.values():
         cat = "core" if sm.model is None else "actor_data"  # 共享组装 struct / `:` 表 struct
@@ -1277,7 +1282,7 @@ def main():
         stats.append((jname, len(out_records), len(model.base_members), len(model.subtypes)))
 
     # 全部模型（含内嵌明细目标）逐类型按类别生成 cs 文本
-    files = collect_cs_files(builder)
+    files = collect_cs_files(builder, cfg)
     cs_texts = {}      # (类别目录, 文件名) → 文本
     for name in sorted(files):
         cat, body = files[name]

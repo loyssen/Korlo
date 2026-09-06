@@ -23,11 +23,16 @@ public class StateMachineTests
         var log = new List<string>();
         var fsm = new StateMachine<State, Context>(new Context(), State.Idle);
         fsm.AddState(State.Idle, enter: () => log.Add("idle:enter"), exit: () => log.Add("idle:exit"));
-        fsm.AddState(State.Run, enter: () => log.Add("run:enter"));
+        fsm.AddState(State.Run, enter: () => log.Add("run:enter"), exit: () => log.Add("run:exit"));
 
         fsm.ChangeState(State.Run);
 
-        Assert.Equal(new[] { "idle:exit", "run:enter" }, log);
+        // 初始态从未进入过 → 不虚发 Exit（进入过的状态才触发）
+        Assert.Equal(new[] { "run:enter" }, log);
+
+        fsm.ChangeState(State.Idle); // Run 已进入 → 先 Exit
+        fsm.ChangeState(State.Run);
+        Assert.Equal(new[] { "run:enter", "run:exit", "idle:enter", "idle:exit", "run:enter" }, log);
     }
 
     [Fact]

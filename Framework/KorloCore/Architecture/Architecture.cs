@@ -116,6 +116,9 @@ public class Architecture : IArchitecture
 
     public object GetByType(Type type) => _container.GetByType(type);
 
+    public IEnumerable<Type> GetRegisteredDataTypes() =>
+        _container.GetRegisteredTypes().Where(t => typeof(IData).IsAssignableFrom(t));
+
     // ---- 命令与查询 ----
 
     public void SendCommand<TCommand>(TCommand command) where TCommand : ICommand

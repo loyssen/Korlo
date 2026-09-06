@@ -47,6 +47,9 @@ public class IocContainer
 
     public bool IsRegistered<T>() where T : class => _instances.ContainsKey(typeof(T));
 
+    /// <summary>已注册的全部类型键（条件系统按类型短名反查等用途）。</summary>
+    public IEnumerable<Type> GetRegisteredTypes() => _instances.Keys;
+
     /// <summary>按运行时类型筛选全部同族实例（初始化编排遍历用）。</summary>
     public IEnumerable<T> GetInstancesByType<T>()
     {
