@@ -103,7 +103,6 @@ GameData/DuoWei/*.duowei  ──直出──▶  GameData/Export/*.json + Export
 - **本地服务怎么正确启动/判断还活着？** 首选 Obsidian 侧边栏 ▶「数据管线启动器」（静默后台，日志在插件目录 launcher.log）；或双击 `GameData/tools/Program/start.bat`——独立最小化窗口守护启动，不随启动它的终端关闭而死，启动器自检输出就绪 127.0.0.1:8712 或失败原因（关闭该窗口=服务停止）。判断服务是否活着：浏览器开 `http://127.0.0.1:8712/ping`，返回 `{"ok":true,...}` 即活（含 formation/path 表条数）。手动启动 `uv run GameData/tools/Program/server.py`；换端口 `-p <端口>`，页面侧用 `?dwport=<端口>` 或 `localStorage.dwBridgePort` 覆盖。file:// 页面 fetch localhost 无需额外浏览器设置（服务已开 CORS）；若被安全插件拦截，改用无插件浏览器窗口。
 - **在 Obsidian 内置浏览器（webviewer）打开编辑器，永远连不上服务？** Obsidian webviewer 沙箱 CSP 拦截页面向 http://127.0.0.1 的 fetch，属平台限制、服务侧无解。编辑器实测探测连不上时会在底部状态栏提示原因——复制本文件路径用系统浏览器（Chrome/Edge）打开即可正常连接。
 - **Obsidian 里符号名/中文表名显示异常？** 联系队长（有反转预案，勿自行改名）。
-- **顶部横幅「测试态」？** 表示 StreamingAssets 被 Unity 编辑器直改、与干净基线不一致——「一键还原」即可恢复。
 - **滑轮缩放后页面不重排/右边被裁？** 三个工具页内置缩放自适应（zfit）：HTML Reader 的滑轮缩放是视觉放大（视口宽度不变），页面会读取缩放值主动重排为恰好铺满可见区（放大→自动减列/侧栏下移，可滚动）；若个别页面未刷新，重开该页即可。
 - **服务写后 Obsidian 没刷新？** 回到该多维表格笔记重新打开/切换视图即可（服务每次请求重读文件，无缓存竞争）。
 
