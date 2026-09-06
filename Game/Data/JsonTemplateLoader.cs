@@ -14,6 +14,7 @@ public static class JsonTemplateLoader
     {
         IncludeFields = true,
         PropertyNameCaseInsensitive = true,
+        Converters = { new System.Text.Json.Serialization.JsonStringEnumConverter() },
     };
 
     public static T[] Load<T>(string resPath)

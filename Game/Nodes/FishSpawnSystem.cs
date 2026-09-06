@@ -32,10 +32,16 @@ public partial class FishSpawnSystem : SystemNode, IUpdate
         _boundsMin = new System.Numerics.Vector2(-80f, -80f);
         _boundsMax = new System.Numerics.Vector2(rect.Size.X + 80f, rect.Size.Y + 80f);
 
-        // 击杀事件（玩法侧发出）→ 对象侧移除 + 计分（数据变更走 Command）
+        // 击杀事件（玩法侧发出）→ 对象侧移除 + 计分
         this.RegisterEvent<FishKilledEvent>(OnFishKilled);
+        // 波次事件（场景流程时间轴发出）→ 对象侧生成（流程间协作 = 经架构间接影响）
+        this.RegisterEvent<WaveEvent>(_ =>
+        {
+            SpawnFish();
+            SpawnFish();
+        });
 
-        GD.Print("[Pool] 已注册视觉鱼分组 fishA（01 蓝×7 / 02 金×3），鱼将持续游过屏幕");
+        GD.Print("[Pool] 已注册视觉鱼分组 fishA（01 蓝×7 / 02 金×3），生成节奏由场景流程时间轴驱动");
 
         this.RegisterTick(); // 逐帧驱动
     }
@@ -55,13 +61,6 @@ public partial class FishSpawnSystem : SystemNode, IUpdate
     public void OnUpdate(double delta)
     {
         _frame++;
-
-        // 每 40 帧补充一批（画面持续有鱼）
-        if (_frame % 40 == 0)
-        {
-            SpawnFish();
-            SpawnFish();
-        }
     }
 
     private void SpawnFish()
