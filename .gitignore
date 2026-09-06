@@ -24,6 +24,11 @@ Doc/.trash/
 __pycache__/
 *.pyc
 
+# Godot 脚本 UID：仅引擎加载的脚本需要（KorloGodot/Game 保留入库）；
+# 纯 C# 工程（KorloCore）与测试不为 Godot 所加载，uid 属噪音
+Framework/KorloCore/**/*.uid
+Tests/**/*.uid
+
 # 系统
 .DS_Store
 Thumbs.db
