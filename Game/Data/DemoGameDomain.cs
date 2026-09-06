@@ -9,26 +9,26 @@ namespace Korlo.Demo;
 /// </summary>
 public class DemoGameDomain : GameplayData
 {
-    public DemoGameDomain() => PlayerCount.Value = 1;
+	public DemoGameDomain() => PlayerCount.Value = 1;
 
-    /// <summary>投币数（流程条件消费：演示数据驱动转换）。</summary>
-    public BindableProperty<int> Coins = new(0);
+	/// <summary>投币数（流程条件消费：演示数据驱动转换）。</summary>
+	public BindableProperty<int> Coins = new(0);
 
-    /// <summary>分数（击杀计分；HUD 订阅显示）。</summary>
-    public BindableProperty<int> Score = new(0);
+	/// <summary>分数（击杀计分；HUD 订阅显示）。</summary>
+	public BindableProperty<int> Score = new(0);
 
-    public override void OnDataInit()
-    {
-        base.OnDataInit();
+	public override void OnDataInit()
+	{
+		base.OnDataInit();
 
-        GameplayModuleBase.DataFiller += data =>
-        {
-            // 懒灌装：按系统声明按需加载（EnsureLoaded 驱动）
-            data.RegisterLazyFill<FishData>(() =>
-                data.InitData(JsonTemplateLoader.Load<FishData>("res://GameData/FishData.json")));
-            data.RegisterLazyFill<FormationData>(() =>
-                data.InitData(JsonTemplateLoader.Load<FormationData>("res://GameData/FormationData.json")));
-            // 注：PathConfig 为无基类普通类（路径系统数据），随 Flow 模块接入时另行装载
-        };
-    }
+		GameplayModuleBase.DataFiller += data =>
+		{
+			// 懒灌装：按系统声明按需加载（EnsureLoaded 驱动）
+			data.RegisterLazyFill<FishData>(() =>
+				data.InitData(JsonTemplateLoader.Load<FishData>("res://GameData/FishData.json")));
+			data.RegisterLazyFill<FormationData>(() =>
+				data.InitData(JsonTemplateLoader.Load<FormationData>("res://GameData/FormationData.json")));
+			// 注：PathConfig 为无基类普通类（路径系统数据），随 Flow 模块接入时另行装载
+		};
+	}
 }

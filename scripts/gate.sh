@@ -15,9 +15,11 @@ echo "$EXPORT_OUT"
 echo "$EXPORT_OUT" | grep -q 'FAIL=0' || { echo '✗ 导出门禁未过（FAIL≠0）'; exit 1; }
 
 echo '════ 4/4 Demo 无头冒烟 ════'
-DEMO_OUT=$(timeout 90 godot-mono --headless --path . --quit-after 95 2>&1 || true)
+DEMO_OUT=$(timeout 90 godot-mono --headless --fixed-fps 60 --path . --quit-after 800 2>&1 || true)
 echo "$DEMO_OUT" | grep -q '\[Demo\] 伤害系统就绪' \
   || { echo '✗ Demo 冒烟未过（未见到就绪日志）'; echo "$DEMO_OUT" | tail -10; exit 1; }
-echo "$DEMO_OUT" | grep '\[Demo\]'
+echo "$DEMO_OUT" | grep -q '\[Pool\] 击杀' \
+  || { echo '✗ Demo 冒烟未过（击杀/特效路径未覆盖）'; echo "$DEMO_OUT" | tail -10; exit 1; }
+echo "$DEMO_OUT" | grep '\[Demo\] 伤害系统就绪'
 
 echo '════ 门禁全绿 ✔ ════'

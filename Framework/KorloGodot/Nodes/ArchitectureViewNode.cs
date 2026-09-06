@@ -42,7 +42,7 @@ public partial class ArchitectureViewNode : ControllerNode
             // 按具体类型注册，框架代码按基类型取模块（GetModule<PoolModuleNode>）须经别名解析；
             // 止于 ModuleNode 本身（多模块会撞键）
             for (var t = module.GetType().BaseType;
-                 t != null && t != typeof(ModuleNode) && t.Namespace == nameof(Korlo.Adapter);
+                 t != null && t != typeof(ModuleNode) && t.Namespace == typeof(ModuleNode).Namespace;
                  t = t.BaseType)
             {
                 architecture.RegisterModule(t, module);

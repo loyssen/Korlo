@@ -10,32 +10,32 @@ namespace Korlo.Demo;
 /// </summary>
 public partial class GeneratingFlow : FlowStateNode<SceneFlowState>
 {
-    public GeneratingFlow() => State = SceneFlowState.Generating;
+	public GeneratingFlow() => State = SceneFlowState.Generating;
 
 
-    public override FlowTransition<SceneFlowState>[]? Transitions => new[]
-    {
-        new FlowTransition<SceneFlowState>(SceneFlowState.Running),
-    };
+	public override FlowTransition<SceneFlowState>[]? Transitions => new[]
+	{
+		new FlowTransition<SceneFlowState>(SceneFlowState.Running),
+	};
 
-    public override Func<SceneFlowState, SceneFlowState, bool>[]? TransitionConditions =>
-        new Func<SceneFlowState, SceneFlowState, bool>[]
-        {
-            (_, _) => GetLine<SceneFlowLine>()!.Level != null,
-        };
+	public override Func<SceneFlowState, SceneFlowState, bool>[]? TransitionConditions =>
+		new Func<SceneFlowState, SceneFlowState, bool>[]
+		{
+			(_, _) => GetLine<SceneFlowLine>()!.Level != null,
+		};
 
-    public override void OnEnter()
-    {
-        var architecture = GetLine<SceneFlowLine>()!.Architecture!;
-        var gameplay = architecture.GetModule<GameplayModule>();
+	public override void OnEnter()
+	{
+		var architecture = GetLine<SceneFlowLine>()!.Architecture!;
+		var gameplay = architecture.GetModule<GameplayModule>();
 
-        // 关卡模板入数据域（外界唯一写入口 = 模块 API）
-        var levels = JsonTemplateLoader.Load<FishWaveData>("res://GameData/FishWaveData.json");
-        gameplay.Data.InitData(levels);
-        GetLine<SceneFlowLine>()!.Level = levels[0];
-        var level = levels[0];
+		// 关卡模板入数据域（外界唯一写入口 = 模块 API）
+		var levels = JsonTemplateLoader.Load<FishWaveData>("res://GameData/FishWaveData.json");
+		gameplay.Data.InitData(levels);
+		GetLine<SceneFlowLine>()!.Level = levels[0];
+		var level = levels[0];
 
-        GD.Print($"[Scene] 进入 Generating：装载关卡 {levels.Length} 个，选定《{level.Name}》"
-                 + $"（时长 {level.Duration:F0}s，时间轴 {level.Timeline?.Count ?? 0} 事件）");
-    }
+		GD.Print($"[Scene] 进入 Generating：装载关卡 {levels.Length} 个，选定《{level.Name}》"
+				 + $"（时长 {level.Duration:F0}s，时间轴 {level.Timeline?.Count ?? 0} 事件）");
+	}
 }

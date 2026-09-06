@@ -10,24 +10,24 @@ namespace Korlo.Demo;
 /// </summary>
 public static class JsonTemplateLoader
 {
-    private static readonly JsonSerializerOptions Options = new()
-    {
-        IncludeFields = true,
-        PropertyNameCaseInsensitive = true,
-        Converters = { new System.Text.Json.Serialization.JsonStringEnumConverter() },
-    };
+	private static readonly JsonSerializerOptions Options = new()
+	{
+		IncludeFields = true,
+		PropertyNameCaseInsensitive = true,
+		Converters = { new System.Text.Json.Serialization.JsonStringEnumConverter() },
+	};
 
-    public static T[] Load<T>(string resPath)
-    {
-        using var file = Godot.FileAccess.Open(resPath, Godot.FileAccess.ModeFlags.Read);
-        if (file == null)
-        {
-            var error = Godot.FileAccess.GetOpenError();
-            GD.PushError($"[JsonTemplateLoader] 无法打开 {resPath}（错误：{error}）");
-            return Array.Empty<T>();
-        }
+	public static T[] Load<T>(string resPath)
+	{
+		using var file = Godot.FileAccess.Open(resPath, Godot.FileAccess.ModeFlags.Read);
+		if (file == null)
+		{
+			var error = Godot.FileAccess.GetOpenError();
+			GD.PushError($"[JsonTemplateLoader] 无法打开 {resPath}（错误：{error}）");
+			return Array.Empty<T>();
+		}
 
-        var json = file.GetAsText();
-        return JsonSerializer.Deserialize<T[]>(json, Options) ?? Array.Empty<T>();
-    }
+		var json = file.GetAsText();
+		return JsonSerializer.Deserialize<T[]>(json, Options) ?? Array.Empty<T>();
+	}
 }
