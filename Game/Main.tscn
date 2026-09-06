@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://Game/Nodes/GameManager.cs" id="1"]
 [ext_resource type="Script" path="res://Game/Nodes/DataModule.cs" id="2"]
@@ -7,6 +7,12 @@
 [ext_resource type="Script" path="res://Game/Nodes/GameplayModule.cs" id="5"]
 [ext_resource type="Script" path="res://Game/Nodes/DamageSystem.cs" id="6"]
 [ext_resource type="Script" path="res://Game/Nodes/FishSpawnSystem.cs" id="7"]
+[ext_resource type="Script" path="res://Game/Flow/DemoFlowModule.cs" id="8"]
+[ext_resource type="Script" path="res://Game/Flow/PlayerFlowLine.cs" id="9"]
+[ext_resource type="Script" path="res://Game/Flow/GunPawn.cs" id="10"]
+[ext_resource type="Script" path="res://Game/Flow/PreviewFlow.cs" id="11"]
+[ext_resource type="Script" path="res://Game/Flow/PlayingFlow.cs" id="12"]
+[ext_resource type="Script" path="res://Game/Flow/ExitFlow.cs" id="13"]
 
 [node name="GameManager" type="Node"]
 script = ExtResource("1")
@@ -28,3 +34,21 @@ script = ExtResource("6")
 
 [node name="FishSpawnSystem" type="Node" parent="Gameplay"]
 script = ExtResource("7")
+
+[node name="Flow" type="Node" parent="."]
+script = ExtResource("8")
+
+[node name="PlayerLine" type="Node" parent="Flow"]
+script = ExtResource("9")
+
+[node name="Gun" type="Node" parent="Flow/PlayerLine"]
+script = ExtResource("10")
+
+[node name="Preview" type="Node" parent="Flow/PlayerLine"]
+script = ExtResource("11")
+
+[node name="Playing" type="Node" parent="Flow/PlayerLine"]
+script = ExtResource("12")
+
+[node name="Exit" type="Node" parent="Flow/PlayerLine"]
+script = ExtResource("13")
