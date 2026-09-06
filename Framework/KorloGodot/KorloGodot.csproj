@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
-    <RootNamespace>Korlo.Godot</RootNamespace>
+    <RootNamespace>Korlo.Adapter</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <!-- 库工程：Godot 根同样在仓库根（源生成器按根计算 res:// 脚本路径），

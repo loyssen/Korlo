@@ -18,10 +18,10 @@ public static class JsonTemplateLoader
 
     public static T[] Load<T>(string resPath)
     {
-        using var file = global::Godot.FileAccess.Open(resPath, global::Godot.FileAccess.ModeFlags.Read);
+        using var file = Godot.FileAccess.Open(resPath, Godot.FileAccess.ModeFlags.Read);
         if (file == null)
         {
-            var error = global::Godot.FileAccess.GetOpenError();
+            var error = Godot.FileAccess.GetOpenError();
             GD.PushError($"[JsonTemplateLoader] 无法打开 {resPath}（错误：{error}）");
             return Array.Empty<T>();
         }

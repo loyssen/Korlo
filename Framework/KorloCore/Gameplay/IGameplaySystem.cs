@@ -3,7 +3,7 @@ namespace Korlo.Core;
 /// <summary>
 /// 玩法系统契约（模块收集/分配的消费者视角）。两种宿主形态共用：
 /// 纯 C# 的 <see cref="GameplaySystem"/>（经 AbstractSystem）与引擎适配层的节点形态
-/// （如 Korlo.Godot 的 GameplaySystemNode）。模块经本接口枚举声明、分配/释放从实例视图。
+/// （如 Korlo.Adapter 的 GameplaySystemNode）。模块经本接口枚举声明、分配/释放从实例视图。
 /// 成员为框架编排口，游戏代码不应直接调用 Assign/Release 或改写 DataReady。
 /// </summary>
 public interface IGameplaySystem

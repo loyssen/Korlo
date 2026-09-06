@@ -1,7 +1,7 @@
 using Godot;
 using Korlo.Core;
 
-namespace Korlo.Godot;
+namespace Korlo.Adapter;
 
 /// <summary>架构事件注销句柄的节点生命周期扩展。</summary>
 public static class UnRegisterExtensions

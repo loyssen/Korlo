@@ -1,7 +1,7 @@
 using Godot;
 using Korlo.Core;
 
-namespace Korlo.Godot;
+namespace Korlo.Adapter;
 
 /// <summary>
 /// 玩法系统节点形态（对应 Core 的 <see cref="GameplaySystem"/>）。

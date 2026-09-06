@@ -1,7 +1,7 @@
 using Godot;
 using Korlo.Core;
 
-namespace Korlo.Godot;
+namespace Korlo.Adapter;
 
 /// <summary>
 /// 架构入口节点。挂场景根（GameManager）：
