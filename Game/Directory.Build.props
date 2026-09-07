@@ -1,0 +1,12 @@
+<Project>
+  <!-- 主工程：产物输出到仓库根 .godot/mono/temp（引擎游戏模式的装配位；
+       见框架设计文档 §8.2 多工程装配） -->
+  <PropertyGroup>
+    <!-- Godot 根在仓库根（project.godot 处；源生成器按根计算 res:// 脚本路径） -->
+    <GodotProjectDir>$(MSBuildThisFileDirectory)../</GodotProjectDir>
+    <BaseOutputPath>$(MSBuildThisFileDirectory)../.godot/mono/temp/bin/</BaseOutputPath>
+    <OutputPath>$(MSBuildThisFileDirectory)../.godot/mono/temp/bin/$(Configuration)/</OutputPath>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)../.godot/mono/temp/obj/</BaseIntermediateOutputPath>
+    <IntermediateOutputPath>$(MSBuildThisFileDirectory)../.godot/mono/temp/obj/$(Configuration)/</IntermediateOutputPath>
+  </PropertyGroup>
+</Project>

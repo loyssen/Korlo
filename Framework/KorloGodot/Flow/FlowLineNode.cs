@@ -19,7 +19,7 @@ public abstract partial class FlowLineNodeBase : Node
 /// 经 <see cref="_Process"/> 自驱动（先查转换再回调当前状态——数据一变下一帧即转）。
 /// 转换双轨制与数据条件语义见框架设计文档 §9.3。泛型类不可挂场景——游戏层用具体子类。
 /// </summary>
-public partial class FlowLineNode<TState> : FlowLineNodeBase where TState : struct, Enum
+public partial class FlowLineNode<TState> : FlowLineNodeBase, ILateUpdate where TState : struct, Enum
 {
     public TState InitialState { get; set; }
 
@@ -40,6 +40,7 @@ public partial class FlowLineNode<TState> : FlowLineNodeBase where TState : stru
         foreach (var state in states)
             state.LineBase = this;
         Line.Build(states, architecture);
+        this.RegisterTick(); // 后期通道（分发节点清场时统一注销）
 
         KorloLog.Info($"[Flow] {GetType().Name} 构建完成（{states.Count} 状态），进入初始态 {Line.CurrentState}");
     }
@@ -47,6 +48,9 @@ public partial class FlowLineNode<TState> : FlowLineNodeBase where TState : stru
     public override void _Process(double delta) => Line?.Update();
 
     public override void _PhysicsProcess(double delta) => Line?.FixedUpdate();
+
+    /// <summary>后期驱动经 UpdateDispatcher（Godot 无 _LateProcess；场景无分发节点时静默跳过）。</summary>
+    public void OnLateUpdate(double delta) => Line?.LateUpdate();
 
     private static void CollectChildStates(Node node, List<FlowStateNode<TState>> sink)
     {

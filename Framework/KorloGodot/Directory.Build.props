@@ -1,0 +1,11 @@
+<Project>
+  <!-- 引擎适配层：输出/中间目录保持本工程目录（框架主工程产物才进根 .godot） -->
+  <PropertyGroup>
+    <!-- Godot 根在仓库根（源生成器按根计算 res:// 脚本路径） -->
+    <GodotProjectDir>$(MSBuildThisFileDirectory)../../</GodotProjectDir>
+    <BaseOutputPath>$(MSBuildProjectDirectory)/.godot/mono/temp/bin/</BaseOutputPath>
+    <OutputPath>$(MSBuildProjectDirectory)/.godot/mono/temp/bin/$(Configuration)/</OutputPath>
+    <BaseIntermediateOutputPath>$(MSBuildProjectDirectory)/.godot/mono/temp/obj/</BaseIntermediateOutputPath>
+    <IntermediateOutputPath>$(MSBuildProjectDirectory)/.godot/mono/temp/obj/$(Configuration)/</IntermediateOutputPath>
+  </PropertyGroup>
+</Project>

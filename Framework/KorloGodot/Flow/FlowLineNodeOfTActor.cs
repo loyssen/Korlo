@@ -8,7 +8,7 @@ namespace Korlo.Adapter;
 /// 状态机以 <see cref="Actor"/> 为上下文——玩家化身或子玩法焦点（子流程可换主体，见 §9.3）。
 /// 主体解析：ActorPath 指定（缺省时自动搜索子树第一个 TActor 节点）。
 /// </summary>
-public partial class FlowLineNode<TState, TActor> : FlowLineNodeBase
+public partial class FlowLineNode<TState, TActor> : FlowLineNodeBase, ILateUpdate
     where TState : struct, Enum where TActor : Node
 {
     public TState InitialState { get; set; }
@@ -39,6 +39,7 @@ public partial class FlowLineNode<TState, TActor> : FlowLineNodeBase
             state.LineBase = this;
         Line.Build(states, architecture);
 
+        this.RegisterTick(); // 后期通道（分发节点清场时统一注销）
         KorloLog.Info($"[Flow] {GetType().Name} 构建完成（{states.Count} 状态，主体 {actor?.Name ?? "无"}），"
                       + $"进入初始态 {Line.CurrentState}");
     }
@@ -46,6 +47,9 @@ public partial class FlowLineNode<TState, TActor> : FlowLineNodeBase
     public override void _Process(double delta) => Line?.Update();
 
     public override void _PhysicsProcess(double delta) => Line?.FixedUpdate();
+
+    /// <summary>后期驱动经 UpdateDispatcher（Godot 无 _LateProcess；场景无分发节点时静默跳过）。</summary>
+    public void OnLateUpdate(double delta) => Line?.LateUpdate();
 
     private TActor? ResolveActor()
     {

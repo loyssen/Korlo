@@ -5,13 +5,6 @@
     <RootNamespace>Korlo.Adapter</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <!-- 库工程：Godot 根同样在仓库根（源生成器按根计算 res:// 脚本路径），
-         但输出/中间目录覆写回本工程目录——避免与主工程共享 obj（project.assets.json 冲突） -->
-    <GodotProjectDir>$(MSBuildThisFileDirectory)../../</GodotProjectDir>
-    <BaseOutputPath>$(MSBuildProjectDirectory)/.godot/mono/temp/bin/</BaseOutputPath>
-    <OutputPath>$(MSBuildProjectDirectory)/.godot/mono/temp/bin/$(Configuration)/</OutputPath>
-    <BaseIntermediateOutputPath>$(MSBuildProjectDirectory)/.godot/mono/temp/obj/</BaseIntermediateOutputPath>
-    <IntermediateOutputPath>$(MSBuildProjectDirectory)/.godot/mono/temp/obj/$(Configuration)/</IntermediateOutputPath>
   </PropertyGroup>
 
   <ItemGroup>

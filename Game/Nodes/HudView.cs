@@ -19,8 +19,12 @@ public partial class HudView : ViewNode
         _hintLabel = GetNode<Label>("HintLabel");
     }
 
+    private bool _scoreBound;
+
     public override void OnOpen()
     {
+        if (_scoreBound) return; // 关而复开不重复订阅
+        _scoreBound = true;
         var domain = this.GetData<DemoGameDomain>();
         void Refresh(int value) => _scoreLabel!.Text = $"分数 {value}";
         domain.Score.Register(Refresh);
