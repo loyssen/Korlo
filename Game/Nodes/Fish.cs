@@ -18,9 +18,35 @@ public partial class Fish : PawnNode2D
 
     public int SpawnCount;
 
+    /// <summary>已承受击中次数（大鱼二段：首击减速，二击回收）。</summary>
+    public int Hits;
+
     public Fish() => Mover.Completed += _ => RecycleRequested?.Invoke(this);
 
-    public override void OnSpawn() => SpawnCount++;
+    public override void OnSpawn()
+    {
+        SpawnCount++;
+        Hits = 0;
+        Mover.SpeedScale = 1f;   // 复用实例复位（上一次出场的减速不带入）
+        Modulate = Colors.White;
+    }
+
+    /// <summary>是否大鱼（二段击杀：首击减速受创、二击回收）。</summary>
+    public bool IsBigFish => PoolName == "fishA_02";
+
+    /// <summary>承受一次击中：返回 true = 本次击杀（大鱼二段，其余一击）。</summary>
+    public bool TakeHit()
+    {
+        Hits++;
+        var killed = !IsBigFish || Hits >= 2;
+        if (!killed)
+        {
+            Mover.SpeedScale = 0.5f; // 首击减速 50%
+            Modulate = new Color(1f, 0.6f, 0.6f); // 受创泛红
+        }
+        return killed;
+    }
+
 
     public override void _Draw()
     {

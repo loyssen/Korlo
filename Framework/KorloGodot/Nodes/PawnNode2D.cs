@@ -19,10 +19,19 @@ public partial class PawnNode2D : Node2D, IPawnNode
     /// <summary>移动驱动器（引擎无关；_Process 同步到节点坐标；生成方装配策略）。</summary>
     public MoverCore Mover { get; } = new();
 
+    private System.Numerics.Vector2 _syncedFacing;
+
     public override void _Process(double delta)
     {
         Mover.Tick(delta);
         Position = new Vector2(Mover.Context.Position.X, Mover.Context.Position.Y);
+
+        // 朝向同步：策略经 Context.FaceDirection 写入（变更才更新——免每帧设置旋转）
+        if (Mover.Context.Facing != _syncedFacing)
+        {
+            _syncedFacing = Mover.Context.Facing;
+            Rotation = MathF.Atan2(_syncedFacing.Y, _syncedFacing.X);
+        }
     }
 
     public virtual void OnSpawn()

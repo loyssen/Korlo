@@ -99,3 +99,154 @@ public class MovementTests
         public bool IsCompleted(MovementContext context) => false;
     }
 }
+
+public class MoverCoreControlTests
+{
+    private class ProbeStrategy : IMoveStrategy
+    {
+        public double LastDelta;
+        public int Ticks;
+
+        public void OnEnter(MovementContext context) { }
+        public void Tick(MovementContext context, double delta)
+        {
+            LastDelta = delta;
+            Ticks++;
+        }
+        public void OnExit(MovementContext context) { }
+        public bool IsCompleted(MovementContext context) => false;
+    }
+
+    private sealed class ProbeStrategyB : ProbeStrategy { }
+
+    [Fact]
+    public void SpeedScale_ScalesTickTime()
+    {
+        var mover = new MoverCore { SpeedScale = 0.5f };
+        var probe = new ProbeStrategy();
+        mover.SetStrategy(probe);
+
+        mover.Tick(1.0);
+
+        Assert.Equal(0.5, probe.LastDelta, 3);
+    }
+
+    [Fact]
+    public void Gates_BlockTick_StrategyKept()
+    {
+        var mover = new MoverCore();
+        var probe = new ProbeStrategy();
+        mover.SetStrategy(probe);
+
+        mover.MoveEnabled = false;
+        mover.Tick(1.0);
+        mover.MoveEnabled = true;
+        mover.TickEnabled = false; // 群控关
+        mover.Tick(1.0);
+
+        Assert.Equal(0, probe.Ticks);
+        Assert.Same(probe, mover.Strategy); // 门只挂起不卸策略
+    }
+
+    [Fact]
+    public void Registry_DefaultFirst_Explicit_Random()
+    {
+        var mover = new MoverCore();
+        var a = new ProbeStrategy();
+        var b = new ProbeStrategyB();
+        mover.AddStrategy(a);
+        mover.AddStrategy(b);
+
+        mover.ApplyDefaultStrategy();
+        Assert.Same(a, mover.Strategy); // 无默认指定 → 注册表首个
+
+        mover.DefaultStrategyType = typeof(ProbeStrategyB);
+        mover.ApplyDefaultStrategy();
+        Assert.Same(b, mover.Strategy);
+    }
+
+    [Fact]
+    public void SetStrategyT_FromRegistry()
+    {
+        var mover = new MoverCore();
+        var b = new ProbeStrategyB();
+        mover.AddStrategy(b);
+
+        mover.SetStrategy<ProbeStrategyB>();
+
+        Assert.Same(b, mover.Strategy);
+    }
+
+    [Fact]
+    public void StopStrategy_ExitsButKeepsRegistry()
+    {
+        var mover = new MoverCore();
+        var a = new ProbeStrategy();
+        mover.AddStrategy(a);
+        mover.SetStrategy<ProbeStrategy>();
+
+        mover.StopStrategy();
+
+        Assert.Null(mover.Strategy);
+        mover.ApplyDefaultStrategy(); // 注册表还在，可再启用
+        Assert.Same(a, mover.Strategy);
+    }
+}
+
+public class WaypointsMoveTests
+{
+    [Fact]
+    public void FollowsPointsInOrder_CompletesAtEnd()
+    {
+        var waypoints = new[]
+        {
+            new System.Numerics.Vector2(10f, 0f),
+            new System.Numerics.Vector2(10f, 10f),
+            new System.Numerics.Vector2(20f, 10f),
+        };
+        var strategy = new WaypointsMove(waypoints);
+        var ctx = new MovementContext
+        {
+            Position = System.Numerics.Vector2.Zero,
+            Speed = 100f,
+            BoundsMin = new System.Numerics.Vector2(-1000f),
+            BoundsMax = new System.Numerics.Vector2(1000f),
+        };
+        strategy.OnEnter(ctx);
+
+        for (var i = 0; i < 600 && !strategy.IsCompleted(ctx); i++)
+            strategy.Tick(ctx, 1.0 / 60);
+
+        Assert.True(strategy.IsCompleted(ctx));
+        // 末段按容差判定到达：终点 4 单位内即完成
+        Assert.InRange(ctx.Position.X, 16f, 20f);
+        Assert.InRange(ctx.Position.Y, 6f, 10f);
+    }
+
+    [Fact]
+    public void FacesSegmentDirection()
+    {
+        var strategy = new WaypointsMove(new[] { new System.Numerics.Vector2(0f, 50f) });
+        var ctx = new MovementContext { Speed = 10f };
+        strategy.OnEnter(ctx);
+
+        strategy.Tick(ctx, 1.0);
+
+        Assert.Equal(0f, ctx.Facing.X, 3); // 朝正上
+        Assert.Equal(1f, ctx.Facing.Y, 3);
+    }
+}
+
+public class FacingTests
+{
+    [Fact]
+    public void FaceDirection_NormalizesAndIgnoresTiny()
+    {
+        var ctx = new MovementContext();
+        ctx.FaceDirection(new System.Numerics.Vector2(0f, 5f));
+        Assert.Equal(1f, ctx.Facing.Y, 3);
+
+        ctx.FaceDirection(System.Numerics.Vector2.Zero); // 微小忽略
+        Assert.Equal(1f, ctx.Facing.Y, 3);
+    }
+}
