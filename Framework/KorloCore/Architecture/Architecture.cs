@@ -127,8 +127,9 @@ public class Architecture : IArchitecture
         ExecuteCommand(command);
     }
 
+    /// <summary>无参命令形态：每类型缓存一个实例（无参构造 = 设计上无携带状态，复用安全）——零分配。</summary>
     public void SendCommand<TCommand>() where TCommand : ICommand, new() =>
-        SendCommand(new TCommand());
+        SendCommand(CommandCache<TCommand>.Instance);
 
     public TResult SendCommand<TResult>(ICommand<TResult> command)
     {
@@ -140,6 +141,11 @@ public class Architecture : IArchitecture
     {
         query.SetArchitecture(this);
         return DoQuery(query);
+    }
+
+    private static class CommandCache<T> where T : ICommand, new()
+    {
+        public static readonly T Instance = new T();
     }
 
     /// <summary>命令执行插桩点（日志/撤销栈等拦截可在子类覆盖）。</summary>

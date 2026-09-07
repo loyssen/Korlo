@@ -19,6 +19,34 @@ public class AddCountCommand : AbstractCommand
     protected override void OnExecute() => this.GetData<CounterData>().Count.Value++;
 }
 
+/// <summary>缓存探针命令：本测试独占（静态计数与执行顺序无关）。</summary>
+public class CacheProbeCommand : AbstractCommand
+{
+    public static int Constructed;
+    public static int Executed;
+
+    public CacheProbeCommand() => Constructed++;
+
+    protected override void OnExecute() => Executed++;
+}
+
+public class CachedCommandTests
+{
+    [Fact]
+    public void ParameterlessCommand_CachedPerType_ZeroAllocAfterFirst()
+    {
+        var arch = new Architecture();
+        arch.Initialize();
+
+        arch.SendCommand<CacheProbeCommand>();
+        new TestController(arch).SendCommand<CacheProbeCommand>(); // 扩展入口同享缓存
+        arch.SendCommand<CacheProbeCommand>();
+
+        Assert.Equal(3, CacheProbeCommand.Executed);   // 三次都执行
+        Assert.Equal(1, CacheProbeCommand.Constructed); // 只构造一次（缓存复用，含扩展入口）
+    }
+}
+
 public class AddCountReturnCommand : AbstractCommand<int>
 {
     protected override int OnExecute()
