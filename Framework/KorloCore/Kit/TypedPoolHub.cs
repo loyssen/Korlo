@@ -30,6 +30,9 @@ public class TypedPoolHub<TBase> where TBase : class, IPooled
     private readonly Dictionary<(Type, string), ObjectPool<TBase>> _pools = new();
     private readonly Dictionary<(Type, string), int> _weights = new();
     private readonly Dictionary<string, List<string>> _groups = new();
+    // 分组随机的复用缓冲（生成热路径零分配；框架主线程单线程约定）
+    private readonly List<string> _candidateBuffer = new();
+    private readonly List<int> _weightBuffer = new();
     private readonly Action<TBase>? _onDestroy;
     private readonly Random _random;
 
@@ -104,7 +107,8 @@ public class TypedPoolHub<TBase> where TBase : class, IPooled
         // 2. 分组加权随机（如 Enemy → 从 Enemy_01/Enemy_02 中按权重选）
         if (name.Length > 0 && _groups.TryGetValue(name, out var group))
         {
-            var candidates = new List<string>();
+            var candidates = _candidateBuffer;
+            candidates.Clear();
             foreach (var variant in group)
             {
                 if (_pools.ContainsKey((type, variant)))
@@ -166,7 +170,9 @@ public class TypedPoolHub<TBase> where TBase : class, IPooled
     private string PickWeightedVariant(Type type, List<string> candidates)
     {
         var total = 0;
-        var weights = new int[candidates.Count];
+        var weights = _weightBuffer;
+        weights.Clear();
+        weights.AddRange(new int[candidates.Count]);
         for (var i = 0; i < candidates.Count; i++)
         {
             weights[i] = _weights.TryGetValue((type, candidates[i]), out var w) ? Math.Max(0, w) : 1;

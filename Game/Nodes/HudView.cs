@@ -31,9 +31,14 @@ public partial class HudView : ViewNode
         Refresh(domain.Score.Value);
     }
 
+    private string? _lastHint;
+
     public override void _Process(double delta)
     {
-        _hintLabel!.Text = CurrentStateHint();
+        var hint = CurrentStateHint();
+        if (hint == _lastHint) return; // 变更才赋值——避免每帧托管→原生字符串封送分配
+        _lastHint = hint;
+        _hintLabel!.Text = hint;
     }
 
     private string CurrentStateHint()

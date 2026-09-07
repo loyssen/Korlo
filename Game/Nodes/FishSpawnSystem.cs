@@ -14,6 +14,7 @@ public partial class FishSpawnSystem : SystemNode, IUpdate
     private static readonly Color Variant02 = Colors.Gold;
 
     private readonly FastList<FishPawn2D> _alive = new();
+    private readonly HashSet<FishPawn2D> _wired = new(); // 已接回收线的鱼（池复用只接一次）
     private System.Numerics.Vector2 _boundsMin;
     private System.Numerics.Vector2 _boundsMax;
     private int _frame;
@@ -87,9 +88,9 @@ public partial class FishSpawnSystem : SystemNode, IUpdate
         ctx.BoundsMax = _boundsMax;
         fish.Mover.SetStrategy(new LinearMove());
 
-        // 出界回收（池复用去重：先减后加）
-        fish.RecycleRequested -= OnFishRecycle;
-        fish.RecycleRequested += OnFishRecycle;
+        // 出界回收：池复用实例只首次接线（避免每次生成的方法组委托分配）
+        if (_wired.Add(fish))
+            fish.RecycleRequested += OnFishRecycle;
         _alive.Add(fish);
     }
 
@@ -99,5 +100,5 @@ public partial class FishSpawnSystem : SystemNode, IUpdate
     {
         _alive.Remove(fish);
         this.GetModule<PoolModule>().Despawn(fish);
-    }
+    } // 回收线保留接线：池复用实例再次出场直接复用（无需重接）
 }
