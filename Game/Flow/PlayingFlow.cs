@@ -51,7 +51,7 @@ public partial class PlayingFlow : FlowStateNode<PlayerFlowState>
 		_spaceWasDown = spaceDown;
 	}
 
-	private void Fire(GunPawn gun)
+	private void Fire(Gun gun)
 	{
 		gun.FiredCount++;
 		GetLine<PlayerFlowLine>()!.Architecture!.SendEvent(new FishKilledEvent

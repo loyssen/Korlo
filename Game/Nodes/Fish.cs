@@ -8,17 +8,17 @@ namespace Korlo.Demo;
 /// 移动由 MoverCore 驱动（生成系统装配策略）。出界时发 <see cref="RecycleRequested"/>
 /// （构造时一次性接线——池复用不叠加订阅），由生成系统决定回池。
 /// </summary>
-public partial class FishPawn2D : PawnNode2D
+public partial class Fish : PawnNode2D
 {
     /// <summary>请求回收（出界完成时触发；生成系统订阅后回池）。</summary>
-    public event Action<FishPawn2D>? RecycleRequested;
+    public event Action<Fish>? RecycleRequested;
 
     /// <summary>鱼体色（变体区分）。</summary>
     public Color BodyColor = Colors.CornflowerBlue;
 
     public int SpawnCount;
 
-    public FishPawn2D() => Mover.Completed += _ => RecycleRequested?.Invoke(this);
+    public Fish() => Mover.Completed += _ => RecycleRequested?.Invoke(this);
 
     public override void OnSpawn() => SpawnCount++;
 

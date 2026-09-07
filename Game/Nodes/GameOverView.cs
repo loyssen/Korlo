@@ -33,7 +33,7 @@ public partial class GameOverView : ViewNode
 
         GetArchitecture().GetModule<DemoFlowModule>()
             .GetFlowline<PlayerFlowLine>()!
-            .GetNode<GunPawn>("Gun").FiredCount = 0;
+            .GetNode<Gun>("Gun").FiredCount = 0;
         GetArchitecture().GetModule<DemoFlowModule>()
             .GetFlowline<PlayerFlowLine>()!
             .ChangeFlow(PlayerFlowState.Preview);

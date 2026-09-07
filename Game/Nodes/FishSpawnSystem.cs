@@ -13,8 +13,8 @@ public partial class FishSpawnSystem : SystemNode, IUpdate
     private static readonly Color Variant01 = Colors.CornflowerBlue;
     private static readonly Color Variant02 = Colors.Gold;
 
-    private readonly FastList<FishPawn2D> _alive = new();
-    private readonly HashSet<FishPawn2D> _wired = new(); // 已接回收线的鱼（池复用只接一次）
+    private readonly FastList<Fish> _alive = new();
+    private readonly HashSet<Fish> _wired = new(); // 已接回收线的鱼（池复用只接一次）
     private System.Numerics.Vector2 _boundsMin;
     private System.Numerics.Vector2 _boundsMax;
     private int _frame;
@@ -23,9 +23,9 @@ public partial class FishSpawnSystem : SystemNode, IUpdate
     protected override void OnInit()
     {
         var pool = this.GetModule<PawnModule>();
-        pool.RegisterFactory<FishPawn2D>("fishA_01", () => new FishPawn2D { BodyColor = Variant01 },
+        pool.RegisterFactory<Fish>("fishA_01", () => new Fish { BodyColor = Variant01 },
             preload: 3, weight: 7);
-        pool.RegisterFactory<FishPawn2D>("fishA_02", () => new FishPawn2D { BodyColor = Variant02 },
+        pool.RegisterFactory<Fish>("fishA_02", () => new Fish { BodyColor = Variant02 },
             weight: 3);
         pool.RegisterFactory<ScoreEffect>("score", () => new ScoreEffect());
 
@@ -76,7 +76,7 @@ public partial class FishSpawnSystem : SystemNode, IUpdate
 
     private void SpawnFish()
     {
-        var fish = this.GetModule<PawnModule>().Spawn<FishPawn2D>("fishA");
+        var fish = this.GetModule<PawnModule>().Spawn<Fish>("fishA");
         if (fish == null) return;
 
         // 装配移动：左侧场外入场，向右游，速度随机
@@ -94,9 +94,9 @@ public partial class FishSpawnSystem : SystemNode, IUpdate
         _alive.Add(fish);
     }
 
-    private void OnFishRecycle(FishPawn2D fish) => DespawnFish(fish);
+    private void OnFishRecycle(Fish fish) => DespawnFish(fish);
 
-    private void DespawnFish(FishPawn2D fish)
+    private void DespawnFish(Fish fish)
     {
         _alive.Remove(fish);
         this.GetModule<PawnModule>().Despawn(fish);
