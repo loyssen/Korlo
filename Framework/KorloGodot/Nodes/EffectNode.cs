@@ -4,7 +4,7 @@ using Korlo.Core;
 namespace Korlo.Adapter;
 
 /// <summary>
-/// 特效节点基类（对应 Unity 版 Effect）：经对象池租借（PoolModuleNode 注册工厂，
+/// 特效节点基类（对应 Unity 版 Effect）：经对象池租借（PawnModuleNode 注册工厂，
 /// 池实例挂池模块子树），可直接 Play 或经 <see cref="ViewModuleNode.EnqueueEffect"/>
 /// 排队按序播放；播完经 <see cref="Recycle"/> 回池。子类在 Play 启动演出并驱动 IsEffectEnded。
 /// </summary>
@@ -30,6 +30,6 @@ public partial class EffectNode : PawnNode2D, IQueuedEffect
     public void Recycle()
     {
         IsEffectEnded = false;
-        (GetParent() as PoolModuleNode)?.Despawn(this);
+        (GetParent() as PawnModuleNode)?.Despawn(this);
     }
 }

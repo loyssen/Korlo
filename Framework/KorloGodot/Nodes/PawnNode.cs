@@ -5,7 +5,7 @@ namespace Korlo.Adapter;
 
 /// <summary>
 /// 池化节点契约：任何节点形态（Node/Node2D/Node3D…）实现即可进对象池
-/// （PoolModuleNode 的注册/租借/回收按本接口操作）。
+/// （PawnModuleNode 的注册/租借/回收按本接口操作）。
 /// </summary>
 public interface IPawnNode : IPooled
 {
@@ -21,7 +21,7 @@ public interface IPawnNode : IPooled
 
 /// <summary>
 /// 池化对象节点基类（对应 Unity 版 Pawn）。
-/// 池模块（PoolModuleNode）管理其节点树挂载、进程启停与销毁；
+/// 池模块（PawnModuleNode）管理其节点树挂载、进程启停与销毁；
 /// 子类按需重写 <see cref="ApplyPoolActive"/> 处理视觉可见性（Node2D/Node3D 子类设置 Visible）。
 /// </summary>
 [GlobalClass]

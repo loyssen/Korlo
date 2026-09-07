@@ -10,7 +10,7 @@ namespace Korlo.Adapter;
 /// 注册入口：RegisterScene（PackedScene 工厂）/ RegisterFactory（代码构造）。
 /// </summary>
 [GlobalClass]
-public partial class PoolModuleNode : ModuleNode
+public partial class PawnModuleNode : ModuleNode
 {
     private TypedPoolHub<IPawnNode> _hub = null!;
 

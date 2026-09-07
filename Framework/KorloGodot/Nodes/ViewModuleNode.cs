@@ -54,7 +54,7 @@ public partial class ViewModuleNode : ModuleNode
 
     /// <summary>从对象池租借特效（须先在 Pool 模块注册工厂）。</summary>
     public T? CreateEffect<T>(string effectName = "") where T : EffectNode =>
-        this.GetModule<PoolModuleNode>().Spawn<T>(effectName);
+        this.GetModule<PawnModuleNode>().Spawn<T>(effectName);
 
     /// <summary>特效入队按序播放（立即隐藏，轮到才显示播放——前一结束出队下一个）。</summary>
     public void EnqueueEffect(EffectNode effect)

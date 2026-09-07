@@ -22,7 +22,7 @@ public partial class FishSpawnSystem : SystemNode, IUpdate
 
     protected override void OnInit()
     {
-        var pool = this.GetModule<PoolModule>();
+        var pool = this.GetModule<PawnModule>();
         pool.RegisterFactory<FishPawn2D>("fishA_01", () => new FishPawn2D { BodyColor = Variant01 },
             preload: 3, weight: 7);
         pool.RegisterFactory<FishPawn2D>("fishA_02", () => new FishPawn2D { BodyColor = Variant02 },
@@ -76,7 +76,7 @@ public partial class FishSpawnSystem : SystemNode, IUpdate
 
     private void SpawnFish()
     {
-        var fish = this.GetModule<PoolModule>().Spawn<FishPawn2D>("fishA");
+        var fish = this.GetModule<PawnModule>().Spawn<FishPawn2D>("fishA");
         if (fish == null) return;
 
         // 装配移动：左侧场外入场，向右游，速度随机
@@ -99,6 +99,6 @@ public partial class FishSpawnSystem : SystemNode, IUpdate
     private void DespawnFish(FishPawn2D fish)
     {
         _alive.Remove(fish);
-        this.GetModule<PoolModule>().Despawn(fish);
+        this.GetModule<PawnModule>().Despawn(fish);
     } // 回收线保留接线：池复用实例再次出场直接复用（无需重接）
 }
