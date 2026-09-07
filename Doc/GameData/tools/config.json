@@ -1,6 +1,11 @@
 {
-  "source_dir": "../DuoWei",
-  "class_map_file": "类名映射.duowei",
+  "root": "../../..",
+  "source_dir": "Doc/GameData/DuoWei",
+  "class_map_file": "Doc/GameData/DuoWei/类名映射.duowei",
+  "core_enums": [
+    "CompareOp"
+  ],
+  "namespace": "Korlo.Core",
   "detail_tables": [
     {
       "class": "EventListener",
@@ -67,17 +72,13 @@
     }
   ],
   "output": {
-    "json": "../../../GameData",
+    "json": "GameData",
     "cs": {
-      "core": "../../../Game/Data/Generated/Core",
-      "enum": "../../../Game/Data/Generated/Enum",
-      "event": "../../../Game/Data/Generated/Event",
-      "actor_data": "../../../Game/Data/Generated/Actor/Data",
-      "data": "../../../Game/Data/Generated/Data"
+      "core": "Game/Data/Core",
+      "enum": "Game/Data/Enum",
+      "event": "Game/Data/Event",
+      "actor_data": "Game/Data/Actor",
+      "data": "Game/Data/Data"
     }
-  },
-  "namespace": "Korlo.Core",
-  "core_enums": [
-    "CompareOp"
-  ]
+  }
 }

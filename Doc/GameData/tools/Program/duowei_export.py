@@ -1230,19 +1230,23 @@ def collect_cs_files(builder, cfg):
 def main():
     ap = argparse.ArgumentParser()
     here = os.path.dirname(os.path.abspath(__file__))
-    ap.add_argument("--config", default=os.path.join(here, os.pardir, "config.json"))  # tools/config.json（配置内相对路径以其所在目录为基准）
+    ap.add_argument("--config", default=os.path.join(here, os.pardir, "config.json"))  # tools/config.json（配置内相对路径以 root 为基准）
+    ap.add_argument("--only", choices=["json", "cs"], default=None,
+                    help="只导出 json 或只导出生成类（缺省两者都导）")
     args = ap.parse_args()
     cfg_path = os.path.abspath(args.config)
     with open(cfg_path, encoding="utf-8") as fh:
         cfg = json.load(fh)
     cfg_dir = os.path.dirname(cfg_path)
-    src_dir = rel(cfg_dir, cfg["source_dir"])
-    json_dir = rel(cfg_dir, cfg["output"]["json"])
-    cs_dirs = {k: rel(cfg_dir, p) for k, p in cfg["output"]["cs"].items()}
+    # 根基准：配置内路径以项目根为基准（root 相对 config.json 所在目录，缺省 "."）
+    root = rel(cfg_dir, cfg.get("root", "."))
+    src_dir = rel(root, cfg["source_dir"])
+    json_dir = rel(root, cfg["output"]["json"])
+    cs_dirs = {k: rel(root, p) for k, p in cfg["output"]["cs"].items()}
     ns = cfg.get("namespace") or "KFramwork"
 
     diag = Diag()
-    map_path = rel(cfg_dir, cfg["class_map_file"])
+    map_path = rel(root, cfg["class_map_file"])
     if not os.path.exists(map_path):
         map_path = rel(src_dir, cfg["class_map_file"])  # 亦允许相对源目录寻址
     store = Store(src_dir, map_path)
@@ -1278,11 +1282,12 @@ def main():
             diag.fail("json 输出名冲突：%s（%s / %s）" % (jname, json_seen[jname], table.name))
             continue
         json_seen[jname] = table.name
-        json_texts[jname + ".json"] = json.dumps(out_records, ensure_ascii=False, indent=1) + "\n"
+        if args.only != "cs":
+            json_texts[jname + ".json"] = json.dumps(out_records, ensure_ascii=False, indent=1) + "\n"
         stats.append((jname, len(out_records), len(model.base_members), len(model.subtypes)))
 
     # 全部模型（含内嵌明细目标）逐类型按类别生成 cs 文本
-    files = collect_cs_files(builder, cfg)
+    files = {} if args.only == "json" else collect_cs_files(builder, cfg)
     cs_texts = {}      # (类别目录, 文件名) → 文本
     for name in sorted(files):
         cat, body = files[name]
@@ -1306,30 +1311,26 @@ def main():
             print("  [%s] %d 个：%s" % (cat, len(by_cat[cat]), ", ".join(by_cat[cat])))
         return 1
 
-    # 阶段二：原子落盘——生成树全量重建（json + 各 cs 类别目录及其父目录清残留，
-    # 防旧版平级残留混入编译），随后一次性写入全部新产物。
-    os.makedirs(json_dir, exist_ok=True)
-    clean_dirs = []
-    for d in cs_dirs.values():
-        os.makedirs(d, exist_ok=True)
-        clean_dirs.append(d)
-        parent = os.path.dirname(os.path.normpath(d))
-        if parent and parent not in clean_dirs:
-            clean_dirs.append(parent)
-    for f in glob.glob(os.path.join(json_dir, "*.json")):
-        os.remove(f)
-    for d in clean_dirs:
-        for f in glob.glob(os.path.join(d, "*.cs")):
+    # 阶段二：原子落盘——生成面全量重建（json 目录 / 各 cs 类别目录分别清残留后
+    # 一次性写入新产物）。只清配置指定的生成目录自身，不越界清父目录。
+    if args.only != "cs":
+        os.makedirs(json_dir, exist_ok=True)
+        for f in glob.glob(os.path.join(json_dir, "*.json")):
             os.remove(f)
-    for fn in sorted(json_texts):
-        with open(os.path.join(json_dir, fn), "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(json_texts[fn])
-    for (d, fn) in sorted(cs_texts):
-        with open(os.path.join(d, fn), "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(cs_texts[(d, fn)])
+        for fn in sorted(json_texts):
+            with open(os.path.join(json_dir, fn), "w", encoding="utf-8", newline="\n") as fh:
+                fh.write(json_texts[fn])
+    if args.only != "json":
+        for d in cs_dirs.values():
+            os.makedirs(d, exist_ok=True)
+            for f in glob.glob(os.path.join(d, "*.cs")):
+                os.remove(f)
+        for (d, fn) in sorted(cs_texts):
+            with open(os.path.join(d, fn), "w", encoding="utf-8", newline="\n") as fh:
+                fh.write(cs_texts[(d, fn)])
 
     print("== 导出结果 ==")
-    for cname, n, nm, nsub in stats:
+    for cname, n, nm, nsub in ([] if args.only == "cs" else stats):
         jpath = os.path.join(json_dir, cname + ".json")
         try:
             arr = json.load(open(jpath, encoding="utf-8"))

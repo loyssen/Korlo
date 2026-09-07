@@ -17,7 +17,7 @@ Korlo（柯络）：游戏开发框架体系 = **C# 框架**（KorloCore 纯核�
 | `Framework/KorloGodot` | 引擎适配层（节点形态/更新分发） | 只做适配，业务规则一律下沉 Core |
 | `Framework/框架设计文档.md` | 框架宪法 | 行为变更须同步（§8.2 多工程装配 / §九 引擎边界约定尤须遵守） |
 | `Game` | 游戏层（节点/数据/场景） | 场景引用的脚本必须位于主程序集（桩类形态，§8.2-3） |
-| `Game/Data/Generated` | 数据管线生成类 | **勿手改**（duowei_export 生成） |
+| `Game/Data/{Actor,Core,Data,Enum,Event}` | 数据管线生成类 | **勿手改**（duowei_export 生成） |
 | `GameData` | 管线 json 产物（res:// 运行时加载位） | **勿手改**，随 commit 提交 |
 | `Doc` | Obsidian 文档库（.gdignore 对引擎隐藏） | 各目录自持 AGENTS 规范 |
 | `Doc/GameData` | 数据管线源头（DuoWei 多维表格）与工具 | `.duowei` 是唯一编辑源 |

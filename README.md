@@ -42,7 +42,8 @@ python3 Doc/GameData/tools/Program/duowei_export.py   # 导出（FAIL=0 才算�
 ```
 
 - **json 产物** → `res://GameData/`（运行时加载位，随 commit 提交）
-- **生成 C#** → `Game/Data/Generated/`（生成类：ActorData 派生的模板类 + 事件/枚举/条件结构）
+- **生成 C#** → `Game/Data/{Actor,Core,Data,Enum,Event}/`（生成类：ActorData 派生的模板类 + 事件/枚举/条件结构）
+- **单侧导出**：`--only json` / `--only cs`（缺省两者都导）；路径配置以项目根为基准（config 的 `root`）
 - **运行时**：数据域 `OnDataInit` 挂懒灌装器（`RegisterLazyFill<T> + JsonTemplateLoader`），
   系统声明的类型首次 `EnsureLoaded` 时才读 json——未声明的类型永不加载
 - 管线配置：`Doc/GameData/tools/config.json`（输出目录 / 生成命名空间 `Korlo.Core` / 向量命名空间 `Godot`）

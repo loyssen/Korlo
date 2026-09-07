@@ -69,7 +69,7 @@ uv run GameData/tools/Program/duowei_export.py
 ```
 Obsidian 多维表格                        直出产物                                              运行时
 ────────────────                       ──────────                                           ──────────
-GameData/DuoWei/*.duowei  ──直出──▶  GameData/Export/*.json + Export/Generated/*.cs 五目录  ──▶  游戏
+GameData/DuoWei/*.duowei  ──直出──▶  GameData/*.json + Game/Data/{Actor,Core,Data,Enum,Event}/*.cs  ──▶  游戏
 （唯一编辑源）            duowei_export（零中间表格；直出内置校验，FAIL=0 才算过）
 ```
 
@@ -79,7 +79,7 @@ GameData/DuoWei/*.duowei  ──直出──▶  GameData/Export/*.json + Export
 
 | 工具 | 用途 | 启动 | 输入 → 输出 |
 |------|------|------|------------|
-| `GameData/tools/Program/duowei_export.py` | 直出器（.duowei → json + C#，零项目知识，规则全通用） | `uv run GameData/tools/Program/duowei_export.py`（任意 cwd，配置默认=tools/config.json） | .duowei → GameData/Export/*.json + Generated/*.cs 五目录（直出内置校验，FAIL=0 才算过） |
+| `GameData/tools/Program/duowei_export.py` | 直出器（.duowei → json + C#，零项目知识，规则全通用） | `uv run GameData/tools/Program/duowei_export.py`（任意 cwd，配置默认=tools/config.json） | .duowei → GameData/*.json + Game/Data/ 分类目录 .cs（直出内置校验，FAIL=0 才算过） |
 | `GameData/tools/Program/server.py` | 本地一体化后端（config.json 读写 + 一键直出 + .duowei 点位编辑，纯标准库，路径自定位） | `uv run GameData/tools/Program/server.py`（默认 127.0.0.1:8712；停：`POST /shutdown`） | 导出工具.html ⇄ config.json（最小手术写回）；POST /export、/apply → 直出导出；/list、/record → 点位编辑器读写 .duowei |
 | `GameData/tools/Program/start.bat` | 本地服务守护启动器（独立最小化窗口+自检，不随终端死；**同时服务导出配置与点位编辑**） | 双击运行 | 启动 server.py → 自检就绪/失败原因 |
 | Obsidian 数据管线启动器插件 | 侧边栏 ▶/■ 静默启停服务（路径按当前库根自定位，跨机器通用） | 设置→第三方插件启用后用侧边栏图标或命令面板 | 同 start.bat（无窗口） |
