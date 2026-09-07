@@ -18,11 +18,12 @@
 - 游戏物体数据（鱼种 / 群阵 / 关卡 + 事件时序等 11 表）：策划在多维表格直接编辑
 - 策划机只需 Obsidian + git（编辑 .duowei → commit/push）；管线执行与机台部署集中在开发机——开发机跑管线前先 git pull 拿最新数据，策划改完 push 后知会开发侧
 
-## 一页速查（文档库根执行）
+## 一页速查（项目根执行）
 
 ```bash
-# 日常落地直出（.duowei → json + C#，零中间表格；配置=GameData/tools/config.json）
-uv run GameData/tools/Program/duowei_export.py
+# 日常落地直出（.duowei → json + C#；配置路径以项目根为基准 = GameData/tools/config.json 的 root）
+python3 Doc/GameData/tools/Program/duowei_export.py            # json + 生成类全量
+python3 Doc/GameData/tools/Program/duowei_export.py --only json # 只导 json（不动生成类）
 ```
 
 **导出范围 = 类名映射登记表**（`GameData/DuoWei/类名映射.duowei`）：登记了「表名→类名」的表即导出 json+C#（未登记表按明细/字典/记录类型等辅助分类消费）——新增导出表只需在映射表加一行，工具与配置零改动（config 的 `tables` 表名清单已废除）。
@@ -53,12 +54,12 @@ uv run GameData/tools/Program/duowei_export.py
 
 > 另有「类名映射」控制表（`DuoWei/类名映射.duowei`，不在上列数据表内）：登记「表名→类名」即控制该表是否导出及导出类名——加表/改类名在此操作。
 
-2. **落地**：文档库根 `uv run GameData/tools/Program/duowei_export.py`（直出自带全链校验，PASS 且 FAIL=0 才算过）
+2. **落地**：文档库根 `python3 Doc/GameData/tools/Program/duowei_export.py`（直出自带全链校验，PASS 且 FAIL=0 才算过）
 3. **验证**：直出输出无 FAIL；进 Play 模式实测；产物随 commit 提交
 
 ### 场景 B：我想改阵型/路径点位（几何类）
 
-1. **先启服务**：Obsidian 侧边栏 ▶「数据管线启动器」（静默后台，推荐）；或双击 `GameData/tools/Program/start.bat`（独立最小化窗口 + 自检，手动等价：`uv run GameData/tools/Program/server.py`，默认 `127.0.0.1:8712`，`-p 端口` 换端口）
+1. **先启服务**：Obsidian 侧边栏 ▶「数据管线启动器」（静默后台，推荐）；或双击 `GameData/tools/Program/start.bat`（独立最小化窗口 + 自检，手动等价：`python3 Doc/GameData/tools/Program/server.py`，默认 `127.0.0.1:8712`，`-p 端口` 换端口）
 2. **打开编辑器**：`GameData/tools/View/` 下的 阵型点集编辑器.html 或 路径点编辑器.html（Obsidian HTML Reader 或系统浏览器 file:// 直开；数据通路纯 .duowei）
 3. 点「**连接桥**」→ 下拉选条目 →「**载入**」→ 画布拖点编辑（拖点/框选/微调/撤销重做/双击加点/右键删点）
 4. 「**保存到多维表格**」——服务端最小手术写回（只改几何字段+revision+updatedAt），可回 Obsidian 刷新核对
@@ -79,11 +80,11 @@ GameData/DuoWei/*.duowei  ──直出──▶  GameData/*.json + Game/Data/{Ac
 
 | 工具 | 用途 | 启动 | 输入 → 输出 |
 |------|------|------|------------|
-| `GameData/tools/Program/duowei_export.py` | 直出器（.duowei → json + C#，零项目知识，规则全通用） | `uv run GameData/tools/Program/duowei_export.py`（任意 cwd，配置默认=tools/config.json） | .duowei → GameData/*.json + Game/Data/ 分类目录 .cs（直出内置校验，FAIL=0 才算过） |
-| `GameData/tools/Program/server.py` | 本地一体化后端（config.json 读写 + 一键直出 + .duowei 点位编辑，纯标准库，路径自定位） | `uv run GameData/tools/Program/server.py`（默认 127.0.0.1:8712；停：`POST /shutdown`） | 导出工具.html ⇄ config.json（最小手术写回）；POST /export、/apply → 直出导出；/list、/record → 点位编辑器读写 .duowei |
+| `GameData/tools/Program/duowei_export.py` | 直出器（.duowei → json + C#，零项目知识，规则全通用） | `python3 Doc/GameData/tools/Program/duowei_export.py`（任意 cwd，配置默认=tools/config.json（root 基准 + `--only json|cs` 单侧导出）） | .duowei → GameData/*.json + Game/Data/ 分类目录 .cs（直出内置校验，FAIL=0 才算过） |
+| `GameData/tools/Program/server.py` | 本地一体化后端（config.json 读写 + 一键直出 + .duowei 点位编辑，纯标准库，路径自定位） | `python3 Doc/GameData/tools/Program/server.py`（默认 127.0.0.1:8712；停：`POST /shutdown`） | 导出工具.html ⇄ config.json（最小手术写回）；POST /export、/apply → 直出导出；/list、/record → 点位编辑器读写 .duowei |
 | `GameData/tools/Program/start.bat` | 本地服务守护启动器（独立最小化窗口+自检，不随终端死；**同时服务导出配置与点位编辑**） | 双击运行 | 启动 server.py → 自检就绪/失败原因 |
 | Obsidian 数据管线启动器插件 | 侧边栏 ▶/■ 静默启停服务（路径按当前库根自定位，跨机器通用） | 设置→第三方插件启用后用侧边栏图标或命令面板 | 同 start.bat（无窗口） |
-| `GameData/tools/View/导出工具.html` | 导出配置编辑 + 一键导出页面（统计回显） | 服务启动后打开（http://127.0.0.1:8712 或 HTML Reader） | config.json ⇄ 表单；一键 `uv run Program/duowei_export.py` |
+| `GameData/tools/View/导出工具.html` | 导出配置编辑 + 一键导出页面（统计回显） | 服务启动后打开（http://127.0.0.1:8712 或 HTML Reader） | config.json ⇄ 表单；一键 `python3 Doc/GameData/tools/Program/duowei_export.py` |
 | `GameData/tools/View/阵型点集编辑器.html` | 阵型点位拖拽编辑（多组/硬校验/撤销重做） | 浏览器/HTML Reader 直接打开（连本地服务 8712） | 阵型.duowei ⇄ 画布（经 server.py；含「应用数据到游戏」直出） |
 | `GameData/tools/View/路径点编辑器.html` | 路径点位与随机参数编辑（Custom/Random 双形态） | 浏览器/HTML Reader 直接打开（连本地服务 8712） | 路径.duowei ⇄ 画布（经 server.py；含「应用数据到游戏」直出） |
 
@@ -99,8 +100,8 @@ GameData/DuoWei/*.duowei  ──直出──▶  GameData/*.json + Game/Data/{Ac
 
 ## 常见问题
 
-- **uv 报缺依赖？** 脚本头部 PEP 723 声明的依赖 `uv run` 会自动安装（仅需先装 uv）；系统 PATH 无 python 也能跑。
-- **本地服务怎么正确启动/判断还活着？** 首选 Obsidian 侧边栏 ▶「数据管线启动器」（静默后台，日志在插件目录 launcher.log）；或双击 `GameData/tools/Program/start.bat`——独立最小化窗口守护启动，不随启动它的终端关闭而死，启动器自检输出就绪 127.0.0.1:8712 或失败原因（关闭该窗口=服务停止）。判断服务是否活着：浏览器开 `http://127.0.0.1:8712/ping`，返回 `{"ok":true,...}` 即活（含 formation/path 表条数）。手动启动 `uv run GameData/tools/Program/server.py`；换端口 `-p <端口>`，页面侧用 `?dwport=<端口>` 或 `localStorage.dwBridgePort` 覆盖。file:// 页面 fetch localhost 无需额外浏览器设置（服务已开 CORS）；若被安全插件拦截，改用无插件浏览器窗口。
+- **无第三方依赖**：导出器为纯标准库，系统 python3 直接运行。
+- **本地服务怎么正确启动/判断还活着？** 首选 Obsidian 侧边栏 ▶「数据管线启动器」（静默后台，日志在插件目录 launcher.log）；或双击 `GameData/tools/Program/start.bat`——独立最小化窗口守护启动，不随启动它的终端关闭而死，启动器自检输出就绪 127.0.0.1:8712 或失败原因（关闭该窗口=服务停止）。判断服务是否活着：浏览器开 `http://127.0.0.1:8712/ping`，返回 `{"ok":true,...}` 即活（含 formation/path 表条数）。手动启动 `python3 Doc/GameData/tools/Program/server.py`；换端口 `-p <端口>`，页面侧用 `?dwport=<端口>` 或 `localStorage.dwBridgePort` 覆盖。file:// 页面 fetch localhost 无需额外浏览器设置（服务已开 CORS）；若被安全插件拦截，改用无插件浏览器窗口。
 - **在 Obsidian 内置浏览器（webviewer）打开编辑器，永远连不上服务？** Obsidian webviewer 沙箱 CSP 拦截页面向 http://127.0.0.1 的 fetch，属平台限制、服务侧无解。编辑器实测探测连不上时会在底部状态栏提示原因——复制本文件路径用系统浏览器（Chrome/Edge）打开即可正常连接。
 - **Obsidian 里符号名/中文表名显示异常？** 联系队长（有反转预案，勿自行改名）。
 - **滑轮缩放后页面不重排/右边被裁？** 三个工具页内置缩放自适应（zfit）：HTML Reader 的滑轮缩放是视觉放大（视口宽度不变），页面会读取缩放值主动重排为恰好铺满可见区（放大→自动减列/侧栏下移，可滚动）；若个别页面未刷新，重开该页即可。

@@ -61,6 +61,7 @@ python3 Doc/GameData/tools/Program/duowei_export.py # 数据管线导出（FAIL=
 |------|------|------|
 | `Doc/GamePlan` | 策划需求 | `Doc/GamePlan/AGENTS.md`（模板在 `Doc/GamePlan/模板/`） |
 | `Doc/新游戏起手式.md` | 新游戏项目起手步骤 | 清内容/留规范的处置清单 |
+| `Doc/文档地图.md` | 全文档导航 + 演示层类型速查 | 框架类型速查在框架设计文档附录 A |
 | `Doc/GameDD` | 详细设计（代码视角） | `Doc/GameDD/AGENTS.md`（状态流转：策划中 → 开发中 → 已实现 ⇄ 修复中） |
 | `Doc/GameDM` | 开发管理与任务笔记 | `Doc/GameDM/模板/任务笔记模板.md` |
 | `Framework/框架设计文档.md` | 框架宪法 | 改框架行为必须同步 |
