@@ -114,6 +114,14 @@ python3 Doc/GameData/tools/Program/duowei_export.py # 数据管线导出（FAIL=
 6. **决策边界**：自决 = 实现细节、符合纪律的常规选择；必问 = 需求歧义、架构取舍、
    数值口径、破坏性操作、对外发布。
 
+## 设计图（diagram-design 技能）
+
+- 技能已安装：`~/.agents/skills/diagram-design/`（39 种图表类型，HTML+SVG 自包含输出）
+- Korlo 品牌配置：项目根 `.diagram-design` 标记 → `~/.diagram-design/profiles/korlo.json`（深色 + 蓝色主强调）
+- 产出验证：`python3 ~/.agents/skills/diagram-design/scripts/self_check.py <file>.html`
+- 适合场景：架构图 / 流程图 / 状态机 / ER 图 / 时序图（GameDD 设计文档的可视化载体）
+- 不适合场景：简单列表 / 一句话能说清的（技能哲学："最高质量的移动通常是删除"）
+
 ## 任务流（AI 会话工作法）
 
 1. **立项**：`Doc/GameDM/任务/` 建任务笔记（frontmatter：type/status/requester/start/depends，
