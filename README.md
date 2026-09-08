@@ -29,7 +29,7 @@
 ```bash
 dotnet build Korlo.sln        # 构建全部 C# 工程
 dotnet test                   # 跑单元测试
-./scripts/gate.sh             # 全量门禁（构建+测试+导出+Demo 冒烟，提交前必跑）
+./Scripts/gate.sh             # 全量门禁（构建+测试+导出+Demo 冒烟，提交前必跑）
 godot-mono --headless --path . --quit-after 95   # 无头跑 Demo 场景
 ```
 
