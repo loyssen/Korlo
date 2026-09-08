@@ -66,10 +66,6 @@ script = ExtResource("10")
 
 [node name="Preview" type="Node" parent="Flow/PlayerLine"]
 script = ExtResource("11")
-TransitionToStates = ["Playing"]
-ConditionPropertyPaths = ["DemoGameDomain.Coins"]
-ConditionOps = ["GreaterEqual"]
-ConditionValues = [1.0]
 
 [node name="Playing" type="Node" parent="Flow/PlayerLine"]
 script = ExtResource("12")
