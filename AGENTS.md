@@ -22,7 +22,7 @@ Korlo（柯络）：游戏开发框架体系 = **C# 框架**（KorloCore 纯核�
 | `Doc` | Obsidian 文档库（.gdignore 对引擎隐藏） | 各目录自持 AGENTS 规范 |
 | `Doc/GameData` | 数据管线源头（DuoWei 多维表格）与工具 | `.duowei` 是唯一编辑源 |
 | `Tests/KorloCore.Tests` | Core 单元测试（RollForward=Major） | 新公开类型须补测试 |
-| `Native` | Rust 玩法算法层（待接入） | 引擎无关纯计算 |
+| `Native` | Rust 玩法算法层（P/Invoke，产物 so 提交在 `Native/lib/`） | 引擎无关纯计算；算法无状态、随机数调用方传入 |
 | `Assets` | 美术/音频/剧情资产 | 制作规范文档在 Doc 库 |
 
 ## 常用命令

@@ -1,11 +1,23 @@
 # Rust 算法层
 
-高性能玩法算法，引擎无关纯计算（供 Gameplay 模块的玩法系统调用）。**待接入**。
+引擎无关纯计算（P/Invoke 路线），产物 `lib/libkorlo_algorithms.so` 随 commit 提交。
 
-## 规划
+## 算法清单
 
-- 接入形态二选一：C# P/Invoke 调原生动态库（保持现有 cdylib + csbindgen 路线），
-  或 Godot GDExtension——接入时定案并在框架设计文档登记；
-- 算法函数加 `#[csbindgen]` 注解 → C# 绑定自动生成；
-- 数据读取：`serde_json` 直接读 `GameData/*.json`；
-- 不写引擎 API（纯计算，与引擎解耦）。
+| 导出 | 签名 | 用途 |
+|------|------|------|
+| `hit_score` | (fish_x, fish_y, fish_volume, gun_x, gun_y) -> f32 | 目标评分：体积大、距离近者优先（Demo 开火目标选择） |
+| `apply_damage` | (hp, damage, crit_rate, crit_multiplier, rng) -> i32 | 伤害公式（hp 制，rng 由调用方传入保证可测） |
+
+## 约定
+
+- `#[no_mangle] extern "C"` 导出；**函数无内部状态、随机数一律由调用方传入**；
+- C# 侧绑定：`Framework/KorloCore/Native/NativeAlgorithms.cs`（显式句柄 + GetExport 委托）；
+- 装载：适配层 `NativeLoader`（装配根预加载 → `SetLibraryHandle` 注入 Core）。
+
+## 重新构建
+
+```bash
+cd Native && nix-shell -p rustc cargo --run 'cargo build --release'
+cp target/release/libkorlo_algorithms.so lib/
+```

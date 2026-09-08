@@ -26,10 +26,10 @@ public partial class FishSpawnSystem : SystemNode, IUpdate
     protected override void OnInit()
     {
         var pool = this.GetModule<PawnModule>();
-        pool.RegisterFactory<Fish>("fishA_01", () => new Fish { BodyColor = Variant01 },
+        pool.RegisterFactory<Fish>("fishA_01", () => new Fish { BodyColor = Variant01, BodyVolume = 1f },
             preload: 3, weight: 7);
-        pool.RegisterFactory<Fish>("fishA_02", () => new Fish { BodyColor = Variant02 },
-            weight: 3);
+        pool.RegisterFactory<Fish>("fishA_02",
+            () => new Fish { BodyColor = Variant02, BodyVolume = 2.5f }, weight: 3);
         pool.RegisterFactory<ScoreEffect>("score", () => new ScoreEffect());
 
         // 活动域：视口 ± 边界余量（出界即完成回收）
@@ -55,7 +55,7 @@ public partial class FishSpawnSystem : SystemNode, IUpdate
     {
         if (_alive.Count == 0) return;
 
-        var victim = _alive[_random.Next(_alive.Count)];
+        var victim = PickTargetByScore();
         var view = this.GetModule<GameViewModule>();
 
         if (!victim.TakeHit())
@@ -127,6 +127,27 @@ public partial class FishSpawnSystem : SystemNode, IUpdate
     }
 
     private void OnFishRecycle(Fish fish) => DespawnFish(fish);
+
+    /// <summary>开火目标选择（Rust 算法层）：体积大、距炮位近者优先——替代纯随机。</summary>
+    private Fish PickTargetByScore()
+    {
+        var rect = GetViewport().GetVisibleRect();
+        var (gunX, gunY) = (rect.Size.X / 2f, rect.Size.Y); // 炮位：底部中点
+
+        Fish? best = null;
+        var bestScore = float.MinValue;
+        foreach (var fish in _alive)
+        {
+            if (fish == null) continue;
+            var score = NativeAlgorithms.HitScore(
+                fish.Position.X, fish.Position.Y, fish.BodyVolume, gunX, gunY);
+            if (score <= bestScore) continue;
+            bestScore = score;
+            best = fish;
+        }
+
+        return best ?? _alive[0];
+    }
 
     private void DespawnFish(Fish fish)
     {
