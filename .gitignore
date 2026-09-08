@@ -12,8 +12,8 @@ obj/
 .vs/
 TestResults/
 
-# Rust（Native 算法层）
-target/
+# Rust（Native 算法层；产物 so 提交在 Native/lib/）
+Native/target/
 
 # Obsidian 工作区噪音（插件与配置本体保留入库）
 Doc/.obsidian/workspace.json
