@@ -32,7 +32,7 @@ dotnet build Korlo.sln                              # 构建全部 C# 工程
 dotnet test                                         # 单元测试
 godot-mono --headless --fixed-fps 60 --path . --quit-after 800   # 无头跑 Demo（自跑模式）
 python3 Doc/GameData/tools/Program/duowei_export.py # 数据管线导出（FAIL=0 才算过；--only json|cs 单侧）
-./scripts/gate.sh                                   # 全量门禁（构建+测试+导出+冒烟）
+./Scripts/gate.sh                                   # 全量门禁（构建+测试+导出+冒烟）
 ```
 
 ## 代码纪律
@@ -101,7 +101,7 @@ python3 Doc/GameData/tools/Program/duowei_export.py # 数据管线导出（FAIL=
 
 ## AI 会话行为规范
 
-1. **验证纪律**：声称"完成/修复/通过"前必须自证——`./scripts/gate.sh` 全绿 + 关键输出摘录
+1. **验证纪律**：声称"完成/修复/通过"前必须自证——`./Scripts/gate.sh` 全绿 + 关键输出摘录
    （测试数/冒烟日志）；只 build 不 test 不算验证；无头验证不了的（视觉/交互）明确标注"待人验"；
 2. **修改安全**：删除/覆盖/重置类操作先确认；对外副作用（push/发布/tag）先确认且 AI 不代打 tag；
    不可逆操作加倍谨慎；生成物按管线纪律处置（重新生成而非手修）；
@@ -119,7 +119,7 @@ python3 Doc/GameData/tools/Program/duowei_export.py # 数据管线导出（FAIL=
 1. **立项**：`Doc/GameDM/任务/` 建任务笔记（frontmatter：type/status/requester/start/depends，
    见模板）+ 从 develop 拉对应类型分支（分支名 = 前缀 + 任务英文名）；
 2. **实现**：按设计文档与本文纪律在分支上写码 + 测试（experiment 分支门禁可红）；
-3. **门禁**：`./scripts/gate.sh` 全绿（构建 + 测试 + 导出 + Demo 冒烟）；
+3. **门禁**：`./Scripts/gate.sh` 全绿（构建 + 测试 + 导出 + Demo 冒烟）；
 4. **合并**：`--no-ff` 合回 develop；
 5. **收尾**：任务笔记 `status: done` 并补交付物/验证记录；涉及框架行为的同步框架设计文档；
    未尽事项转新任务笔记。里程碑到点时 AI 提议打 tag，负责人确认。
