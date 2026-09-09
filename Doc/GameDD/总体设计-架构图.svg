@@ -1,0 +1,67 @@
+<svg style="background:#1a1c24;border-radius:8px" width="720" height="420" viewBox="0 0 720 420" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">Korlo 架构总览</title>
+  <desc id="diagram-desc">三层架构图：Game → KorloGodot → KorloCore，依赖方向单向向下，旁挂 Doc 与 Native</desc>
+
+  <!-- Game 层 -->
+  <rect x="40" y="20" width="640" height="80" rx="8" fill="none" stroke="#3b4261" stroke-width="1"/>
+  <text x="56" y="16" font-size="10" fill="#565f89" letter-spacing="1">GAME（游戏层）</text>
+  <rect x="56" y="32" width="140" height="24" rx="4" fill="#24283b" stroke="#3b4261"/>
+  <text x="126" y="48" font-size="11" fill="#e8ecf4" text-anchor="middle">节点桩类</text>
+  <rect x="208" y="32" width="140" height="24" rx="4" fill="#24283b" stroke="#3b4261"/>
+  <text x="278" y="48" font-size="11" fill="#e8ecf4" text-anchor="middle">玩法系统</text>
+  <rect x="360" y="32" width="140" height="24" rx="4" fill="#24283b" stroke="#3b4261"/>
+  <text x="430" y="48" font-size="11" fill="#e8ecf4" text-anchor="middle">流程线</text>
+  <rect x="512" y="32" width="152" height="24" rx="4" fill="#24283b" stroke="#3b4261"/>
+  <text x="588" y="48" font-size="11" fill="#e8ecf4" text-anchor="middle">HUD · 结算 · 特效</text>
+
+  <!-- 箭头 Game → Adapter -->
+  <line x1="360" y1="100" x2="360" y2="124" stroke="#565f89" stroke-width="1"/>
+  <path d="M 355 120 L 360 128 L 365 120" fill="none" stroke="#565f89" stroke-width="1"/>
+  <text x="372" y="118" font-size="9" fill="#565f89">依赖适配层</text>
+
+  <!-- KorloGodot 层 -->
+  <rect x="40" y="128" width="640" height="80" rx="8" fill="none" stroke="#7aa2f7" stroke-width="1"/>
+  <text x="56" y="124" font-size="10" fill="#565f89" letter-spacing="1">KORLOGODOT（引擎适配层）</text>
+  <rect x="56" y="140" width="112" height="24" rx="4" fill="#24283b" stroke="#7aa2f7"/>
+  <text x="112" y="156" font-size="11" fill="#7aa2f7" text-anchor="middle">Controller</text>
+  <rect x="180" y="140" width="100" height="24" rx="4" fill="#24283b" stroke="#3b4261"/>
+  <text x="230" y="156" font-size="11" fill="#e8ecf4" text-anchor="middle">Module</text>
+  <rect x="292" y="140" width="100" height="24" rx="4" fill="#24283b" stroke="#3b4261"/>
+  <text x="342" y="156" font-size="11" fill="#e8ecf4" text-anchor="middle">FlowLine</text>
+  <rect x="404" y="140" width="88" height="24" rx="4" fill="#24283b" stroke="#3b4261"/>
+  <text x="448" y="156" font-size="11" fill="#e8ecf4" text-anchor="middle">View</text>
+  <rect x="504" y="140" width="88" height="24" rx="4" fill="#24283b" stroke="#3b4261"/>
+  <text x="548" y="156" font-size="11" fill="#e8ecf4" text-anchor="middle">Pawn</text>
+  <rect x="604" y="140" width="60" height="24" rx="4" fill="#24283b" stroke="#3b4261"/>
+  <text x="634" y="156" font-size="11" fill="#e8ecf4" text-anchor="middle">Pool</text>
+
+  <!-- 箭头 Adapter → Core -->
+  <line x1="360" y1="208" x2="360" y2="232" stroke="#565f89" stroke-width="1"/>
+  <path d="M 355 228 L 360 236 L 365 228" fill="none" stroke="#565f89" stroke-width="1"/>
+  <text x="372" y="226" font-size="9" fill="#565f89">依赖核心</text>
+
+  <!-- KorloCore 层 -->
+  <rect x="40" y="236" width="640" height="80" rx="8" fill="none" stroke="#9ece6a" stroke-width="1"/>
+  <text x="56" y="232" font-size="10" fill="#565f89" letter-spacing="1">KORLOCORE（纯 C# 核心 · 137 测试）</text>
+  <rect x="56" y="248" width="100" height="24" rx="4" fill="#24283b" stroke="#9ece6a"/>
+  <text x="106" y="264" font-size="11" fill="#9ece6a" text-anchor="middle">Architecture</text>
+  <rect x="168" y="248" width="100" height="24" rx="4" fill="#24283b" stroke="#3b4261"/>
+  <text x="218" y="264" font-size="11" fill="#e8ecf4" text-anchor="middle">GameplayData</text>
+  <rect x="280" y="248" width="100" height="24" rx="4" fill="#24283b" stroke="#3b4261"/>
+  <text x="330" y="264" font-size="11" fill="#e8ecf4" text-anchor="middle">FlowLine</text>
+  <rect x="392" y="248" width="100" height="24" rx="4" fill="#24283b" stroke="#3b4261"/>
+  <text x="442" y="264" font-size="11" fill="#e8ecf4" text-anchor="middle">PoolHub</text>
+  <rect x="504" y="248" width="80" height="24" rx="4" fill="#24283b" stroke="#3b4261"/>
+  <text x="544" y="264" font-size="11" fill="#e8ecf4" text-anchor="middle">State</text>
+  <rect x="596" y="248" width="68" height="24" rx="4" fill="#24283b" stroke="#3b4261"/>
+  <text x="630" y="264" font-size="11" fill="#e8ecf4" text-anchor="middle">Cond</text>
+
+  <!-- 旁挂 -->
+  <rect x="40" y="336" width="310" height="36" rx="8" fill="none" stroke="#3b4261" stroke-dasharray="4 2"/>
+  <text x="56" y="359" font-size="11" fill="#565f89">Doc — 策划 / 设计 / 管理 / 数据管线</text>
+  <rect x="370" y="336" width="310" height="36" rx="8" fill="none" stroke="#3b4261" stroke-dasharray="4 2"/>
+  <text x="386" y="359" font-size="11" fill="#565f89">Native — Rust 算法层（P/Invoke）</text>
+
+  <!-- 底注 -->
+  <text x="360" y="402" font-size="9" fill="#565f89" text-anchor="middle" font-family="monospace">GitFlow 多人规范 · Scripts/gate.sh 门禁 · Gitea 远程</text>
+</svg>
