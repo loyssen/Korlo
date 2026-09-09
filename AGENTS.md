@@ -119,6 +119,8 @@ python3 Doc/GameData/tools/Program/duowei_export.py # 数据管线导出（FAIL=
 - 技能已安装：`~/.agents/skills/diagram-design/`（39 种图表类型，HTML+SVG 自包含输出）
 - Korlo 品牌配置：项目根 `.diagram-design` 标记 → `~/.diagram-design/profiles/korlo.json`（深色 + 蓝色主强调）
 - 产出验证：`python3 ~/.agents/skills/diagram-design/scripts/self_check.py <file>.html`
+- **工作流**：Mermaid 代码块做草稿（Obsidian 原生秒渲染）→ 结构稳定后 diagram-design
+  重绘为品牌化 SVG → `![[图名.svg]]` 嵌入正式文档
 - 适合场景：架构图 / 流程图 / 状态机 / ER 图 / 时序图（GameDD 设计文档的可视化载体）
 - 不适合场景：简单列表 / 一句话能说清的（技能哲学："最高质量的移动通常是删除"）
 
