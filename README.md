@@ -1,5 +1,7 @@
 # Korlo（柯络）
 
+> 当前版本：v0.6-native-and-diagrams
+
 游戏开发框架体系：**C# 框架 + Obsidian 文档/数据体系（多维表格）+ Godot（C# 脚本）引擎**，
 配套项目管理与开发规范，供开发者与 AI 协作开发游戏。
 
@@ -29,7 +31,7 @@
 ```bash
 dotnet build Korlo.sln        # 构建全部 C# 工程
 dotnet test                   # 跑单元测试
-./scripts/gate.sh             # 全量门禁（构建+测试+导出+Demo 冒烟，提交前必跑）
+./Scripts/gate.sh             # 全量门禁（构建+测试+导出+Demo 冒烟，提交前必跑）
 godot-mono --headless --path . --quit-after 95   # 无头跑 Demo 场景
 ```
 

@@ -23,6 +23,8 @@ public partial class ArchitectureViewNode : ControllerNode
         if (_architecture != null)
             return; // 幂等（重复 Ready 防护）
 
+        NativeLoader.EnsureLoaded(); // Rust 算法库预加载（组合根职责）
+
         // Core 日志接管为引擎日志（组合根职责：框架日志从这里起进 Godot 控制台）
         Core.KorloLog.InfoSink = m => GD.Print(m);
         Core.KorloLog.WarningSink = m => GD.PushWarning(m);

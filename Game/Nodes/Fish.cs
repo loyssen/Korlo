@@ -21,6 +21,9 @@ public partial class Fish : PawnNode2D
     /// <summary>已承受击中次数（大鱼二段：首击减速，二击回收）。</summary>
     public int Hits;
 
+    /// <summary>体积（目标评分用：大鱼目标更大更易被选中）。</summary>
+    public float BodyVolume = 1f;
+
     public Fish() => Mover.Completed += _ => RecycleRequested?.Invoke(this);
 
     public override void OnSpawn()
