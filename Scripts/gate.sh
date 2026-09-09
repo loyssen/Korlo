@@ -10,7 +10,7 @@ echo '════ 2/4 dotnet test ════'
 dotnet test Tests/KorloCore.Tests/KorloCore.Tests.csproj --no-build
 
 echo '════ 3/4 数据管线导出 ════'
-EXPORT_OUT=$(python3 Doc/GameData/tools/Program/duowei_export.py | tail -3)
+EXPORT_OUT=$(python3 Doc/GameData/tools/Program/data_converter.py | tail -3)
 echo "$EXPORT_OUT"
 echo "$EXPORT_OUT" | grep -q 'FAIL=0' || { echo '✗ 导出门禁未过（FAIL≠0）'; exit 1; }
 

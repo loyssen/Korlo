@@ -40,7 +40,7 @@ godot-mono --headless --path . --quit-after 95   # 无头跑 Demo 场景
 策划在 Obsidian 多维表格（`Doc/GameData/DuoWei/*.duowei`）编辑数据 → 导出直出 → 运行时按需灌装：
 
 ```bash
-python3 Doc/GameData/tools/Program/duowei_export.py   # 导出（FAIL=0 才算过）
+python3 Doc/GameData/tools/Program/data_converter.py   # 导出（FAIL=0 才算过）
 ```
 
 - **json 产物** → `res://GameData/`（运行时加载位，随 commit 提交）

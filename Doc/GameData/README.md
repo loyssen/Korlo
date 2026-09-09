@@ -11,7 +11,7 @@
 策划（多维表格定义数据 + GamePlan 文档描述需求）
     → 主程（根据文表需求设计实现，GameDD 设计）
     → 工程师（按设计落地）
-数据落地管线：多维表格 → duowei_export 直出 → 游戏（策划可自助，或由工程侧执行）
+数据落地管线：多维表格 → data_converter 直出 → 游戏（策划可自助，或由工程侧执行）
 ```
 
 - 「游戏数据」「游戏事件」两张字典表：策划可自由增加全局数据项 / 事件定义（供条件 propertyPath、监听 listenEvent 引用）
@@ -22,8 +22,8 @@
 
 ```bash
 # 日常落地直出（.duowei → json + C#；配置路径以项目根为基准 = GameData/tools/config.json 的 root）
-python3 Doc/GameData/tools/Program/duowei_export.py            # json + 生成类全量
-python3 Doc/GameData/tools/Program/duowei_export.py --only json # 只导 json（不动生成类）
+python3 Doc/GameData/tools/Program/data_converter.py            # json + 生成类全量
+python3 Doc/GameData/tools/Program/data_converter.py --only json # 只导 json（不动生成类）
 ```
 
 **导出范围 = 类名映射登记表**（`GameData/DuoWei/类名映射.duowei`）：登记了「表名→类名」的表即导出 json+C#（未登记表按明细/字典/记录类型等辅助分类消费）——新增导出表只需在映射表加一行，工具与配置零改动（config 的 `tables` 表名清单已废除）。
@@ -54,7 +54,7 @@ python3 Doc/GameData/tools/Program/duowei_export.py --only json # 只导 json（
 
 > 另有「类名映射」控制表（`DuoWei/类名映射.duowei`，不在上列数据表内）：登记「表名→类名」即控制该表是否导出及导出类名——加表/改类名在此操作。
 
-2. **落地**：文档库根 `python3 Doc/GameData/tools/Program/duowei_export.py`（直出自带全链校验，PASS 且 FAIL=0 才算过）
+2. **落地**：文档库根 `python3 Doc/GameData/tools/Program/data_converter.py`（直出自带全链校验，PASS 且 FAIL=0 才算过）
 3. **验证**：直出输出无 FAIL；进 Play 模式实测；产物随 commit 提交
 
 ### 场景 B：我想改阵型/路径点位（几何类）
@@ -63,7 +63,7 @@ python3 Doc/GameData/tools/Program/duowei_export.py --only json # 只导 json（
 2. **打开编辑器**：`GameData/tools/View/` 下的 阵型点集编辑器.html 或 路径点编辑器.html（Obsidian HTML Reader 或系统浏览器 file:// 直开；数据通路纯 .duowei）
 3. 点「**连接桥**」→ 下拉选条目 →「**载入**」→ 画布拖点编辑（拖点/框选/微调/撤销重做/双击加点/右键删点）
 4. 「**保存到多维表格**」——服务端最小手术写回（只改几何字段+revision+updatedAt），可回 Obsidian 刷新核对
-5. **落地**：编辑器内点「**应用数据到游戏**」（duowei_export 直出 .duowei→json+C#，绿色/红色状态条直接回显结果），或同场景 A 第 2~3 步（直出 → Play）
+5. **落地**：编辑器内点「**应用数据到游戏**」（data_converter 直出 .duowei→json+C#，绿色/红色状态条直接回显结果），或同场景 A 第 2~3 步（直出 → Play）
 
 ## 数据流向图
 
@@ -71,7 +71,7 @@ python3 Doc/GameData/tools/Program/duowei_export.py --only json # 只导 json（
 Obsidian 多维表格                        直出产物                                              运行时
 ────────────────                       ──────────                                           ──────────
 GameData/DuoWei/*.duowei  ──直出──▶  GameData/*.json + Game/Data/{Actor,Core,Data,Enum,Event}/*.cs  ──▶  游戏
-（唯一编辑源）            duowei_export（零中间表格；直出内置校验，FAIL=0 才算过）
+（唯一编辑源）            data_converter（零中间表格；直出内置校验，FAIL=0 才算过）
 ```
 
 > **唯一编辑源警示**：`.duowei` 是唯一源头；Export / Generated 全是生成物，手改会被下次生成覆盖。改数据一律回 DuoWei/（点位类经编辑器+本地服务，其余直接 Obsidian）。
@@ -80,11 +80,11 @@ GameData/DuoWei/*.duowei  ──直出──▶  GameData/*.json + Game/Data/{Ac
 
 | 工具 | 用途 | 启动 | 输入 → 输出 |
 |------|------|------|------------|
-| `GameData/tools/Program/duowei_export.py` | 直出器（.duowei → json + C#，零项目知识，规则全通用） | `python3 Doc/GameData/tools/Program/duowei_export.py`（任意 cwd，配置默认=tools/config.json（root 基准 + `--only json|cs` 单侧导出）） | .duowei → GameData/*.json + Game/Data/ 分类目录 .cs（直出内置校验，FAIL=0 才算过） |
+| `GameData/tools/Program/data_converter.py` | 直出器（.duowei → json + C#，零项目知识，规则全通用） | `python3 Doc/GameData/tools/Program/data_converter.py`（任意 cwd，配置默认=tools/config.json（root 基准 + `--only json|cs` 单侧导出）） | .duowei → GameData/*.json + Game/Data/ 分类目录 .cs（直出内置校验，FAIL=0 才算过） |
 | `GameData/tools/Program/server.py` | 本地一体化后端（config.json 读写 + 一键直出 + .duowei 点位编辑，纯标准库，路径自定位） | `python3 Doc/GameData/tools/Program/server.py`（默认 127.0.0.1:8712；停：`POST /shutdown`） | 导出工具.html ⇄ config.json（最小手术写回）；POST /export、/apply → 直出导出；/list、/record → 点位编辑器读写 .duowei |
 | `GameData/tools/Program/start.bat` | 本地服务守护启动器（独立最小化窗口+自检，不随终端死；**同时服务导出配置与点位编辑**） | 双击运行 | 启动 server.py → 自检就绪/失败原因 |
 | Obsidian 数据管线启动器插件 | 侧边栏 ▶/■ 静默启停服务（路径按当前库根自定位，跨机器通用） | 设置→第三方插件启用后用侧边栏图标或命令面板 | 同 start.bat（无窗口） |
-| `GameData/tools/View/导出工具.html` | 导出配置编辑 + 一键导出页面（统计回显） | 服务启动后打开（http://127.0.0.1:8712 或 HTML Reader） | config.json ⇄ 表单；一键 `python3 Doc/GameData/tools/Program/duowei_export.py` |
+| `GameData/tools/View/导出工具.html` | 导出配置编辑 + 一键导出页面（统计回显） | 服务启动后打开（http://127.0.0.1:8712 或 HTML Reader） | config.json ⇄ 表单；一键 `python3 Doc/GameData/tools/Program/data_converter.py` |
 | `GameData/tools/View/阵型点集编辑器.html` | 阵型点位拖拽编辑（多组/硬校验/撤销重做） | 浏览器/HTML Reader 直接打开（连本地服务 8712） | 阵型.duowei ⇄ 画布（经 server.py；含「应用数据到游戏」直出） |
 | `GameData/tools/View/路径点编辑器.html` | 路径点位与随机参数编辑（Custom/Random 双形态） | 浏览器/HTML Reader 直接打开（连本地服务 8712） | 路径.duowei ⇄ 画布（经 server.py；含「应用数据到游戏」直出） |
 
