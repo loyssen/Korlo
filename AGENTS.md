@@ -20,7 +20,7 @@ Korlo（柯络）：游戏开发框架体系 = **C# 框架**（KorloCore 纯核�
 | `Game/Data/{Actor,Core,Data,Enum,Event}` | 数据管线生成类 | **勿手改**（data_converter 生成） |
 | `GameData` | 管线 json 产物（res:// 运行时加载位） | **勿手改**，随 commit 提交 |
 | `Doc` | Obsidian 文档库（.gdignore 对引擎隐藏） | 各目录自持 AGENTS 规范 |
-| `Doc/GameData` | 数据管线源头（DuoWei 多维表格）与工具 | `.duowei` 是唯一编辑源 |
+| `Doc/GameData` | 数据管线源头与工具 | `Doc/GameData/AGENTS.md`（含转换规则引用）；`.duowei` 是唯一编辑源 |
 | `Tests/KorloCore.Tests` | Core 单元测试（RollForward=Major） | 新公开类型须补测试 |
 | `Native` | Rust 玩法算法层（P/Invoke，产物 so 提交在 `Native/lib/`） | 引擎无关纯计算；算法无状态、随机数调用方传入 |
 | `Assets` | 美术/音频/剧情资产 | 制作规范文档在 Doc 库 |
@@ -123,6 +123,20 @@ python3 Doc/GameData/tools/Program/data_converter.py # 数据管线导出（FAIL
   重绘为品牌化 SVG → `![[图名.svg]]` 嵌入正式文档
 - 适合场景：架构图 / 流程图 / 状态机 / ER 图 / 时序图（GameDD 设计文档的可视化载体）
 - 不适合场景：简单列表 / 一句话能说清的（技能哲学："最高质量的移动通常是删除"）
+
+## 强制规则路由
+
+> AI 在以下目录操作前，**必须先读对应的 AGENTS.md**（子目录规范不自动注入，
+> 靠本表路由——跳过即违规）：
+
+| 操作范围 | 必读规范 |
+|---------|---------|
+| `Doc/GamePlan/` 任何文件 | `Doc/GamePlan/AGENTS.md` |
+| `Doc/GameDD/` 任何文件 | `Doc/GameDD/AGENTS.md` |
+| `Doc/GameData/` 任何文件 | `Doc/GameData/AGENTS.md`（含转换规则引用） |
+| `Framework/` 任何代码 | `Framework/框架设计文档.md` |
+| `Game/Data/` 生成类 | `Doc/GameData/AGENTS.md`（生成物勿手改） |
+| `Native/` Rust 代码 | `Native/README.md` |
 
 ## 任务流（AI 会话工作法）
 
