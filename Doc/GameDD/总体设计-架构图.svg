@@ -1,4 +1,5 @@
-<svg style="background:#1a1c24;border-radius:8px" width="720" height="420" viewBox="0 0 720 420" role="img" aria-labelledby="diagram-title diagram-desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420">
+  <rect width="720" height="420" rx="8" fill="#1a1c24"/>
   <title id="diagram-title">Korlo 架构总览</title>
   <desc id="diagram-desc">三层架构图：Game → KorloGodot → KorloCore，依赖方向单向向下，旁挂 Doc 与 Native</desc>
 
