@@ -31,9 +31,21 @@
 ```bash
 dotnet build Korlo.sln        # 构建全部 C# 工程
 dotnet test                   # 跑单元测试
-./Scripts/gate.sh             # 文档/工具测试 + 导出 + 构建/单测 + Demo/初始化契约探针
+python Scripts/gate.py             # 文档/工具测试 + 导出 + 构建/单测 + Demo/初始化契约探针
 godot-mono --headless --path . --quit-after 95   # 无头跑 Demo 场景
 ```
+
+门禁主体为 Python 标准库实现，不依赖 Bash、grep 或系统 timeout；Linux 若只有 `python3` 命令，使用 `python3 Scripts/gate.py`。原 `Scripts/gate.sh` 仅转发到同一实现。
+
+Windows PowerShell 可指定 Godot **.NET 版**的可执行文件（路径含空格时加引号）：
+
+```powershell
+python Scripts/gate.py --godot "C:/Tools/Godot/Godot_v4.6.3-stable_mono_win64_console.exe"
+```
+
+也可设置 `GODOT_BIN`；优先级为 `--godot` → `GODOT_BIN` → PATH 中的 `godot-mono`/`godot`。子进程使用当前 Python 解释器，脚本从任意工作目录调用都以仓库根执行。
+
+当前 Demo 的 `NativeLoader` 仍固定加载 Linux `.so`，因此 Windows 完整冒烟还需要另行适配原生库产物与装载路径；Python 入口跨平台不表示整个 Demo 已完成 Windows 适配。
 
 ## 数据管线
 
