@@ -21,7 +21,7 @@ dotnet test Tests/KorloCore.Tests/KorloCore.Tests.csproj --no-build
 
 run_demo() {
     local output
-    if output=$(timeout 90 godot-mono --headless --fixed-fps 60 --path . --quit-after 800 "$@" 2>&1); then
+    if output=$(timeout 90 godot-mono --headless --fixed-fps 60 --path . --script res://Scripts/smoke.gd --quit-after 800 "$@" 2>&1); then
         echo "$output"
     else
         local status=$?
