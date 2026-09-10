@@ -1,17 +1,17 @@
 # GameData AGENTS — 数据管线域规范
 
-> 本目录 = 数据管线域：DuoWei 多维表格源头 + data_converter 导出工具 + 产物。
-> **核心规则**：[[转换规则]]（字段语法/类型推导/枚举/表分类/校验——data_converter 唯一权威）。
-> 使用指南（面向策划）见 [[README]]。
+This domain owns the DuoWei editable source, conversion tools, and generated artifacts.
+The sole conversion authority is [[转换规则]] (field syntax, type inference, enums, table classification, validation, and configuration). The human-facing planner guide is [[README]].
 
-## 职责边界
+## Ownership and execution
 
-- `.duowei` 文件是**唯一编辑源**——改数据一律回 DuoWei/，不改产物
-- `GameData/`（json）和 `Game/Data/`（生成 C#）全是**生成物**，勿手改
-- 导出 FAIL=0 才算过，产物随 commit 提交
-- 两阶段工作流：策划自由填表 → 主程序按转换规则做导出适配设计
+- `.duowei` files in `DuoWei/` are the sole editable data source. Change source tables, then regenerate.
+- JSON under `GameData/` and generated C# under `Game/Data/{Actor,Core,Data,Enum,Event}` are outputs; never patch them manually.
+- Require `FAIL=0` before reporting a successful export. Commit task-owned generated artifacts with their source changes.
+- Preserve the two-stage workflow: planners author tables; the lead engineer defines converter adaptation against the conversion authority.
+- Preserve Chinese field names, table identifiers, enum values, and units. English agent instructions do not authorize schema renaming or numeric reinterpretation.
 
-## AI 会话操作本域前必读
+## Required reading before work in this domain
 
-1. [[转换规则]]——字段语法、类型推导、表分类、config 配置、校验规则
-2. [[README]]——工具清单、编辑器使用、常见问题
+1. [[转换规则]] — syntax, inference, classification, configuration, and validation.
+2. [[README]] — tools, editor workflow, and troubleshooting.

@@ -1,7 +1,7 @@
 ---
 类型: 设计规范
 状态: 基准
-版本: 2.0
+版本: 2.1
 更新日期: 2026-09-10
 ---
 
@@ -37,13 +37,13 @@
 ---
 ```
 
-- `类型` 按内容选总体设计、模块设计、系统设计、配置说明、对象说明、流程设计或项目框架定制说明。索引和规范不要求来源策划。
-- `来源策划` 必须指向对应策划，使用带引号的 Wiki-link；所有 Wiki-link 从 Doc 库根起写，如 `[[GameDD/实体/鱼]]`。Markdown 相对链接按当前文件目录计算。
-- 关联模块、关联系统、关联数据、所属模块、继承链按实际需要填写；写实际类型，不能把目标方案当作现有代码。
-- `状态`：策划中 → 开发中 → 已实现 ⇄ 修复中，可标已废弃；模板默认策划中。索引/规范使用基准。
-- 修改时审视状态并更新版本、更新日期；纯格式/链接修订不改变实现状态。策划语义变化使实现不再符合要求时，关联设计标修复中。
-- 已实现表示技术实现有验证证据，不代表视觉/交互体验通过；体验验收单列待人验/已验收及记录。
-- 正文只写现状，历史由 Git 记录；新增、重命名文档同步文档索引与总体设计的对应入口。
+- Choose `类型` from the existing document categories: 总体设计、模块设计、系统设计、配置说明、对象说明、流程设计、项目框架定制说明. Indexes and standards do not require a source plan.
+- Set `来源策划` to a quoted Wiki-link to the corresponding plan. Write Wiki-links from the Doc vault root, such as `[[GameDD/实体/鱼]]`; resolve Markdown relative links from the current file.
+- Include related modules, systems, data, ownership, and inheritance only when useful. Describe actual types and implementation; do not report a planned migration as current behavior.
+- Preserve `状态`: 策划中 → 开发中 → 已实现 ⇄ 修复中, with 已废弃 available. Templates start at 策划中; indexes/standards use 基准.
+- Review status and update `版本` / `更新日期` when editing. Formatting or link changes alone do not change implementation status. If changed planning semantics invalidate implementation, mark the affected design 修复中.
+- 已实现 requires technical verification evidence; it does not establish visual/interaction acceptance. Record 待人验/已验收 separately with evidence and reviewer.
+- Describe current behavior; Git owns history. Add or rename documents together with their index and overall-design entry points.
 
 ## 三、设计内容
 
@@ -55,9 +55,9 @@
 | 流程/视觉 | 输入归属、转换条件、目标对象、触发时机、反馈及中断行为 |
 | 配置 | 源表、产物、消费者、装载入口、类型/键与失败行为 |
 
-涉及反馈必须写清：触发对象、反馈对象、发生时机、数值与表现动作、提前回收/打断的结果、重复触发保护、验收断言。普通实体和特效实体均可由 Controller 承载；Controller 改玩法数值经 Command，播放音效、生成纯表现特效等表现操作可直调 System/Module。到时反馈在到达约定时点时触发；提前回收不补发。是否配表按调参和复用需求决定。
+For feedback, specify the trigger, target, timing, numerical and presentation actions, interruption/recycle outcomes, duplicate-trigger protection, and acceptance assertions. Both ordinary and effect entities may be Controllers. Controllers change gameplay values through Commands; presentation operations may call Systems/Modules directly. Fire timed feedback only when its agreed moment is reached; early recycling must not emit missed feedback. Choose table configuration according to tuning and reuse needs.
 
-当前 `Fish : PawnNode2D` 是非泛型 Demo 实现；不可因框架已有泛型实体能力便宣称 Fish 已完成迁移。具体契约引用框架权威，游戏文档只补本游戏选择与接线。
+The current `Fish : PawnNode2D` is a non-generic Demo implementation. Framework support for generic entities is not evidence that Fish has migrated. Reference the framework authority for contracts; document only game-specific choices and wiring here.
 
 ## 四、模板与表达
 
