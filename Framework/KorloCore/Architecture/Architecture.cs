@@ -88,6 +88,31 @@ public class Architecture : IArchitecture
         }
     }
 
+    /// <summary>启动期按类型列表反射注册工具；先校验和构造全部类型，再发布到容器。</summary>
+    public void RegisterUtilities(params Type[] utilityTypes)
+    {
+        ArgumentNullException.ThrowIfNull(utilityTypes);
+        if (Initialized) throw new InvalidOperationException("Utility 类型列表只能在架构初始化前注册。");
+        var seen = new HashSet<Type>(_container.GetRegisteredTypes());
+        foreach (var type in utilityTypes)
+        {
+            if (type == null || !type.IsClass || type.IsAbstract || type.ContainsGenericParameters
+                || !typeof(IUtility).IsAssignableFrom(type) || type.GetConstructor(Type.EmptyTypes) == null)
+                throw new ArgumentException($"Utility 类型 {type?.FullName ?? "<null>"} 必须为实现 IUtility 的非抽象闭合类，且有 public 无参构造。", nameof(utilityTypes));
+            if (!seen.Add(type)) throw new ArgumentException($"Utility 类型 {type.FullName} 重复注册。", nameof(utilityTypes));
+        }
+        var instances = new IUtility[utilityTypes.Length];
+        for (var i = 0; i < utilityTypes.Length; i++)
+        {
+            try { instances[i] = (IUtility)Activator.CreateInstance(utilityTypes[i])!; }
+            catch (Exception error)
+            {
+                throw new InvalidOperationException($"构造 Utility {utilityTypes[i].FullName} 失败。", error);
+            }
+        }
+        for (var i = 0; i < utilityTypes.Length; i++) RegisterUtility(utilityTypes[i], instances[i]);
+    }
+
     public TUtility RegisterUtility<TUtility>(TUtility utility) where TUtility : IUtility
     {
         RegisterUtility(typeof(TUtility), utility);

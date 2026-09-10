@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "id": "tbl_mtvmdv65_3rvov5m",
+  "name": "游戏参数表",
+  "fields": [
+    {
+      "id": "fld_mtvmdv65_i10xajj",
+      "name": "名称",
+      "type": "text",
+      "width": 240
+    },
+    {
+      "id": "fld_mtvmdv65_tjggthl",
+      "name": "数值类型",
+      "type": "singleSelect",
+      "width": 140,
+      "options": [
+        {
+          "id": "opt_mtvmj6uv_0o16g7b",
+          "name": "整型",
+          "color": "var(--color-blue)"
+        },
+        {
+          "id": "opt_mtvmkcso_0elhysn",
+          "name": "单精度小数",
+          "color": "var(--color-green)"
+        }
+      ]
+    },
+    {
+      "id": "fld_mtvmdv65_jztohly",
+      "name": "值",
+      "type": "text",
+      "width": 96
+    }
+  ],
+  "views": [
+    {
+      "id": "view_mtvmdv66_om59j4x",
+      "name": "表格",
+      "fieldOrder": [
+        "fld_mtvmdv65_i10xajj",
+        "fld_mtvmdv65_tjggthl",
+        "fld_mtvmdv65_jztohly"
+      ],
+      "hiddenFields": [],
+      "sorts": [],
+      "filters": [],
+      "filterConjunction": "and",
+      "colorRules": [],
+      "collapsedDetailGroups": [],
+      "type": "grid",
+      "rowHeight": "default",
+      "rowHeights": {},
+      "frozenFieldCount": 1,
+      "groupFieldId": null,
+      "groupBy": [],
+      "collapsedGroups": [],
+      "wrapText": false,
+      "columnSummaries": {}
+    }
+  ],
+  "activeViewId": "view_mtvmdv66_om59j4x",
+  "meta": {
+    "createdAt": "2026-09-10T14:25:47.789Z",
+    "updatedAt": "2026-09-10T14:31:47.260Z",
+    "revision": 28,
+    "writerVersion": 8
+  },
+  "records": [
+    {
+      "id": "rec_mtvmgvkt_mxxctyp",
+      "revision": 5,
+      "syncUid": "sync_mtvmgvkt_2mbyz9d",
+      "values": {
+        "fld_mtvmdv65_jztohly": "10",
+        "fld_mtvmdv65_i10xajj": "炮弹-伤害",
+        "fld_mtvmdv65_tjggthl": "opt_mtvmj6uv_0o16g7b"
+      },
+      "notePath": null,
+      "createdAt": "2026-09-10T14:28:08.285Z",
+      "updatedAt": "2026-09-10T14:30:00.131Z"
+    },
+    {
+      "id": "rec_mtvmjg4x_kuguuf7",
+      "revision": 5,
+      "syncUid": "sync_mtvmjg4x_4l8jvm9",
+      "values": {
+        "fld_mtvmdv65_i10xajj": "场景-宽度",
+        "fld_mtvmdv65_tjggthl": "opt_mtvmkcso_0elhysn",
+        "fld_mtvmdv65_jztohly": "9"
+      },
+      "notePath": null,
+      "createdAt": "2026-09-10T14:30:08.241Z",
+      "updatedAt": "2026-09-10T14:31:20.074Z"
+    },
+    {
+      "id": "rec_mtvmkmxg_z1pifra",
+      "revision": 4,
+      "syncUid": "sync_mtvmkmxg_zonyx2f",
+      "values": {
+        "fld_mtvmdv65_i10xajj": "场景-长度",
+        "fld_mtvmdv65_tjggthl": "opt_mtvmkcso_0elhysn",
+        "fld_mtvmdv65_jztohly": "16"
+      },
+      "notePath": null,
+      "createdAt": "2026-09-10T14:31:03.700Z",
+      "updatedAt": "2026-09-10T14:31:41.630Z"
+    }
+  ]
+}

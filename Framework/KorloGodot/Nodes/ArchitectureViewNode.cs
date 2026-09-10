@@ -18,6 +18,12 @@ public partial class ArchitectureViewNode : ControllerNode
     /// <summary>本场景持有的架构实例（装配后可用）。</summary>
     public Core.Architecture? Architecture => _architecture;
 
+    /// <summary>游戏声明的工具类型；仅启动时反射构造，构造函数不获取其他层。</summary>
+    protected virtual Type[] UtilityTypes => Type.EmptyTypes;
+
+    /// <summary>全部工具注册后配置；先于模块注册和 Data/System/Module 初始化。</summary>
+    protected virtual void ConfigureUtilities(IArchitecture architecture) { }
+
     public override void _Ready()
     {
         if (_architecture != null)
@@ -33,6 +39,18 @@ public partial class ArchitectureViewNode : ControllerNode
         var architecture = new Core.Architecture();
         _architecture = architecture;
         Core.Architecture.Interface = architecture;
+
+        try
+        {
+            architecture.RegisterUtilities(UtilityTypes);
+            ConfigureUtilities(architecture);
+        }
+        catch
+        {
+            architecture.Deinit();
+            _architecture = null;
+            throw;
+        }
 
         var modules = new List<ModuleNode>();
         CollectModules(this, modules);

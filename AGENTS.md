@@ -31,6 +31,7 @@ Korlo（柯络）：游戏开发框架体系 = **C# 框架**（KorloCore 纯核�
 dotnet build Korlo.sln                              # 构建全部 C# 工程
 dotnet test                                         # 单元测试
 godot-mono --headless --fixed-fps 60 --path . --quit-after 800   # 无头跑 Demo（自跑模式）
+python3 Scripts/check_docs.py                       # 文档元数据/来源/链接检查
 python3 Doc/GameData/tools/Program/data_converter.py # 数据管线导出（FAIL=0 才算过；--only json|cs 单侧）
 ./Scripts/gate.sh                                   # 全量门禁（构建+测试+导出+冒烟）
 ```
@@ -43,7 +44,7 @@ python3 Doc/GameData/tools/Program/data_converter.py # 数据管线导出（FAIL
 3. **场景脚本必须住在主程序集**：框架节点基类（KorloGodot 库）经游戏层具体子类（桩类形态）进入场景；
 4. **引擎边界三铁律**（§九）：信号守引擎边界（关口翻译一次）、事件管架构内部；
    判断口诀"这是谁的事"——引擎的事用信号，业务的事用架构事件；
-5. 事件订阅挂在节点上的必须配 `UnRegisterWhenNodeExitTree`；
+5. 常驻节点事件订阅配 `UnRegisterWhenNodeExitTree`；池化实体的单次出场订阅交给 `Lifetime.Track`，回收即注销；
 6. **命名**：框架层节点形态带 `Node` 后缀（`ModuleNode`，区分纯 C# 形态）；游戏层自由短名
    （`GameManager`/`DamageSystem`，与场景节点名对应）；
 7. 注释用中文 XML 文档注释；public API 行为变更同步框架设计文档。
@@ -66,7 +67,7 @@ python3 Doc/GameData/tools/Program/data_converter.py # 数据管线导出（FAIL
 | `Doc/GameDM` | 开发管理与任务笔记 | `Doc/GameDM/模板/任务笔记模板.md` |
 | `Framework/框架设计文档.md` | 框架宪法 | 改框架行为必须同步 |
 
-设计文档必须标注来源策划（`来源: [[GamePlan/...]]`）；frontmatter `状态` 为跨会话唯一权威；
+设计文档必须标注来源策划；功能文档 frontmatter `状态` 为跨会话实现状态权威；具体设计统一用 `来源策划: "[[GamePlan/...]]"`；
 改文档必须同步更新 状态/版本/更新日期；策划变更时对应设计文档状态改 `修复中` 并同步内容。
 
 ## Git 规范（GitFlow 适配，多人标准）
@@ -111,18 +112,15 @@ python3 Doc/GameData/tools/Program/data_converter.py # 数据管线导出（FAIL
    发现"改了但没生效"先排查缓冲覆写；
 5. **上下文恢复**：新会话阅读顺序 = 本文 → `Doc/文档地图.md` →（涉及框架）框架设计文档 →
    对应任务笔记；跨会话状态一律写任务笔记（frontmatter 状态为权威），不依赖聊天记忆；
-6. **决策边界**：自决 = 实现细节、符合纪律的常规选择；必问 = 需求歧义、架构取舍、
+6. **任务维护**：负责人直接委派的单 Agent 可维护自己的任务记录；多人协作按 GameDM/README 的队长分工。技术完成与负责人体验验收分别记录。
+7. **决策边界**：自决 = 实现细节、符合纪律的常规选择；必问 = 需求歧义、架构取舍、
    数值口径、破坏性操作、对外发布。
 
-## 设计图（diagram-design 技能）
+## 设计图
 
-- 技能已安装：`~/.agents/skills/diagram-design/`（39 种图表类型，HTML+SVG 自包含输出）
-- Korlo 品牌配置：项目根 `.diagram-design` 标记 → `~/.diagram-design/profiles/korlo.json`（深色 + 蓝色主强调）
-- 产出验证：`python3 ~/.agents/skills/diagram-design/scripts/self_check.py <file>.html`
-- **工作流**：Mermaid 代码块做草稿（Obsidian 原生秒渲染）→ 结构稳定后 diagram-design
-  重绘为品牌化 SVG → `![[图名.svg]]` 嵌入正式文档
-- 适合场景：架构图 / 流程图 / 状态机 / ER 图 / 时序图（GameDD 设计文档的可视化载体）
-- 不适合场景：简单列表 / 一句话能说清的（技能哲学："最高质量的移动通常是删除"）
+- 流程/状态关系优先 Mermaid（Obsidian 原生渲染）；简单列表无需图。
+- 品牌化 SVG 按实际交付需求制作；diagram-design 为可选外部技能，使用前确认可用，不作为文档编写的前置依赖。
+- 图示必须与正文契约一致，不独立维护另一份权威；正式资源与程序接入规范见 `Doc/GamePlan/模板/反馈资源接入策划模板.md`。
 
 ## 强制规则路由
 

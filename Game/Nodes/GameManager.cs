@@ -1,5 +1,6 @@
 using Godot;
 using Korlo.Adapter;
+using Korlo.Core;
 
 namespace Korlo.Demo;
 
@@ -11,6 +12,18 @@ namespace Korlo.Demo;
 [GlobalClass]
 public partial class GameManager : ArchitectureViewNode
 {
+    /// <summary>游戏初始化所需工具；保持显式清单，不扫描程序集。</summary>
+    protected override Type[] UtilityTypes => new[] { typeof(GameParams) };
+
+    /// <summary>引擎侧读取管线产物，Core 参数工具只解析内容。</summary>
+    protected override void ConfigureUtilities(IArchitecture architecture)
+    {
+        const string path = "res://GameData/GameParams.json";
+        using var file = Godot.FileAccess.Open(path, Godot.FileAccess.ModeFlags.Read)
+            ?? throw new InvalidOperationException($"无法打开游戏参数 {path}：{Godot.FileAccess.GetOpenError()}");
+        architecture.GetUtility<GameParams>().LoadJson(file.GetAsText());
+    }
+
     /// <summary>装配完成后打开常驻 HUD。</summary>
     protected override void OnAssembled()
     {

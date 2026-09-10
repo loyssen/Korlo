@@ -1,0 +1,17 @@
+[
+ {
+  "Name": "炮弹-伤害",
+  "Type": "int",
+  "Value": 10
+ },
+ {
+  "Name": "场景-宽度",
+  "Type": "float",
+  "Value": 9.0
+ },
+ {
+  "Name": "场景-长度",
+  "Type": "float",
+  "Value": 16.0
+ }
+]

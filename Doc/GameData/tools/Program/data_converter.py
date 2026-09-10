@@ -74,9 +74,8 @@
            class（AbstractData 派生）、actor_data=映射表产物（数据类/子类/接口具体类/
            `:` struct）、core=明细类/明细共享 struct/接口本体；
            同名类型（含枚举/struct/子类）跨表冲突 FAIL。
-           原子落盘：全部 json 与 cs 先在内存生成，FAIL=0 才统一落盘——生成树全量重建
-           （各 cs 目录及其父目录清残留，防旧版混入编译）；有 FAIL 时现有产物原样保留，
-           不写半成品，杜绝新旧混杂。
+           先校验后落盘：全部待导出文本先在内存生成，校验 FAIL=0 才清理配置目录并
+           逐文件写入；预校验失败保留现有产物。不是多文件事务，I/O 失败不保证回滚。
            类名修饰符：`:` 前缀→struct（最高优先级）；`I` 前缀→interface（另生成去 I
            具体类承载数据）；`Data` 后缀→class : ActorData（不重复 Id/Name，成员值按基类
            string 形态输出，生成 CopyInstance(target) 把字段写入传入引用——零 new 零 GC、
@@ -95,6 +94,7 @@
 import argparse
 import glob
 import json
+import math
 import os
 import re
 import sys
@@ -220,6 +220,94 @@ class Store:
 
     def mapped_class(self, table):
         return self.class_map.get(table.key)
+
+
+def game_param_value(value, kind):
+    """严格转换初始化参数；不使用普通表字段的宽松转换规则。"""
+    if value is None:
+        raise ValueError("值缺失或为 null")
+    if kind == "string":
+        if not isinstance(value, str):
+            raise ValueError("文本必须是字符串")
+        return value
+    if kind == "bool":
+        if type(value) is bool:
+            return value
+        if isinstance(value, str) and value.strip().lower() in ("true", "false"):
+            return value.strip().lower() == "true"
+        raise ValueError("布尔仅接受 true/false")
+    if type(value) is bool or not isinstance(value, (str, int, float)):
+        raise ValueError("数值类型需要数字或数字文本")
+    if kind == "int":
+        if isinstance(value, str):
+            if not re.fullmatch(r"[+-]?[0-9]+", value.strip()):
+                raise ValueError("整型必须是整数")
+            result = int(value)
+        else:
+            if isinstance(value, float) and (not math.isfinite(value) or not value.is_integer()):
+                raise ValueError("整型必须是有限整数")
+            result = int(value)
+        if not -(2 ** 31) <= result < 2 ** 31:
+            raise ValueError("整型超出 int32 范围")
+        return result
+    result = float(value)
+    if not math.isfinite(result):
+        raise ValueError("浮点值必须有限")
+    if kind == "float" and abs(result) > float.fromhex("0x1.fffffep+127"):
+        raise ValueError("浮点值超出 float32 范围")
+    return result
+
+
+def export_game_params(store, spec, diag):
+    """复用已载入的表，返回参数 JSON 名称及记录；校验失败交由主流程阻止落盘。"""
+    if spec is None:
+        return None
+    if not isinstance(spec, dict):
+        diag.fail("game_params 必须为配置对象")
+        return None
+    table = store.find(spec.get("table"))
+    output = spec.get("output_name", "GameParams")
+    if not isinstance(output, str) or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", output):
+        diag.fail("game_params.output_name 必须是不含扩展名的标识符")
+        return None
+    if table is None:
+        diag.fail("game_params.table 找不到参数表")
+        return None
+    if store.mapped_class(table):
+        diag.fail("参数表不得同时登记为类名映射表产物：%s" % table.name)
+    fields = []
+    for key in ("name_field", "type_field", "value_field"):
+        matches = [f for f in table.fields if f["name"] == spec.get(key)]
+        if len(matches) != 1:
+            diag.fail("参数表 %s 的 %s 必须唯一匹配源列" % (table.name, key))
+            return None
+        fields.append(matches[0])
+    name_field, type_field, value_field = fields
+    options = {o["id"]: o["name"] for o in type_field.get("options", [])}
+    kinds = {**DICT_TYPE_TOKENS, **{k: k for k in ("int", "float", "double", "bool", "string")}}
+    records, seen = [], set()
+    for row in table.records:
+        values = row.get("values", {})
+        name = values.get(name_field["id"])
+        try:
+            if not isinstance(name, str) or not name.strip():
+                raise ValueError("参数名称不能为空")
+            if name != name.strip():
+                raise ValueError("参数名称不得含首尾空白")
+            if name in seen:
+                raise ValueError("参数名称重复：%s" % name)
+            seen.add(name)
+            token = values.get(type_field["id"])
+            if type_field.get("type") == "singleSelect":
+                token = options.get(token) if isinstance(token, str) else None
+            kind = kinds.get(token) if isinstance(token, str) else None
+            if kind is None:
+                raise ValueError("未知参数类型：%s" % token)
+            value = game_param_value(values.get(value_field["id"]), kind)
+            records.append({"Name": name, "Type": kind, "Value": value})
+        except (ValueError, OverflowError) as exc:
+            diag.fail("参数表 %s 行 %s（%s）：%s" % (table.name, row.get("id"), name, exc))
+    return output, records, table
 
 
 # ── 字段文法解析 ────────────────────────────────────────────────────────
@@ -1286,6 +1374,17 @@ def main():
             json_texts[jname + ".json"] = json.dumps(out_records, ensure_ascii=False, indent=1) + "\n"
         stats.append((jname, len(out_records), len(model.base_members), len(model.subtypes)))
 
+    params = export_game_params(store, cfg.get("game_params"), diag)
+    if params is not None:
+        jname, records, table = params
+        if jname in json_seen:
+            diag.fail("json 输出名冲突：%s（%s / %s）" % (jname, json_seen[jname], table.name))
+        else:
+            json_seen[jname] = table.name
+            if args.only != "cs":
+                json_texts[jname + ".json"] = json.dumps(records, ensure_ascii=False, indent=1, allow_nan=False) + "\n"
+            stats.append((jname, len(records), 3, 0))
+
     # 全部模型（含内嵌明细目标）逐类型按类别生成 cs 文本
     files = {} if args.only == "json" else collect_cs_files(builder, cfg)
     cs_texts = {}      # (类别目录, 文件名) → 文本
@@ -1311,8 +1410,8 @@ def main():
             print("  [%s] %d 个：%s" % (cat, len(by_cat[cat]), ", ".join(by_cat[cat])))
         return 1
 
-    # 阶段二：原子落盘——生成面全量重建（json 目录 / 各 cs 类别目录分别清残留后
-    # 一次性写入新产物）。只清配置指定的生成目录自身，不越界清父目录。
+    # 阶段二：清理后逐文件写入；不是多文件事务，I/O 失败不保证回滚。
+    # 只清配置指定的生成目录自身，不越界清父目录。
     if args.only != "cs":
         os.makedirs(json_dir, exist_ok=True)
         for f in glob.glob(os.path.join(json_dir, "*.json")):

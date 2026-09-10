@@ -9,6 +9,14 @@ internal static class ActorContractProbe
 {
     public static void Run(PawnModuleNode pool)
     {
+        var architecture = Architecture.Interface!;
+        var parameters = architecture.GetUtility<GameParams>();
+        var domain = architecture.GetData<DemoGameDomain>();
+        Require(parameters.IsLoaded, "Utility 已装载");
+        Require(domain.InitialBulletDamage == parameters.Get<int>("炮弹-伤害")
+            && domain.InitialSceneWidth == parameters.Get<float>("场景-宽度")
+            && domain.InitialSceneLength == parameters.Get<float>("场景-长度"), "数据初始化消费参数");
+        GD.Print("[GameParams] PASS：Utility 反射注册、启动装载、数据初始化取值");
         var template = new FishData { Id = "probe-template", Hp = 30 };
         pool.RegisterFactory("actor-probe", () =>
         {
