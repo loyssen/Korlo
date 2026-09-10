@@ -8,7 +8,7 @@ public class FishData : ActorData
     public int Volume;
     public float Probability;
     public int Level;
-    public float Speed;
+    public int Speed;
     public string Description;
     public string ImagePath;
     public float DeathRotationAngle;

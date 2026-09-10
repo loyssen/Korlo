@@ -8,7 +8,7 @@ public class FishWaveData : ActorData
     public float Duration;
     public string SceneId;
     public int VolumeForNext;
-    public List<string> NextLevelIds;
+    public string NextLevelIds;
     public List<DataCondition> UnlockConditions;
     public List<TimelineEntry> Timeline;
     public int Volume;
