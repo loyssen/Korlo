@@ -223,14 +223,15 @@ stateDiagram-v2
 
 ---
 
-## 七、AI 辅助规则
+## 七、Agent interpretation contract / AI 辅助规则
 
-1. **策划文档优先**：开发前必须先读取对应策划文档，策划描述为准
-2. **信息不全时判断**：从现有上下文能确定的常规细节由 AI 补齐；只有需求歧义、数值口径或架构取舍需要负责人裁定
-3. **实体定义三要素**：新增实体前，确认——属于哪个模块？有哪些状态？有哪些交互行为？（同构落位：基础实体+派生+清单）
-4. **数据先行**：先理清数据结构（两阶段：策划自由填表→主程序适配导出），再定义操作和事件
-5. **反馈完整**：普通实体与特效均须明确触发对象、反馈对象、时机、中断和验收；到时反馈提前回收不补发；是否配表按需求决定。
-6. **状态完整**：每个流程状态必须明确——进入时做什么、持续时做什么、退出时做什么、能切换到哪些状态
+1. Read the corresponding plan before implementation. Treat it as the authority for gameplay intent, subject to the framework's implementation contracts.
+2. Fill routine details from established context. Ask the owner only for unresolved requirement meaning, numerical semantics, or material architecture choices; preserve prior decisions.
+3. Before adding an entity, identify its module, states, and interactions. Follow the existing base/derived/list organization.
+4. Establish data semantics before defining operations and events. Planners author source tables; engineering adapts export according to the conversion authority. Preserve table keys, types, units, and canonical numeric ownership.
+5. For ordinary and effect entities, specify trigger, target, timing, interruption, and acceptance. Early recycling must not emit feedback whose time was never reached. Add table configuration only when required by the design.
+6. Define each flow state's entry, update, exit, and allowed transitions. Handoff observable behavior rather than assuming a role name supplies the missing contract.
+
 
 ---
 

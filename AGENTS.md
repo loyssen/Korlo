@@ -36,25 +36,22 @@ python3 Doc/GameData/tools/Program/data_converter.py # 数据管线导出（FAIL
 python Scripts/gate.py                                   # 全量门禁（构建+测试+导出+冒烟）
 ```
 
-## 代码纪律
+## Code contracts / 代码纪律
 
-1. **依赖方向** `Game → KorloGodot → KorloCore`；Core 零引擎引用（程序集边界即约束）；
-2. **分层规则**（框架设计文档 §二）：Controller 修改玩法状态必须走 Command；表现操作可直调系统/模块；状态变更通知必须走
-   Event/BindableProperty；上层可直接获取下层，下层不能获取上层；
-3. **场景脚本必须住在主程序集**：框架节点基类（KorloGodot 库）经游戏层具体子类（桩类形态）进入场景；
-4. **引擎边界三铁律**（§九）：信号守引擎边界（关口翻译一次）、事件管架构内部；
-   判断口诀"这是谁的事"——引擎的事用信号，业务的事用架构事件；
-5. 常驻节点事件订阅配 `UnRegisterWhenNodeExitTree`；池化实体的单次出场订阅交给 `Lifetime.Track`，回收即注销；
-6. **命名**：框架层节点形态带 `Node` 后缀（`ModuleNode`，区分纯 C# 形态）；游戏层自由短名
-   （`GameManager`/`DamageSystem`，与场景节点名对应）；
-7. 注释用中文 XML 文档注释；public API 行为变更同步框架设计文档。
+1. Keep dependencies `Game → KorloGodot → KorloCore`. Core must not reference engine types. Put generic mechanisms in Core, engine adaptation in KorloGodot, and game-specific rules in Game.
+2. Follow the framework's layering contract (§二): Controllers mutate gameplay state through Commands; presentation operations may call Systems/Modules directly. Notify state changes through Events/BindableProperty. Upper layers may access lower layers; lower layers must not acquire upper layers.
+3. Scene-referenced scripts must belong to the main game assembly. Use concrete game subclasses of the adapter's node base classes (§8.2-3).
+4. Translate engine signals once at the engine boundary; use architecture events for internal business communication (§九).
+5. Tie persistent node subscriptions to `UnRegisterWhenNodeExitTree`. Track per-spawn subscriptions of pooled entities with `Lifetime.Track`; recycling ends that lifetime.
+6. Framework node forms use the `Node` suffix, such as `ModuleNode`. Game names may be short, such as `GameManager` and `DamageSystem`, and match scene nodes.
+7. Write XML documentation comments in Chinese. Public API behavior changes require corresponding framework documentation and tests.
 
-## 数据管线纪律
+## Data pipeline contracts / 数据管线纪律
 
-- `.duowei` 是唯一编辑源；`Generated/` 与 `GameData/` 全是生成物，手改会被下次导出覆盖；
-- 导出 FAIL=0 才算过，产物随 commit 提交；
-- 运行时**懒灌装**：数据域挂 `RegisterLazyFill<T>`，系统声明的类型首次 `EnsureLoaded` 才读 json；
-- 管线配置：`Doc/GameData/tools/config.json`（输出目录/命名空间 Korlo.Core/向量命名空间 Godot）。
+- Edit data in `.duowei`, the sole editable source. Regenerate `Generated/`, `GameData/`, and generated classes under `Game/Data/{Actor,Core,Data,Enum,Event}`; never hand-edit generated outputs.
+- Export succeeds only with `FAIL=0`. Include generated artifacts with their source changes in the same task commit.
+- Preserve lazy filling: data domains register `RegisterLazyFill<T>`; the first `EnsureLoaded` for a declared consumer type reads its JSON.
+- Pipeline configuration lives in `Doc/GameData/tools/config.json` (output paths, `Korlo.Core` namespace, `Godot` vector namespace). Follow the GameData authority before changing the pipeline.
 
 ## 文档体系与职责（多会话协作）
 
@@ -100,21 +97,23 @@ python Scripts/gate.py                                   # 全量门禁（构建
 3. **发布**：里程碑到点 → develop 拉 `release/<版本>` 收尾 → 合 `main` + 打 tag（`v<主>.<次>-<里程碑名>`）
    → 回合 develop。**tag 由负责人确认**（AI 可提议不代打）；框架行为破坏性变更主版本号 +1。
 
-## AI 会话行为规范
+## Agent execution contract / AI 会话行为规范
 
-1. **验证纪律**：声称"完成/修复/通过"前必须自证——`python Scripts/gate.py` 全绿 + 关键输出摘录
-   （测试数/冒烟日志）；只 build 不 test 不算验证；无头验证不了的（视觉/交互）明确标注"待人验"；
-2. **修改安全**：删除/覆盖/重置类操作先确认；对外副作用（push/发布/tag）先确认且 AI 不代打 tag；
-   不可逆操作加倍谨慎；生成物按管线纪律处置（重新生成而非手修）；
-3. **诚实汇报**：失败说失败、跳过说跳过、不确定标注不确定；不粉饰输出；测试红了如实贴；
-4. **编辑器协作**：负责人的 Godot 编辑器可能开着文件（旧缓冲保存会覆写外部修改）——
-   动手前提醒关同名标签页，改完即时提交；负责人改完保存应知会 AI；
-   发现"改了但没生效"先排查缓冲覆写；
-5. **上下文恢复**：新会话阅读顺序 = 本文 → `Doc/文档地图.md` →（涉及框架）框架设计文档 →
-   对应任务笔记；跨会话状态一律写任务笔记（frontmatter 状态为权威），不依赖聊天记忆；
-6. **任务维护**：负责人直接委派的单 Agent 可维护自己的任务记录；多人协作按 GameDM/README 的队长分工。技术完成与负责人体验验收分别记录。
-7. **决策边界**：自决 = 实现细节、符合纪律的常规选择；必问 = 需求歧义、架构取舍、
-   数值口径、破坏性操作、对外发布。
+1. **Verify before completion.** Require a successful full `python Scripts/gate.py` run before claiming complete/fixed/passing; inspect exit status plus test counts and smoke markers. Build alone is insufficient. Report visual or interaction checks that headless execution cannot establish as `待人验`.
+2. **Preserve authorization and user work.** Confirm destructive deletion, overwrite, or reset operations and external actions such as push/release; the AI never creates release tags. Existing explicit user authorization remains valid. Regenerate outputs through the pipeline. Stage only task-owned changes.
+3. **Report evidence faithfully.** State failures, skipped checks, and uncertainty explicitly. Do not turn a proposal or an agent report into a claim of verified implementation.
+4. **Coordinate editor buffers.** Before editing, remind the user to close matching Godot tabs; stale saves can overwrite external edits. Commit verified edits promptly. If a change disappears, check for stale-buffer writes first.
+5. **Recover context from files.** Read this file → `Doc/文档地图.md` → framework authority when relevant → the current task record. Persist cross-session progress in the task record; its frontmatter is authoritative, not chat memory.
+6. **Maintain assigned work.** A directly assigned agent may maintain its own task record. Multi-role work follows `Doc/GameDM/README.md`; record technical completion separately from owner acceptance of the experience.
+7. **Use judgment within scope.** Decide routine implementation details locally. Ask about unresolved requirements, material architecture tradeoffs, numerical semantics, destructive actions, or external publication; do not reopen decisions already made by the user.
+
+## Role routing and handoff / 角色与交接
+
+Use installed role skills when relevant: `game-designer` for gameplay rules/numerical design, `engineer` for implementation and verification, `designer` for UI/visual specifications, and `artist-3d` for 3D assets. `game-dev` defines the team workflow; `task-coordinator` owns authorized delegation and integration. A role assignment does not guarantee a tool exists.
+
+Delegate independent work with explicit editable files, dependencies, interface contracts, and acceptance evidence. Assign one writer to each shared scene/schema/configuration file; other roles deliver independent resources or proposals to its integration owner. Use the actual host tools and reuse suitable idle agents through an operation that starts a new turn.
+
+Write machine-facing role/task instructions in concise English. Respond to the user in Chinese unless requested otherwise. Preserve Chinese filenames, data keys, frontmatter fields, status values, and XML comments. Keep human-facing planning/design documents in Chinese. English wording is an instruction convention, not proof of model-weight activation.
 
 ## 设计图
 
@@ -124,8 +123,7 @@ python Scripts/gate.py                                   # 全量门禁（构建
 
 ## 强制规则路由
 
-> AI 在以下目录操作前，**必须先读对应的 AGENTS.md**（子目录规范不自动注入，
-> 靠本表路由——跳过即违规）：
+> Before operating in a routed area, read the listed authority. Nested rules are not automatically injected; this routing step is required.
 
 | 操作范围 | 必读规范 |
 |---------|---------|
@@ -136,12 +134,10 @@ python Scripts/gate.py                                   # 全量门禁（构建
 | `Game/Data/` 生成类 | `Doc/GameData/AGENTS.md`（生成物勿手改） |
 | `Native/` Rust 代码 | `Native/README.md` |
 
-## 任务流（AI 会话工作法）
+## Task workflow / AI 会话工作法
 
-1. **立项**：`Doc/GameDM/任务/` 建任务笔记（frontmatter：type/status/requester/start/depends，
-   见模板）+ 从 develop 拉对应类型分支（分支名 = 前缀 + 任务英文名）；
-2. **实现**：按设计文档与本文纪律在分支上写码 + 测试（experiment 分支门禁可红）；
-3. **门禁**：`python Scripts/gate.py` 全绿（构建 + 测试 + 导出 + Demo 冒烟）；
-4. **合并**：`--no-ff` 合回 develop；
-5. **收尾**：任务笔记 `status: done` 并补交付物/验证记录；涉及框架行为的同步框架设计文档；
-   未尽事项转新任务笔记。里程碑到点时 AI 提议打 tag，负责人确认。
+1. Create a task note in `Doc/GameDM/任务/` using the existing template (`type/status/requester/start/depends`). Start a matching task branch from `develop` using the repository's branch prefixes.
+2. Implement and test against the design and this contract. Experimental branches may have failing gates, with findings recorded honestly.
+3. Run `python Scripts/gate.py` (documents, tools, export, build, unit tests, and smoke checks); inspect the complete result.
+4. Merge into local `develop` with `--no-ff` after the gate passes.
+5. Set task `status: done` only when the assigned scope is delivered; record artifacts and verification. Synchronize framework authority for behavior changes. Carry remaining work into a follow-up task. Propose milestone tags to the owner; do not create tags.
