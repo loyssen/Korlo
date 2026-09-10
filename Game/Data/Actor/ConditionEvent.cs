@@ -6,7 +6,7 @@ using Korlo.Core;
 public class ConditionEvent : IConditionEvent
 {
     public string Name { get; set; }
-    public string Id { get; set; }
+    public int Id { get; set; }
     public float TriggerTime { get; set; }
     public bool Loop { get; set; }
     public float LoopInterval { get; set; }
