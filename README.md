@@ -24,14 +24,14 @@
 - Godot 4.6 **mono/.NET 版**（注意：标准版不支持 C#）
 - .NET SDK 8+（面向 net8.0）
 - Rust 工具链（Native 层）
-- [uv](https://docs.astral.sh/uv/)（Doc/GameData 数据管线）
+- Python 3（数据管线与文档检查均使用标准库）
 
 ## 常用命令
 
 ```bash
 dotnet build Korlo.sln        # 构建全部 C# 工程
 dotnet test                   # 跑单元测试
-./Scripts/gate.sh             # 全量门禁（构建+测试+导出+Demo 冒烟，提交前必跑）
+./Scripts/gate.sh             # 文档/工具测试 + 导出 + 构建/单测 + Demo/初始化契约探针
 godot-mono --headless --path . --quit-after 95   # 无头跑 Demo 场景
 ```
 
@@ -50,3 +50,11 @@ python3 Doc/GameData/tools/Program/data_converter.py   # 导出（FAIL=0 才算�
   系统声明的类型首次 `EnsureLoaded` 时才读 json——未声明的类型永不加载
 - 管线配置：`Doc/GameData/tools/config.json`（输出目录 / 生成命名空间 `Korlo.Core` / 向量命名空间 `Godot`）
 - 编辑指引详见 `Doc/GameData/README.md`
+
+## 游戏初始化参数
+
+策划在 `Doc/GameData/DuoWei/游戏参数表.duowei` 编辑名称、数值类型和值；配置 `game_params` 将其导出到 `GameData/GameParams.json`。
+游戏装配根通过 `UtilityTypes` 声明工具，`ConfigureUtilities` 装载 `GameParams`，数据与模块在初始化入口用 `Get<T>(名称)` 读取默认值。
+参数含义和单位由游戏决定，运行状态使用各自实例，不改参数工具。实体具体配置仍由实体模板拥有。
+
+文档入口：`Doc/文档地图.md`；结构检查：`python3 Scripts/check_docs.py`。

@@ -3,6 +3,11 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+echo '════ 文档与工具契约 ════'
+python3 -m unittest discover -s Scripts -p 'test_*.py'
+python3 -m unittest discover -s Doc/GameData/tools/Program -p 'test_game_params.py'
+python3 Scripts/check_docs.py
+
 echo '════ 1/5 数据管线导出 ════'
 EXPORT_OUT=$(python3 Doc/GameData/tools/Program/data_converter.py)
 echo "$EXPORT_OUT"
@@ -38,10 +43,13 @@ echo "$DEMO_OUT" | grep -q '\[Demo\] 伤害系统就绪' \
 echo "$DEMO_OUT" | grep -q '\[Pool\] 击杀' \
   || { echo '✗ 击杀/特效路径未覆盖'; exit 1; }
 
-echo '════ 5/5 实体适配契约 ════'
+echo '════ 5/5 实体与初始化参数契约 ════'
 PROBE_OUT=$(run_demo -- --actor-contract-probe)
 echo "$PROBE_OUT"
 echo "$PROBE_OUT" | grep -q '\[ActorContract\] PASS' \
   || { echo '✗ 实体契约探针未通过'; exit 1; }
+
+echo "$PROBE_OUT" | grep -q '\[GameParams\] PASS' \
+  || { echo '✗ 游戏参数初始化探针未通过'; exit 1; }
 
 echo '════ 门禁全绿 ✔ ════'

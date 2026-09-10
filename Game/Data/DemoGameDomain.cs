@@ -17,9 +17,20 @@ public class DemoGameDomain : GameplayData
 	/// <summary>分数（击杀计分；HUD 订阅显示）。</summary>
 	public BindableProperty<int> Score = new(0);
 
+    /// <summary>初始化时复制的默认伤害示例；不替代已有实体模板的具体配置。</summary>
+    public int InitialBulletDamage { get; private set; }
+    /// <summary>策划提供的场景宽度默认值；单位由游戏约定，不自动改变视口。</summary>
+    public float InitialSceneWidth { get; private set; }
+    /// <summary>策划提供的场景长度默认值；不自动映射像素。</summary>
+    public float InitialSceneLength { get; private set; }
+
 	public override void OnDataInit()
 	{
-		base.OnDataInit();
+        var parameters = this.GetUtility<GameParams>();
+        InitialBulletDamage = parameters.Get<int>("炮弹-伤害");
+        InitialSceneWidth = parameters.Get<float>("场景-宽度");
+        InitialSceneLength = parameters.Get<float>("场景-长度");
+        base.OnDataInit();
 
 		GameplayModuleBase.DataFiller += data =>
 		{

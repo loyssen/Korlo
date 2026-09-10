@@ -80,5 +80,12 @@
       "actor_data": "Game/Data/Actor",
       "data": "Game/Data/Data"
     }
+  },
+  "game_params": {
+    "table": "游戏参数表",
+    "name_field": "名称",
+    "type_field": "数值类型",
+    "value_field": "值",
+    "output_name": "GameParams"
   }
 }

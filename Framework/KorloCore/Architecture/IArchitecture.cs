@@ -29,6 +29,9 @@ public interface IArchitecture
     /// <summary>以指定类型为键注册系统（模块子级系统注册用）。</summary>
     void RegisterSystem(Type registeredType, ISystem system);
 
+    /// <summary>初始化前按类型列表校验、反射构造并注册工具（public 无参构造）。</summary>
+    void RegisterUtilities(params Type[] utilityTypes);
+
     /// <summary>注册工具。工具无生命周期，注册即生效。</summary>
     TUtility RegisterUtility<TUtility>(TUtility utility) where TUtility : IUtility;
 
