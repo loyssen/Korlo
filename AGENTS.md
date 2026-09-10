@@ -115,6 +115,12 @@ Delegate independent work with explicit editable files, dependencies, interface 
 
 Write machine-facing role/task instructions in concise English. Respond to the user in Chinese unless requested otherwise. Preserve Chinese filenames, data keys, frontmatter fields, status values, and XML comments. Keep human-facing planning/design documents in Chinese. English wording is an instruction convention, not proof of model-weight activation.
 
+## Task records and resumption / 任务记录与接续
+
+For task tracking, read `Doc/GameDM/README.md` and use its task-note template. Keep the task's plan, checklist, ownership, evidence, and handoff in one note under `Doc/GameDM/任务/`. Do not create parallel TODO/PLAN/HANDOFF files for the same work. At handoff, identify the exact note path; on resumption, verify its claims against the working tree and actual artifacts. Shared notes have one writer, normally the coordinator.
+
+AGENTS.md owns persistent instructions; SKILL.md owns reusable methods; task notes own current progress; design documents own domain behavior. Reference the relevant owner instead of copying its content. Human-facing notes remain Chinese; machine-facing dispatch contracts may be English. Ordinary Markdown names are not automatic loading hooks.
+
 ## 设计图
 
 - 流程/状态关系优先 Mermaid（Obsidian 原生渲染）；简单列表无需图。
