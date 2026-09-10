@@ -8,8 +8,21 @@ namespace Korlo.Adapter;
 /// 2D 视觉池化节点：ApplyPoolActive 联动 Visible（池内休眠 = 隐藏 + 停进程，
 /// 等价 Unity SetActive）。移动由 <see cref="MoverCore"/> 驱动（引擎无关坐标，此处同步）。
 /// </summary>
-public partial class PawnNode2D : Node2D, IPawnNode
+public partial class PawnNode2D : Node2D, IPawnNode, IController
 {
+    /// <summary>本实体的出场周期；延迟反馈必须校验捕获的代次。</summary>
+    public PawnLifetime Lifetime { get; } = new();
+
+    /// <summary>单游戏架构访问点。</summary>
+    public IArchitecture GetArchitecture() => Architecture.Interface
+        ?? throw new InvalidOperationException("实体所在游戏尚未完成架构装配。");
+
+    /// <summary>出场前准备（恢复数据）；先于激活和 OnSpawn。</summary>
+    public virtual void PrepareSpawn() { }
+
+    /// <summary>离树时取消未完成反馈及本次订阅。</summary>
+    public override void _ExitTree() => Lifetime.End();
+
     /// <summary>池回收键（池模块租借时写入）。</summary>
     public Type? PoolType { get; set; }
 

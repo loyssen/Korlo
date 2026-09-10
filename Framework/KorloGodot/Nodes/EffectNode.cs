@@ -10,6 +10,22 @@ namespace Korlo.Adapter;
 /// </summary>
 public partial class EffectNode : PawnNode2D, IQueuedEffect
 {
+    /// <summary>队列保存本次出场版本，拒绝旧条目跨复用播放。</summary>
+    public ulong PlaybackVersion => Lifetime.Version;
+
+    /// <summary>回收或退出后不再播放。</summary>
+    public bool IsEffectCancelled => !Lifetime.IsActive;
+
+    /// <summary>租出前复位结束状态。</summary>
+    public override void PrepareSpawn()
+    {
+        base.PrepareSpawn();
+        IsEffectEnded = false;
+    }
+
+    /// <summary>时机到达时调用；延迟回调必须传入创建时捕获的出场版本。</summary>
+    public bool TryFeedback(ulong version, int moment) => Lifetime.TryTrigger(version, moment);
+
     /// <summary>演出是否已播完（子类播放逻辑置位）。</summary>
     public virtual bool IsEffectEnded { get; protected set; }
 
@@ -29,7 +45,8 @@ public partial class EffectNode : PawnNode2D, IQueuedEffect
     /// <summary>播完回池（父节点即池模块——池工厂挂载；由子类演出结束时调用）。</summary>
     public void Recycle()
     {
-        IsEffectEnded = false;
-        (GetParent() as PawnModuleNode)?.Despawn(this);
+        if (GetParent() is not PawnModuleNode pool)
+            throw new InvalidOperationException("特效必须由对象模块管理后才能回池。");
+        pool.Despawn(this);
     }
 }
