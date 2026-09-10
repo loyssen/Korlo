@@ -12,6 +12,22 @@ namespace Korlo.Demo;
 public partial class GameManager : ArchitectureViewNode
 {
     /// <summary>装配完成后打开常驻 HUD。</summary>
-    protected override void OnAssembled() =>
+    protected override void OnAssembled()
+    {
+        if (Godot.OS.GetCmdlineUserArgs().Contains("--actor-contract-probe"))
+        {
+            try
+            {
+                ActorContractProbe.Run(GetArchitecture().GetModule<PawnModule>());
+                GetTree().Quit(0);
+            }
+            catch (Exception error)
+            {
+                Godot.GD.PushError(error.ToString());
+                GetTree().Quit(1);
+            }
+            return;
+        }
         GetArchitecture().GetModule<GameViewModule>().OpenView<HudView>();
+    }
 }

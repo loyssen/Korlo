@@ -14,7 +14,7 @@ Korlo（柯络）：游戏开发框架体系 = **C# 框架**（KorloCore 纯核�
 | 路径 | 内容 | 约束 |
 |------|------|------|
 | `Framework/KorloCore` | 框架核心（纯 C#：架构中枢/分层/事件/Gameplay 数据域/Kit） | **禁止引用任何引擎类型**；公开类型须有单元测试 |
-| `Framework/KorloGodot` | 引擎适配层（节点形态/更新分发） | 只做适配，业务规则一律下沉 Core |
+| `Framework/KorloGodot` | 引擎适配层（节点形态/更新分发） | 只做引擎适配；通用机制下沉 Core，具体玩法归 Game |
 | `Framework/框架设计文档.md` | 框架宪法 | 行为变更须同步（§8.2 多工程装配 / §九 引擎边界约定尤须遵守） |
 | `Game` | 游戏层（节点/数据/场景） | 场景引用的脚本必须位于主程序集（桩类形态，§8.2-3） |
 | `Game/Data/{Actor,Core,Data,Enum,Event}` | 数据管线生成类 | **勿手改**（data_converter 生成） |
@@ -38,7 +38,7 @@ python3 Doc/GameData/tools/Program/data_converter.py # 数据管线导出（FAIL
 ## 代码纪律
 
 1. **依赖方向** `Game → KorloGodot → KorloCore`；Core 零引擎引用（程序集边界即约束）；
-2. **分层规则**（框架设计文档 §二）：Controller 变更状态必须走 Command；状态变更通知必须走
+2. **分层规则**（框架设计文档 §二）：Controller 修改玩法状态必须走 Command；表现操作可直调系统/模块；状态变更通知必须走
    Event/BindableProperty；上层可直接获取下层，下层不能获取上层；
 3. **场景脚本必须住在主程序集**：框架节点基类（KorloGodot 库）经游戏层具体子类（桩类形态）进入场景；
 4. **引擎边界三铁律**（§九）：信号守引擎边界（关口翻译一次）、事件管架构内部；

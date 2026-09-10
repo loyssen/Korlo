@@ -99,6 +99,10 @@ public class ViewModuleCore
 /// <summary>队列特效契约：经特效队列按序播放（前一结束出队下一个；对应 Unity 版 Effect 队列面）。</summary>
 public interface IQueuedEffect
 {
+    /// <summary>池化出场代次；非池化实现默认为零。</summary>
+    ulong PlaybackVersion => 0;
+    /// <summary>是否已取消出场；取消后队列丢弃，不补发反馈。</summary>
+    bool IsEffectCancelled => false;
     /// <summary>资源就绪可播。</summary>
     bool IsEffectReady { get; }
 
@@ -118,7 +122,7 @@ public interface IQueuedEffect
 /// </summary>
 public class EffectQueue
 {
-    private readonly Queue<IQueuedEffect> _queue = new();
+    private readonly Queue<(IQueuedEffect Effect, ulong Version)> _queue = new();
     private IQueuedEffect? _playing;
 
     public int Count => _queue.Count;
@@ -127,7 +131,7 @@ public class EffectQueue
     public void Enqueue(IQueuedEffect effect)
     {
         effect.SetActive(false);
-        _queue.Enqueue(effect);
+        _queue.Enqueue((effect, effect.PlaybackVersion));
     }
 
     /// <summary>
@@ -136,8 +140,16 @@ public class EffectQueue
     /// </summary>
     public void Tick()
     {
-        if (!_queue.TryPeek(out var effect))
+        if (!_queue.TryPeek(out var entry))
         {
+            _playing = null;
+            return;
+        }
+
+        var effect = entry.Effect;
+        if (effect.PlaybackVersion != entry.Version || effect.IsEffectCancelled)
+        {
+            _queue.Dequeue();
             _playing = null;
             return;
         }

@@ -13,6 +13,7 @@ namespace Korlo.Adapter;
 public partial class PawnModuleNode : ModuleNode
 {
     private TypedPoolHub<IPawnNode> _hub = null!;
+    private readonly HashSet<IPawnNode> _leased = new(ReferenceEqualityComparer.Instance);
 
     /// <summary>池枢纽（双键/分组/加权随机语义见 TypedPoolHub）。</summary>
     public TypedPoolHub<IPawnNode> Hub => _hub;
@@ -20,7 +21,17 @@ public partial class PawnModuleNode : ModuleNode
     protected override void OnBeforeRegisterChildren(IArchitecture architecture) =>
         _hub = new TypedPoolHub<IPawnNode>(onDestroy: node => ((Node)node).QueueFree());
 
-    protected override void OnDeinit() => _hub.Clear();
+    protected override void OnDeinit()
+    {
+        List<Exception>? errors = null;
+        foreach (var pawn in _leased.ToArray())
+        {
+            try { Despawn(pawn); }
+            catch (Exception error) { (errors ??= new()).Add(error); }
+        }
+        _hub.Clear();
+        if (errors != null) throw new AggregateException("对象模块回收失败。", errors);
+    }
 
     // ══════════ 注册 ══════════
 
@@ -50,9 +61,24 @@ public partial class PawnModuleNode : ModuleNode
         var pawn = (T?)Hub.Spawn<T>(name);
         if (pawn == null) return null;
 
-        pawn.ProcessMode = ProcessModeEnum.Inherit;
-        pawn.ApplyPoolActive(true);
-        pawn.OnSpawn();
+        if (!_leased.Add(pawn)) throw new InvalidOperationException("池返回了已租出的实体。");
+        var version = pawn.Lifetime.Version;
+        try
+        {
+            pawn.PrepareSpawn();
+            pawn.Lifetime.Begin();
+            version = pawn.Lifetime.Version;
+            pawn.ProcessMode = ProcessModeEnum.Inherit;
+            pawn.ApplyPoolActive(true);
+            pawn.OnSpawn();
+            if (!_leased.Contains(pawn) || pawn.Lifetime.Version != version) throw new InvalidOperationException("实体在 OnSpawn 中已回收。");
+        }
+        catch (Exception original)
+        {
+            try { if (pawn.Lifetime.Version == version) Despawn(pawn); }
+            catch (Exception cleanup) { throw new AggregateException(original, cleanup); }
+            throw;
+        }
         return pawn;
     }
 
@@ -61,10 +87,18 @@ public partial class PawnModuleNode : ModuleNode
     {
         if (pawn is not Node node) return;
 
-        pawn.OnDespawn();
-        node.ProcessMode = ProcessModeEnum.Disabled;
-        pawn.ApplyPoolActive(false);
-        Hub.Despawn(pawn);
+        if (!_leased.Remove(pawn)) return;
+        try
+        {
+            try { pawn.Lifetime.End(); }
+            finally { pawn.OnDespawn(); }
+        }
+        finally
+        {
+            node.ProcessMode = ProcessModeEnum.Disabled;
+            pawn.ApplyPoolActive(false);
+            Hub.Despawn(pawn);
+        }
     }
 
     /// <summary>已注册池描述（调试观测）。</summary>
@@ -92,7 +126,12 @@ public partial class PawnModuleNode : ModuleNode
         var t = type;
         while (t.BaseType != null)
         {
-            if (t.BaseType == typeof(PawnNode))
+            if (t.BaseType == typeof(PawnNode) || t.BaseType == typeof(PawnNode2D)
+                || t.BaseType == typeof(EffectNode)
+                || (t.BaseType.IsGenericType &&
+                    (t.BaseType.GetGenericTypeDefinition() == typeof(PawnNode<>)
+                     || t.BaseType.GetGenericTypeDefinition() == typeof(PawnNode2D<>)
+                     || t.BaseType.GetGenericTypeDefinition() == typeof(EffectNode<>))))
                 return t == type ? null : t;
             t = t.BaseType;
         }
