@@ -20,6 +20,12 @@ Doc/.obsidian/workspace.json
 Doc/.obsidian/workspace-mobile.json
 Doc/.trash/
 
+# 本地自动备份与插件运行日志（源表、插件及配置仍保留）
+Doc/多维表格备份/
+Doc/**/*.duoweibak
+Doc/.obsidian/**/*.log
+Doc/.obsidian/**/logs/
+
 # Python
 __pycache__/
 *.pyc
