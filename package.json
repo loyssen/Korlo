@@ -1,0 +1,12 @@
+{
+  "name": "com.loyssen.korlo",
+  "version": "0.2.0",
+  "displayName": "Korlo",
+  "description": "Korlo 游戏框架的 Unity 适配。纯 C# 核心（分层架构、模块/系统/数据、事件、绑定属性、对象池）+ Unity 适配层（MonoBehaviour 节点基类、场景扫描注册、生命周期桥接）。",
+  "unity": "2022.3",
+  "keywords": [ "korlo", "framework", "architecture", "module", "event", "di" ],
+  "author": { "name": "loyssen" },
+  "samples": [
+    { "displayName": "Minimal Demo", "description": "最小可运行示例：装配 Architecture、注册模块与系统、在场景中驱动生命周期。", "path": "Samples~/MinimalDemo" }
+  ]
+}
