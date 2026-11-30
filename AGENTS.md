@@ -3,6 +3,10 @@
 > AI 会话与开发者的仓库级入口：项目地图、命令、纪律与文档职责。
 > **框架行为规范的唯一权威是 [Framework/框架设计文档.md](Framework/框架设计文档.md)**——改框架行为必须同步该文档与测试。
 
+## 项目是什么（一句话）
+
+一份纯 C# 核心 + 多个引擎适配（Godot / Unity / 以后其他 C# 引擎），同一仓库维护。
+
 ## 项目是什么
 
 Korlo（柯络）：游戏开发框架体系 = **C# 框架**（KorloCore 纯核心 + KorloGodot 引擎适配）
@@ -14,7 +18,8 @@ Korlo（柯络）：游戏开发框架体系 = **C# 框架**（KorloCore 纯核�
 | 路径 | 内容 | 约束 |
 |------|------|------|
 | `Framework/KorloCore` | 框架核心（纯 C#：架构中枢/分层/事件/Gameplay 数据域/Kit） | **禁止引用任何引擎类型**；公开类型须有单元测试 |
-| `Framework/KorloGodot` | 引擎适配层（节点形态/更新分发） | 只做引擎适配；通用机制下沉 Core，具体玩法归 Game |
+| `Framework/KorloGodot` | Godot 引擎适配层（节点形态/更新分发） | 只做引擎适配；通用机制下沉 Core，具体玩法归 Game |
+| `Framework/KorloUnity` | Unity 引擎适配层（UPM 包 `com.loyssen.korlo`） | 同上；`Runtime/Core` 由 `scripts/port-core.py` 从 KorloCore 生成，**不手改** |
 | `Framework/框架设计文档.md` | 框架宪法 | 行为变更须同步（§8.2 多工程装配 / §九 引擎边界约定尤须遵守） |
 | `Game` | 游戏层（节点/数据/场景） | 场景引用的脚本必须位于主程序集（桩类形态，§8.2-3） |
 | `Game/Data/{Actor,Core,Data,Enum,Event}` | 数据管线生成类 | **勿手改**（data_converter 生成） |

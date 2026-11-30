@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Korlo Core 移植：上游（.NET 8 / 文件作用域 namespace / 隐式 using）↔ Unity 档位。
 
-用法：
-    python3 scripts/port-core.py to-unity   <上游 KorloCore 目录> <Unity Runtime/Core 目录>
-    python3 scripts/port-core.py to-upstream <Unity Runtime/Core 目录> <上游 KorloCore 目录>
+用法（在 Framework/KorloUnity 下执行）：
+    python3 scripts/port-core.py to-unity    ../KorloCore      Runtime/Core
+    python3 scripts/port-core.py to-upstream Runtime/Core      ../KorloCore
 
 只做机械等价的改写（迁移记录见 README「与上游的差异」）：
 - namespace：文件作用域 ↔ 块级

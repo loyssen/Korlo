@@ -65,11 +65,19 @@ dotnet test  ci/Korlo.Core.Tests/Korlo.Core.Tests.csproj # 上游单元测试（
 
 ## 同步工具
 
-上游 `Framework/KorloCore` 是唯一实现源；本仓库的 `Runtime/Core` 由脚本生成：
+本包位于 Korlo 主仓库 `Framework/KorloUnity`，与核心同仓。`Framework/KorloCore` 是唯一实现源，
+本包的 `Runtime/Core` 由脚本生成：
 
 ```bash
-python3 scripts/port-core.py to-unity   <上游 KorloCore>  Runtime/Core
-python3 scripts/port-core.py to-upstream Runtime/Core     <上游 KorloCore>
+cd Framework/KorloUnity
+python3 scripts/port-core.py to-unity   ../KorloCore  Runtime/Core
+python3 scripts/port-core.py to-upstream Runtime/Core  ../KorloCore
+```
+
+Unity 内引用本包（本地开发）：
+
+```json
+{ "com.loyssen.korlo": "file:../relative/path/to/korlo/Framework/KorloUnity" }
 ```
 
 只做机械改写（文件作用域 ↔ 块级 namespace、显式 using 补齐）；遇到

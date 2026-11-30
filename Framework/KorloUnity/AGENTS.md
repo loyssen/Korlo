@@ -56,15 +56,17 @@ Unity Editor 内的验证（本机无法远程执行，需人工）：
 
 ## 与上游同步
 
-`Runtime/Core` 是上游 `Framework/KorloCore` 的移植。**新机制一律先在上游写**
-（`~/Projects/Godot/Demo/Korlo`，.NET 8 + 文件作用域 namespace + 隐式 using），再用脚本生成 Unity 档位：
+本包与上游同仓：`korlo/Framework/KorloCore`（.NET 8 + 文件作用域 namespace + 隐式 using）。
+**新机制一律先写上游**，再用脚本生成 Unity 档位（`Runtime/Core` 是生成物，不手改）：
 
 ```bash
+cd Framework/KorloUnity
+
 # 上游 → Unity 档位（新目录/新文件）
-python3 scripts/port-core.py to-unity <上游 KorloCore 目录> Runtime/Core
+python3 scripts/port-core.py to-unity ../KorloCore Runtime/Core
 
 # Unity 档位 → 上游（只在需要回填时用）
-python3 scripts/port-core.py to-upstream Runtime/Core <上游 KorloCore 目录>
+python3 scripts/port-core.py to-upstream Runtime/Core ../KorloCore
 ```
 
 脚本只做**机械等价改写**（namespace 写法、显式 using 补齐）；遇到
@@ -72,7 +74,7 @@ python3 scripts/port-core.py to-upstream Runtime/Core <上游 KorloCore 目录>
 那些文件必须人工移植。往返一致性可自检：
 
 ```bash
-python3 scripts/port-core.py to-unity <上游> /tmp/out && diff -r /tmp/out Runtime/Core   # 应无差异
+python3 scripts/port-core.py to-unity ../KorloCore /tmp/out && diff -r /tmp/out Runtime/Core   # 应无差异
 ```
 
 同步时**逐文件对照**，

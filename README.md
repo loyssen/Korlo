@@ -11,13 +11,18 @@
 |------|------|
 | `Framework/KorloCore` | 框架核心——纯 C#、无引擎依赖、可单元测试（分层架构 / 模块系统 / 事件 / 数据） |
 | `Framework/KorloGodot` | 引擎框架层——Godot 适配（Node 基类 / 场景桥接 / 生命周期） |
+| `Framework/KorloUnity` | 引擎框架层——Unity 适配（UPM 包 `com.loyssen.korlo`：Module/System 组件、装配入口、编辑器校验） |
 | `Game` | 游戏层——业务脚本与场景 |
 | `Tests` | 单元测试（KorloCore 优先） |
 | `Assets` | 资产：`Art` 美术 / `Audio` 音频 / `Story` 剧情资产（各线制作规范与设计文档在 `Doc` 库） |
 | `Doc` | Obsidian 库：GamePlan 策划需求 / GameDD 详细设计 / GameDM 开发管理 / GameData 多维表格数据 |
 | `Native` | Rust 玩法算法层（Gameplay 模块系统算法，引擎无关） |
 
-依赖方向：`Game → KorloGodot → KorloCore`；`KorloCore` 禁止引用任何引擎类型。
+依赖方向：`Game → 引擎适配层（KorloGodot / KorloUnity）→ KorloCore`；`KorloCore` 禁止引用任何引擎类型。
+
+**一个仓库，多种引擎适配**：核心只有一份，每个引擎一个适配工程（`Framework/<引擎>`），
+新增引擎照此结构添加（C# 引擎直接复用 `KorloCore`，非 C# 引擎自行封装）。
+引擎适配之间互不引用；任何跨引擎的通用机制必须下沉到 `KorloCore`。
 
 ## 环境要求
 
