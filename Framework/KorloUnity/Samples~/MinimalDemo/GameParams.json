@@ -1,0 +1,4 @@
+[
+  { "Name": "TitleText", "Type": "string", "Value": "Korlo Minimal Demo" },
+  { "Name": "MaxCount", "Type": "int", "Value": 5 }
+]
