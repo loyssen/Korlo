@@ -44,8 +44,8 @@ https://github.com/loyssen/korlo-unity.git
 - 在 Unity 之外验证核心（不需要 Unity、不需要联网）：
 
 ```bash
-dotnet build ci/Korlo.Core.Net/Korlo.Core.Net.csproj     # 按 Unity 档位编译核心
-dotnet test  ci/Korlo.Core.Tests/Korlo.Core.Tests.csproj # 上游单元测试（166 项）
+dotnet build ci~/Korlo.Core.Net/Korlo.Core.Net.csproj     # 按 Unity 档位编译核心
+dotnet test  ci~/Korlo.Core.Tests/Korlo.Core.Tests.csproj # 上游单元测试（166 项）
 ```
 
 这两条命令是**移植是否走样的判据**：任何 Unity 编译不了的写法都会先在 `dotnet build` 里失败。
@@ -57,7 +57,7 @@ dotnet test  ci/Korlo.Core.Tests/Korlo.Core.Tests.csproj # 上游单元测试（
 | 项 | 上游（.NET 8 / Godot） | 本仓库（Unity 2022.3） | 原因 |
 | --- | --- | --- | --- |
 | 命名空间写法 | 文件作用域 `namespace X;`（C# 10） | 块级 `namespace X { }`（C# 9） | Unity 的 C# 语言版本为 9 |
-| 隐式 using | 工程开启 `ImplicitUsings` | 逐文件显式 `using` | Unity 没有隐式 using（由 `ci/Korlo.Core.Net` 卡住） |
+| 隐式 using | 工程开启 `ImplicitUsings` | 逐文件显式 `using` | Unity 没有隐式 using（由 `ci~/Korlo.Core.Net` 卡住） |
 | JSON | `System.Text.Json` | `Kit/Json/MiniJson.cs`（零依赖、保留数字原文、按声明类型延迟解析） | `System.Text.Json` 不属于 .NET Standard 2.1，Unity 不自带 |
 | 参数判空 | `ArgumentNullException.ThrowIfNull` | 显式 `if (x == null) throw ...` | .NET 6+ API |
 | 随机数 | `Random.Shared` | 每线程一个 `Random`（`[ThreadStatic]`） | .NET 6+ API |

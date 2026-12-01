@@ -36,8 +36,8 @@ Unity 2022.3 = **C# 9 + .NET Standard 2.1 + 无隐式 using**。因此：
 ## 门禁命令
 
 ```bash
-dotnet build ci/Korlo.Core.Net/Korlo.Core.Net.csproj      # 按 Unity 档位编译核心
-dotnet test  ci/Korlo.Core.Tests/Korlo.Core.Tests.csproj  # 上游 166 项单元测试
+dotnet build ci~/Korlo.Core.Net/Korlo.Core.Net.csproj      # 按 Unity 档位编译核心
+dotnet test  ci~/Korlo.Core.Tests/Korlo.Core.Tests.csproj  # 上游 166 项单元测试
 ```
 
 Unity Editor 内的验证（本机无法远程执行，需人工）：

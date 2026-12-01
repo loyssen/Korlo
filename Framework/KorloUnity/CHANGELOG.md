@@ -41,7 +41,7 @@
 - `InventoryModule` 的 Unity 侧只有容器录入；拾取物/挂点等表现件（KFramework 的
   `ItemCollectable`/`ItemPickupEffect`/`InventoryAnchor`）留给游戏层按需实现。
 - Kit 的 `ViewUI`（链式 UI 操作）与 `WaitForSecondsHelper`（无 GC 等待）未移植。
-- `Runtime/Unity` 新组件仍**未在 Unity Editor 内运行验证**（仅通过 `ci/Korlo.Unity.Compile` 离线编译）。
+- `Runtime/Unity` 新组件仍**未在 Unity Editor 内运行验证**（仅通过 `ci~/Korlo.Unity.Compile` 离线编译）。
 
 ## [0.1.0] — 2026-09-14
 

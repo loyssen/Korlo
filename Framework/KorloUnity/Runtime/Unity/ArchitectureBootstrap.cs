@@ -34,7 +34,7 @@ namespace Korlo.Unity
     /// </summary>
     /// <remarks>
     /// 未在 Unity Editor 内运行验证（本机没有可远程使用的 Editor 会话）。
-    /// API 与语法由离线门禁 <c>ci/Korlo.Unity.Compile</c> 对着本机 Unity 2022.3 的真实程序集编译确认；
+    /// API 与语法由离线门禁 <c>ci~/Korlo.Unity.Compile</c> 对着本机 Unity 2022.3 的真实程序集编译确认；
     /// 运行时行为（Awake/OnDestroy 时序、序列化拖拽、Play 模式）仍需在 Editor 内人工验证一次。
     /// </remarks>
     [DisallowMultipleComponent]
