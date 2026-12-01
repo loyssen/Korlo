@@ -18,6 +18,6 @@
     <Using Include="Xunit" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="../../ci/Korlo.Core.Net/Korlo.Core.Net.csproj" />
+    <ProjectReference Include="../../ci~/Korlo.Core.Net/Korlo.Core.Net.csproj" />
   </ItemGroup>
 </Project>
