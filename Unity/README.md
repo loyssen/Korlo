@@ -10,7 +10,7 @@ Korlo 仓库的 **Unity 适配目录**：一个 Unity Package Manager（UPM）�
 
 | 路径 | 内容 |
 | --- | --- |
-| 仓库根（= UPM 包根） | `package.json`：`com.loyssen.korlo`，Unity 2022.3 |
+| 本目录（= UPM 包根） | `package.json`：`com.loyssen.korlo`，最低 Unity 2022.3 |
 | `Runtime/Core/` | **移植自上游 KorloCore 的纯 C# 核心**：分层架构、模块/系统/数据/工具容器、事件、绑定属性、对象池、极小 JSON 读取器。`noEngineReferences = true`，禁止引用任何 Unity 类型 |
 | `Runtime/Unity/` | Unity 适配层：装配入口、MonoBehaviour 基类、生命周期桥接、场景扫描注册、原生库装载 |
 | `Editor/` | 编辑器工具（装配校验等） |
@@ -36,11 +36,12 @@ https://github.com/loyssen/korlo-unity.git
 { "dependencies": { "com.loyssen.korlo": "https://github.com/loyssen/korlo-unity.git" } }
 ```
 
-需要 Unity **2022.3 LTS**（本包按 C# 9 / .NET Standard 2.1 编译）。
+需要 Unity **2022.3 LTS 或更高**（本包按 C# 9 / .NET Standard 2.1 编译）。
+实际项目在 **Unity 6000.3.29f1（Unity 6.3）** 上使用，兼容性按该版本验证。
 
 ## 环境与门禁
 
-- Unity 2022.3（开发机验证版本：2022.3.62f3c1）
+- Unity 6000.3.29f1（Unity 6.3，开发机实际使用版本）；包声明的最低版本是 2022.3
 - 在 Unity 之外验证核心（不需要 Unity、不需要联网）：
 
 ```bash
@@ -54,7 +55,7 @@ dotnet test  ci~/Korlo.Core.Tests/Korlo.Core.Tests.csproj # 上游单元测试�
 
 核心源码来自上游 Godot 版，为适配 Unity 的编译档位做了如下机械/等价改动（不改变公共 API 与行为）：
 
-| 项 | 上游（.NET 8 / Godot） | 本仓库（Unity 2022.3） | 原因 |
+| 项 | 上游（.NET 8 / Godot） | 本包（Unity 档位） | 原因 |
 | --- | --- | --- | --- |
 | 命名空间写法 | 文件作用域 `namespace X;`（C# 10） | 块级 `namespace X { }`（C# 9） | Unity 的 C# 语言版本为 9 |
 | 隐式 using | 工程开启 `ImplicitUsings` | 逐文件显式 `using` | Unity 没有隐式 using（由 `ci~/Korlo.Core.Net` 卡住） |

@@ -67,7 +67,7 @@ def main(argv=None):
     python = sys.executable
     print("==== 文档与工具契约 ====", flush=True)
     run([python, "-m", "unittest", "discover", "-s", "Godot/Scripts", "-p", "test_*.py"])
-    run([python, "-m", "unittest", "discover", "-s", "Doc/GameData/tools/Program", "-p", "test_game_params.py"])
+    run([python, "-m", "unittest", "discover", "-s", "Godot/Doc/GameData/tools/Program", "-p", "test_game_params.py"])
     run([python, "Godot/Scripts/check_docs.py"])
     print("==== 1/5 数据管线导出 ====", flush=True)
     output = run([python, "Godot/Doc/GameData/tools/Program/data_converter.py"])

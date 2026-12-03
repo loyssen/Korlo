@@ -25,7 +25,8 @@ Godot 内容一律不进入本仓库。
 
 ## 编译档位（硬约束）
 
-Unity 2022.3 = **C# 9 + .NET Standard 2.1 + 无隐式 using**。因此：
+编译档位按 **Unity 2022.3 基线 = C# 9 + .NET Standard 2.1 + 无隐式 using**（Unity 6.x 兼容该档位，
+实际项目在 Unity 6000.3.29f1 上使用）。因此：
 
 - 不用：文件作用域 namespace、`record`、`init`、`required`、集合表达式、`global using`；
 - 不用：`Random.Shared`、`ArgumentNullException.ThrowIfNull`、`System.Text.Json`、`NativeLibrary`、

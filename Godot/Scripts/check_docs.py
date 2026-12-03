@@ -7,7 +7,7 @@ import re
 
 FUNCTION_STATES = {"策划中", "开发中", "修复中", "已实现", "已废弃"}
 REFERENCE_STATES = {"基准", "参考", "模板", "待终审", "已终审"}
-DOMAINS = {"GamePlan", "GameDD", "GameDM", "GameData"}
+DOMAINS = {"GameDesign", "GameDevolope", "GameManager", "GameData"}
 
 
 def fields_of(text):
@@ -64,10 +64,10 @@ def check(root):
                         datetime.date.fromisoformat(value)
                     except ValueError:
                         fail(f"{key} 必须为 YYYY-MM-DD")
-            if "GameDD" in path.parts and not template and fields.get("类型") not in {"索引", "规范", "设计规范"}:
+            if "GameDevolope" in path.parts and not template and fields.get("类型") not in {"索引", "规范", "设计规范"}:
                 source = fields.get("来源策划", "")
-                if not re.fullmatch(r"\[\[GamePlan/[^\]]+\]\]", source):
-                    fail("具体设计必须以 来源策划 引用 GamePlan/ 库根路径")
+                if not re.fullmatch(r"\[\[GameDesign/[^\]]+\]\]", source):
+                    fail("具体设计必须以 来源策划 引用 GameDesign/ 库根路径")
         body = re.sub(r"```.*?```|~~~.*?~~~", "", text, flags=re.S)
         body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
         body = re.sub(r"`[^`\n]+`", "", body)
@@ -104,7 +104,8 @@ def check(root):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
+    # 文档库在 Godot 工程根下的 Doc/；脚本在 <仓库根>/Godot/Scripts，上一级是 Godot 工程根
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     args = parser.parse_args()
     files, errors = check(args.root)
     for error in errors:

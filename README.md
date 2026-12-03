@@ -57,7 +57,7 @@ python Godot/Scripts/gate.py        # 文档/工具测试 + 导出 + 构建/单�
 godot-mono --headless --path Godot --quit-after 95   # 无头跑 Demo 场景
 ```
 
-门禁主体为 Python 标准库实现，不依赖 Bash、grep 或系统 timeout；Linux 若只有 `python3` 命令，使用 `python3 Godot/Scripts/gate.py`。原 `Scripts/gate.sh` 仅转发到同一实现。
+门禁主体为 Python 标准库实现，不依赖 Bash、grep 或系统 timeout；Linux 若只有 `python3` 命令，使用 `python3 Godot/Scripts/gate.py`。原 `Godot/Scripts/gate.sh` 仅转发到同一实现。
 
 Windows PowerShell 可指定 Godot **.NET 版**的可执行文件（路径含空格时加引号）：
 
@@ -71,7 +71,7 @@ python Godot/Scripts/gate.py --godot "C:/Tools/Godot/Godot_v4.6.3-stable_mono_wi
 
 ## 数据管线
 
-策划在 Obsidian 多维表格（`Doc/GameData/DuoWei/*.duowei`）编辑数据 → 导出直出 → 运行时按需灌装：
+策划在 Obsidian 多维表格（`Godot/Doc/GameData/DuoWei/*.duowei`）编辑数据 → 导出直出 → 运行时按需灌装：
 
 ```bash
 python3 Doc/GameData/tools/Program/data_converter.py   # 导出（FAIL=0 才算过）
@@ -82,13 +82,13 @@ python3 Doc/GameData/tools/Program/data_converter.py   # 导出（FAIL=0 才算�
 - **单侧导出**：`--only json` / `--only cs`（缺省两者都导）；路径配置以项目根为基准（config 的 `root`）
 - **运行时**：数据域 `OnDataInit` 挂懒灌装器（`RegisterLazyFill<T> + JsonTemplateLoader`），
   系统声明的类型首次 `EnsureLoaded` 时才读 json——未声明的类型永不加载
-- 管线配置：`Doc/GameData/tools/config.json`（输出目录 / 生成命名空间 `Korlo.Core` / 向量命名空间 `Godot`）
-- 编辑指引详见 `Doc/GameData/README.md`
+- 管线配置：`Godot/Doc/GameData/tools/config.json`（输出目录 / 生成命名空间 `Korlo.Core` / 向量命名空间 `Godot`）
+- 编辑指引详见 `Godot/Doc/GameData/README.md`
 
 ## 游戏初始化参数
 
-策划在 `Doc/GameData/DuoWei/游戏参数表.duowei` 编辑名称、数值类型和值；配置 `game_params` 将其导出到 `GameData/GameParams.json`。
+策划在 `Godot/Doc/GameData/DuoWei/游戏参数表.duowei` 编辑名称、数值类型和值；配置 `game_params` 将其导出到 `GameData/GameParams.json`。
 游戏装配根通过 `UtilityTypes` 声明工具，`ConfigureUtilities` 装载 `GameParams`，数据与模块在初始化入口用 `Get<T>(名称)` 读取默认值。
 参数含义和单位由游戏决定，运行状态使用各自实例，不改参数工具。实体具体配置仍由实体模板拥有。
 
-文档入口：`Doc/文档地图.md`；结构检查：`python3 Scripts/check_docs.py`。
+文档入口：`Godot/Doc/文档地图.md`；结构检查：`python3 Godot/Scripts/check_docs.py`。

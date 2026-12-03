@@ -86,7 +86,7 @@ GameData/DuoWei/*.duowei  ──直出──▶  GameData/*.json + Game/Data/{Ac
 （唯一编辑源）            data_converter（零中间表格；直出内置校验，FAIL=0 才算过）
 ```
 
-> **唯一编辑源警示**：`.duowei` 是唯一源头；`GameData/`（json）和 `Game/Data/`（生成 C#）全是生成物，手改会被下次生成覆盖。改数据一律回 DuoWei/（点位类经编辑器+本地服务，其余直接 Obsidian）。
+> **唯一编辑源警示**：`.duowei` 是唯一源头；`GameData/`（json）和 `Godot/Game/Data/`（生成 C#）全是生成物，手改会被下次生成覆盖。改数据一律回 DuoWei/（点位类经编辑器+本地服务，其余直接 Obsidian）。
 
 ## 工具清单
 

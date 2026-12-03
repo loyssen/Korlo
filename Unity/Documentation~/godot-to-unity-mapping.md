@@ -90,7 +90,7 @@ Godot 侧靠 `_Ready` 递归扫描场景树收集模块与系统，顺序 = 场�
 已验证：
 
 - 适配层 `Runtime/Unity/**` 与 `Editor/**` 用 Roslyn（`netstandard2.1` + `LangVersion 9`，
-  分别按 Unity 的编译档位：Nullable 开/关两种配置）对 **Unity 2022.3.62f3c1 自带的
+  分别按 Unity 的编译档位：Nullable 开/关两种配置）对 **Unity 6000.3.29f1（Unity 6.3）自带的
   `UnityEngine*.dll` / `UnityEditor*.dll`** 编译通过（0 错误）；
   `InternalsVisibleTo("Korlo.Unity")` 的 internal 访问（`NativeInterop`）在上述编译中确认可用。
 - `Samples~/MinimalDemo/Scripts/**` 同样编译通过（`UnityEngine.UI` 用临时 stub 顶替）。
