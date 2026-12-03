@@ -30,7 +30,7 @@ public class TestGameDomain : GameplayData
         base.OnDataInit();
         if (RegisterFillerOnInit)
         {
-            GameplayModuleBase.DataFiller += data =>
+            GameplayModuleCore.DataFiller += data =>
             {
                 data.RegisterLazyFill<TestFishData>(() =>
                     data.RegisterTemplate(new TestFishData { Id = "1001", Name = "填充鱼" }));
@@ -92,25 +92,25 @@ public class PurePlayerSystem : GameplaySystem<TestGameDomain>
 }
 
 /// <summary>测试用玩法模块（聚合子系统，纯代码装配）。</summary>
-public class TestGameplayModule : GameplayModuleBase
-{
-}
-
 /// <summary>模块编排测试：分配时机（陷阱回归）、声明隔离、零拷贝共享、同步推送。</summary>
 public class GameplayModuleTests
 {
-    private static (Architecture arch, TestGameplayModule module) Assemble(
-        Action<TestGameplayModule> configureModule, TestGameDomain? domain = null)
+    private static (Architecture arch, GameplayModuleCore core) Assemble(
+        Action<List<ISystem>> configureSystems, TestGameDomain? domain = null)
     {
         var arch = new Architecture();
         domain ??= new TestGameDomain();
         arch.RegisterData(domain);
+        arch.Initialize();                       // 数据先行：让数据域 OnInit 先跑（灌装委托在此注册）
 
-        var module = new TestGameplayModule();
-        configureModule(module);
-        arch.RegisterModule(module);
-        arch.Initialize();
-        return (arch, module);
+        var systems = new List<ISystem>();
+        configureSystems(systems);
+
+        // 等价于模块的 OnBeforeRegisterChildren：灌装并分配从实例，之后系统才注册（注册即 OnInit）
+        var core = new GameplayModuleCore();
+        core.Initialize(systems);
+        foreach (var system in systems) arch.RegisterSystem(system.GetType(), system);
+        return (arch, core);
     }
 
     private static void FillFish(GameplayData data) =>
@@ -121,29 +121,29 @@ public class GameplayModuleTests
     {
         // 回归：0.4.0 中从实例分配晚于系统 OnInit（DataConfig 在 OnInit 不可用）；
         // Korlo 经 OnBeforeRegisterChildren 提前分配——OnInit/OnDomainBound 内即可取用
-        GameplayModuleBase.DataFiller = FillFish;
+        GameplayModuleCore.DataFiller = FillFish;
         try
         {
             var fishSystem = new FishDamageSystem();
-            var (_, _) = Assemble(m => m.AddSystem(fishSystem));
+            var (_, _) = Assemble(systems => systems.Add(fishSystem));
 
             // 断言在夹具内完成（TemplatesVisibleOnInit > 0 才算通过）；
             // 走到这里且无告警即分配时序正确——具体断言见下个测试的 CapturedView
         }
         finally
         {
-            GameplayModuleBase.DataFiller = null;
+            GameplayModuleCore.DataFiller = null;
         }
     }
 
     [Fact]
     public void AssignTiming_DomainBoundAndSlotsReady()
     {
-        GameplayModuleBase.DataFiller = FillFish;
+        GameplayModuleCore.DataFiller = FillFish;
         try
         {
             var system = new FishDamageSystem();
-            var (arch, module) = Assemble(m => m.AddSystem(system));
+            var (arch, core) = Assemble(systems => systems.Add(system));
 
             Assert.True(system.DomainBound);
             Assert.NotNull(system.CapturedDomain);
@@ -154,14 +154,14 @@ public class GameplayModuleTests
         }
         finally
         {
-            GameplayModuleBase.DataFiller = null;
+            GameplayModuleCore.DataFiller = null;
         }
     }
 
     [Fact]
     public void DeclarationIsolation_UndeclaredTypeInvisible()
     {
-        GameplayModuleBase.DataFiller = data =>
+        GameplayModuleCore.DataFiller = data =>
         {
             FillFish(data);
             data.RegisterTemplate(new TestBubbleData { Id = "8001", Name = "气泡" });
@@ -170,10 +170,10 @@ public class GameplayModuleTests
         {
             var fishSystem = new FishDamageSystem();
             var bubbleSystem = new BubblePopSystem();
-            var (_, module) = Assemble(m =>
+            var (_, core) = Assemble(systems =>
             {
-                m.AddSystem(fishSystem);
-                m.AddSystem(bubbleSystem);
+                systems.Add(fishSystem);
+                systems.Add(bubbleSystem);
             });
 
             // 鱼系统：看得到鱼，看不到气泡
@@ -188,52 +188,52 @@ public class GameplayModuleTests
         }
         finally
         {
-            GameplayModuleBase.DataFiller = null;
+            GameplayModuleCore.DataFiller = null;
         }
     }
 
     [Fact]
     public void ZeroCopy_LiveInstanceSharedBucket()
     {
-        GameplayModuleBase.DataFiller = FillFish;
+        GameplayModuleCore.DataFiller = FillFish;
         try
         {
             var fishSystem = new FishDamageSystem();
-            var (_, module) = Assemble(m => m.AddSystem(fishSystem));
+            var (_, core) = Assemble(systems => systems.Add(fishSystem));
 
             var instance = new TestFishData { Id = "9001" };
-            module.RegisterInstance("9001", instance);
+            core.RegisterInstance("9001", instance);
             Assert.Contains(instance, fishSystem.CapturedView!.GetAll<TestFishData>()); // 主写从见
 
-            module.UnregisterInstance("9001");
+            core.UnregisterInstance("9001");
             Assert.DoesNotContain(instance, fishSystem.CapturedView!.GetAll<TestFishData>()); // 主删从失
         }
         finally
         {
-            GameplayModuleBase.DataFiller = null;
+            GameplayModuleCore.DataFiller = null;
         }
     }
 
     [Fact]
     public void TemplateRegistration_PushesToSlaves()
     {
-        GameplayModuleBase.DataFiller = FillFish;
+        GameplayModuleCore.DataFiller = FillFish;
         try
         {
             var fishSystem = new FishDamageSystem();
-            var (_, module) = Assemble(m => m.AddSystem(fishSystem));
+            var (_, core) = Assemble(systems => systems.Add(fishSystem));
 
-            module.RegisterTemplate(new TestFishData { Id = "1002", Name = "新鱼" }); // 分配后注册
+            core.RegisterTemplate(new TestFishData { Id = "1002", Name = "新鱼" }); // 分配后注册
 
             Assert.True(fishSystem.CapturedView!.HasTemplate("1002")); // 扁平推送
             Assert.Equal(2, fishSystem.CapturedView!.GetTemplates<TestFishData>().Count); // 索引同引用
 
-            Assert.True(module.UnregisterTemplate("1002"));
+            Assert.True(core.UnregisterTemplate("1002"));
             Assert.False(fishSystem.CapturedView!.HasTemplate("1002"));
         }
         finally
         {
-            GameplayModuleBase.DataFiller = null;
+            GameplayModuleCore.DataFiller = null;
         }
     }
 
@@ -242,63 +242,63 @@ public class GameplayModuleTests
     {
         var errors = new List<string>();
         KorloLog.ErrorSink = m => errors.Add(m);
-        GameplayModuleBase.DataFiller = FillFish;
+        GameplayModuleCore.DataFiller = FillFish;
         try
         {
             var fishSystem = new FishDamageSystem();
-            var (_, module) = Assemble(m => m.AddSystem(fishSystem));
+            var (_, core) = Assemble(systems => systems.Add(fishSystem));
 
             fishSystem.CapturedView!.RegisterTemplate(new TestFishData { Id = "9999" });
 
             Assert.False(fishSystem.CapturedView!.HasTemplate("9999")); // 拒写
             Assert.Contains(errors, m => m.Contains("从实例")); // 诊断日志
-            Assert.False(module.Data.HasTemplate("9999")); // 主数据未被污染
+            Assert.False(core.Data.HasTemplate("9999")); // 主数据未被污染
         }
         finally
         {
             KorloLog.ErrorSink = m => Console.WriteLine(m);
-            GameplayModuleBase.DataFiller = null;
+            GameplayModuleCore.DataFiller = null;
         }
     }
 
     [Fact]
     public void TryRelease_ThroughModule_SyncsSlaves()
     {
-        GameplayModuleBase.DataFiller = FillFish;
+        GameplayModuleCore.DataFiller = FillFish;
         try
         {
             var fishSystem = new FishDamageSystem();
-            var (_, module) = Assemble(m => m.AddSystem(fishSystem));
+            var (_, core) = Assemble(systems => systems.Add(fishSystem));
 
             var instance = new TestFishData { Id = "1001" };
-            module.RegisterInstance("1001", instance);
+            core.RegisterInstance("1001", instance);
 
-            Assert.False(module.TryRelease<TestFishData>()); // 场上活物体拒绝
+            Assert.False(core.TryRelease<TestFishData>()); // 场上活物体拒绝
 
-            module.UnregisterInstance("1001");
-            Assert.True(module.TryRelease<TestFishData>());
+            core.UnregisterInstance("1001");
+            Assert.True(core.TryRelease<TestFishData>());
             Assert.False(fishSystem.CapturedView!.HasTemplate("1001")); // 从实例扁平同步移除
         }
         finally
         {
-            GameplayModuleBase.DataFiller = null;
+            GameplayModuleCore.DataFiller = null;
         }
     }
 
     [Fact]
     public void MissingDeclaration_DataReadyFalse_Reported()
     {
-        GameplayModuleBase.DataFiller = FillFish;
+        GameplayModuleCore.DataFiller = FillFish;
         try
         {
             var system = new MissingDataSystem();
-            var (_, module) = Assemble(m => m.AddSystem(system));
+            var (_, core) = Assemble(systems => systems.Add(system));
             Assert.False(system.DataReady);
-            Assert.Contains(module.SystemDataReport, r => r.Contains("缺数据") && r.Contains(nameof(TestSharkData)));
+            Assert.Contains(core.SystemDataReport, r => r.Contains("缺数据") && r.Contains(nameof(TestSharkData)));
         }
         finally
         {
-            GameplayModuleBase.DataFiller = null;
+            GameplayModuleCore.DataFiller = null;
         }
     }
 
@@ -308,27 +308,27 @@ public class GameplayModuleTests
         // 游戏层模式：域 OnDataInit 注册灌装委托（Data 注册先于模块初始化，时序天然满足）
         var domain = new TestGameDomain { RegisterFillerOnInit = true };
         var fishSystem = new FishDamageSystem();
-        var (_, module) = Assemble(m => m.AddSystem(fishSystem), domain);
+        var (_, core) = Assemble(systems => systems.Add(fishSystem), domain);
 
         Assert.Equal(1, fishSystem.TemplatesVisibleOnInit); // 懒灌装经 EnsureLoaded 生效
-        Assert.Null(GameplayModuleBase.DataFiller); // 拉取一次即清空
+        Assert.Null(GameplayModuleCore.DataFiller); // 拉取一次即清空
     }
 
     [Fact]
     public void PurePlayerSystem_EmptyDeclaration_Works()
     {
-        GameplayModuleBase.DataFiller = FillFish;
+        GameplayModuleCore.DataFiller = FillFish;
         try
         {
             var system = new PurePlayerSystem();
-            var (_, module) = Assemble(m => m.AddSystem(system));
+            var (_, core) = Assemble(systems => systems.Add(system));
 
             Assert.True(system.DataReady); // 空声明不依赖注册表
             Assert.Empty(system.CapturedView!.GetTemplates<TestFishData>()); // 但也看不到鱼
         }
         finally
         {
-            GameplayModuleBase.DataFiller = null;
+            GameplayModuleCore.DataFiller = null;
         }
     }
 
@@ -337,40 +337,40 @@ public class GameplayModuleTests
     {
         var errors = new List<string>();
         KorloLog.ErrorSink = m => errors.Add(m);
-        GameplayModuleBase.DataFiller = FillFish;
+        GameplayModuleCore.DataFiller = FillFish;
         try
         {
-            var (_, module) = Assemble(m => m.AddSystem(new FishDamageSystem()));
+            var (_, core) = Assemble(systems => systems.Add(new FishDamageSystem()));
 
-            module.RegisterInstance("wrong-id", new TestFishData { Id = "1001" });
+            core.RegisterInstance("wrong-id", new TestFishData { Id = "1001" });
 
             Assert.Single(errors); // 键一致性约定拒绝
-            Assert.Empty(module.Data.GetAll<TestFishData>());
+            Assert.Empty(core.Data.GetAll<TestFishData>());
         }
         finally
         {
             KorloLog.ErrorSink = m => Console.WriteLine(m);
-            GameplayModuleBase.DataFiller = null;
+            GameplayModuleCore.DataFiller = null;
         }
     }
 
     [Fact]
     public void Recollect_ReassignsFreshViews()
     {
-        GameplayModuleBase.DataFiller = FillFish;
+        GameplayModuleCore.DataFiller = FillFish;
         try
         {
             var system = new FishDamageSystem();
-            var (_, module) = Assemble(m => m.AddSystem(system));
+            var (_, core) = Assemble(systems => systems.Add(system));
             var oldView = system.CapturedView;
 
-            module.Recollect();
+            core.Recollect();
             Assert.NotSame(oldView, system.CurrentView); // 换新从实例
             Assert.True(system.CurrentView!.HasTemplate("1001")); // 数据仍可见（重新过滤同步）
         }
         finally
         {
-            GameplayModuleBase.DataFiller = null;
+            GameplayModuleCore.DataFiller = null;
         }
     }
 }

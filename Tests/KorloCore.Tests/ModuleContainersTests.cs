@@ -3,7 +3,7 @@ using Korlo.Core;
 namespace KorloCore.Tests;
 
 /// <summary>数据模块：预加载必须早于子级系统注册（否则子系统 OnInit 取不到数据）。</summary>
-public class DataModuleBaseTests
+public class DataModuleCoreTests
 {
     private class SampleData : AbstractData
     {
@@ -23,55 +23,42 @@ public class DataModuleBaseTests
         }
     }
 
-    private class TestDataModule : DataModuleBase
-    {
-        public TestDataModule()
-        {
-            Preload(new SampleData { Value = 42 });
-        }
-    }
-
-    private static (Architecture arch, TestDataModule module) Assemble(Action<TestDataModule> add)
+    private static (Architecture arch, DataModuleCore core) Assemble(IEnumerable<ISystem> systems)
     {
         var arch = new Architecture();
-        var module = new TestDataModule();
-        add(module);
-        arch.RegisterModule(module);
+        var core = new DataModuleCore();
+        core.Preload(new SampleData { Value = 42 });
+        core.RegisterAll(arch);                 // 模块宿主在子级系统注册前灌入数据
+        foreach (var system in systems) arch.RegisterSystem(system.GetType(), system);
         arch.Initialize();
-        return (arch, module);
+        return (arch, core);
     }
 
     [Fact]
     public void Preloaded_IsVisibleInChildSystemOnInit()
     {
         var probe = new DataProbeSystem();
-        var (_, _) = Assemble(m => m.AddSystem(probe));
+        Assemble(new ISystem[] { probe });
 
         Assert.NotNull(probe.SeenInInit);
         Assert.Equal(42, probe.SeenValueInInit);
     }
 
     [Fact]
-    public void GetAndGetByType_ReturnSameInstance()
+    public void GetByType_ReturnsPreloadedInstance()
     {
-        var (_, module) = Assemble(_ => { });
+        var (arch, core) = Assemble(Array.Empty<ISystem>());
 
-        var byGeneric = module.Get<SampleData>();
-        var byType = module.GetByType(typeof(SampleData));
+        var byType = core.GetByType(arch, typeof(SampleData));
 
-        Assert.Same(byGeneric, byType);
-        Assert.Contains(typeof(SampleData), module.RegisteredTypes);
+        Assert.NotNull(byType);
+        Assert.Contains(typeof(SampleData), arch.GetRegisteredDataTypes());
     }
 
     [Fact]
     public void Preload_Null_Throws()
     {
-        Assert.Throws<ArgumentNullException>(() => new ThrowingModule());
-    }
-
-    private class ThrowingModule : DataModuleBase
-    {
-        public ThrowingModule() => Preload(null!);
+        Assert.Throws<ArgumentNullException>(() => new DataModuleCore().Preload(null!));
     }
 }
 
@@ -150,7 +137,7 @@ public class PawnModuleCoreTests
 }
 
 /// <summary>视觉模块：模块入口的开合语义与特效队列顺序。</summary>
-public class ViewModuleBaseTests
+public class ViewAndEffectQueueTests
 {
     private class FakeView : IView
     {
@@ -174,62 +161,51 @@ public class ViewModuleBaseTests
         public void SetActive(bool active) => Log.Add(active ? "show" : "hide");
     }
 
-    private class TestViewModule : ViewModuleBase
-    {
-        protected override void OnInit() { }
-    }
-
-    private static TestViewModule Assemble()
-    {
-        var arch = new Architecture();
-        var module = new TestViewModule();
-        arch.RegisterModule(module);
-        arch.Initialize();
-        return module;
-    }
+    private static (ViewModuleCore views, EffectQueue effects) Assemble() =>
+        (new ViewModuleCore(), new EffectQueue());
 
     [Fact]
-    public void OpenClose_RunsLifecycleThroughModule()
+    public void OpenClose_RunsLifecycle()
     {
-        var module = Assemble();
+        var (views, _) = Assemble();
         var view = new FakeView();
-        module.Register(view);
+        views.Register(view);
 
-        module.Open(typeof(FakeView));
-        module.Close(typeof(FakeView));
+        views.Open(typeof(FakeView));
+        views.Close(typeof(FakeView));
 
         Assert.Equal(new[] { "open", "close" }, view.Log);
-        Assert.False(module.IsOpen(typeof(FakeView)));
+        Assert.False(views.IsOpen(typeof(FakeView)));
     }
 
     [Fact]
     public void EffectQueue_PlaysOneAtATime()
     {
-        var module = Assemble();
+        var (_, effects) = Assemble();
         var first = new FakeEffect();
         var second = new FakeEffect();
 
-        module.EnqueueEffect(first);
-        module.EnqueueEffect(second);
-        Assert.Equal(2, module.PendingEffects);
+        effects.Enqueue(first);
+        effects.Enqueue(second);
+        Assert.Equal(2, effects.Count);
 
-        module.TickEffects();
+        effects.Tick();
         Assert.Equal(new[] { "hide", "show", "play" }, first.Log);
-        Assert.DoesNotContain("play", second.Log); // 入队即隐藏，但还没轮到播
+        Assert.DoesNotContain("play", second.Log);
 
         first.IsEffectEnded = true;
-        module.TickEffects();               // 队首播完 → 出队（本帧不启动下一个）
-        module.TickEffects();               // 下一个成为队首 → 播放
+        effects.Tick();
+        effects.Tick();
         Assert.Contains("play", second.Log);
 
         second.IsEffectEnded = true;
-        module.TickEffects();
-        Assert.Equal(0, module.PendingEffects);
+        effects.Tick();
+        Assert.Equal(0, effects.Count);
     }
 }
 
 /// <summary>流程模块：多条流程线的三路驱动都要转发。</summary>
-public class FlowModuleBaseTests
+public class FlowModuleCoreTests
 {
     public enum Phase
     {
@@ -260,35 +236,32 @@ public class FlowModuleBaseTests
         public TestFlow() : base(Phase.Idle) { }
     }
 
-    private class TestFlowModule : FlowModuleBase
-    {
-        protected override void OnInit() { }
-
-        public void Attach(TestFlow line) => AddLine(line);
-    }
-
-    [Fact]
-    public void UpdateLateUpdateFixedUpdate_AreForwardedToLines()
+    private static (FlowModuleCore core, PhaseState state) Assemble()
     {
         var state = new PhaseState();
         var line = new TestFlow();
         line.Build(new IFlowState<Phase>[] { state }, null);
 
-        var arch = new Architecture();
-        var module = new TestFlowModule();
-        module.Attach(line);
-        arch.RegisterModule(module);
-        arch.Initialize();
+        var core = new FlowModuleCore();
+        core.AddLine(line);
+        return (core, state);
+    }
 
-        Assert.Equal(1, module.LineCount);
+    [Fact]
+    public void UpdateLateUpdateFixedUpdate_AreForwardedToLines()
+    {
+        var (core, state) = Assemble();
+
+        Assert.Equal(1, core.LineCount);
         Assert.Equal(1, state.Entered);
 
-        module.UpdateLines();
-        module.LateUpdateLines();
-        module.FixedUpdateLines();
+        core.Update();
+        core.LateUpdate();
+        core.FixedUpdate();
 
         Assert.True(state.Updated >= 1);
         Assert.True(state.LateUpdated >= 1);
         Assert.True(state.FixedUpdated >= 1);
     }
 }
+

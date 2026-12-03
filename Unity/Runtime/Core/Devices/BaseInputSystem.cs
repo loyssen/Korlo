@@ -12,15 +12,14 @@ namespace Korlo.Core
         public abstract DeviceType DeviceType { get; }
 
         /// <summary>设备模块（缺失即抛清晰异常，不做静默兜底）。</summary>
-        protected DeviceModuleBase Devices =>
-            this.GetModule<DeviceModuleBase>();
+        protected abstract DeviceModuleCore Devices { get; }
 
         /// <summary>本系统可用的设备实例（未接入返回 null，调用方须禁用入口）。</summary>
-        protected TDevice? Device => Devices.Devices.Get(DeviceType) as TDevice;
+        protected TDevice? Device => Devices.Get(DeviceType) as TDevice;
 
         protected override void OnInit()
         {
-            Devices.Devices.Require(DeviceType);
+            Devices.Require(DeviceType);
             OnInit(Device);
         }
 
