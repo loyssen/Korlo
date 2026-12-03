@@ -1,0 +1,396 @@
+{
+  "schemaVersion": 1,
+  "id": "tbl_mtchj6vj_1smh2m4",
+  "name": "鱼种",
+  "fields": [
+    {
+      "id": "fld_mtchj6vi_nj482di",
+      "name": "ref_name",
+      "type": "text",
+      "required": true,
+      "width": 240
+    },
+    {
+      "id": "fld_mtchj6vi_5xcjq6e",
+      "name": "Id",
+      "type": "number",
+      "required": false,
+      "width": 140
+    },
+    {
+      "id": "fld_mtchj6vi_l841s2x",
+      "name": "Name",
+      "type": "text",
+      "required": false,
+      "width": 152
+    },
+    {
+      "id": "fld_mtchl93s_do8sp1q",
+      "name": "Volume",
+      "type": "number",
+      "required": false,
+      "width": 128
+    },
+    {
+      "id": "fld_mtchle67_ad6xztq",
+      "name": "Probability",
+      "type": "number",
+      "required": false,
+      "width": 128
+    },
+    {
+      "id": "fld_mtchlk5j_qd3jbxt",
+      "name": "Level",
+      "type": "number",
+      "required": false,
+      "width": 128
+    },
+    {
+      "id": "fld_mtchlqq7_x44wk0d",
+      "name": "Speed",
+      "type": "number",
+      "required": false,
+      "width": 128
+    },
+    {
+      "id": "fld_mtchlu80_akdq8yj",
+      "name": "Description",
+      "type": "text",
+      "required": false,
+      "width": 180
+    },
+    {
+      "id": "fld_mtchm27r_1cvr0f1",
+      "name": "ImagePath",
+      "type": "text",
+      "required": false,
+      "width": 180
+    },
+    {
+      "id": "fld_mtchm7cw_0zu6q8g",
+      "name": "DeathRotationAngle",
+      "type": "text",
+      "required": false,
+      "width": 180
+    },
+    {
+      "id": "fld_mtchml4v_ikvv4hg",
+      "name": "PathId",
+      "type": "relation",
+      "required": false,
+      "width": 180,
+      "relationTargetPath": "GameData/DuoWei/路径.duowei",
+      "relationCardinality": "one"
+    },
+    {
+      "id": "fld_hpy46es6_8c7512p",
+      "name": "Hp",
+      "type": "number",
+      "required": false,
+      "width": 100
+    }
+  ],
+  "records": [
+    {
+      "id": "rec_mtchnw8p_o7mt6fw",
+      "revision": 2,
+      "syncUid": "sync_mtchnw8p_7e66sgn",
+      "values": {
+        "fld_mtchj6vi_nj482di": "XiaoJianYu",
+        "fld_mtchj6vi_5xcjq6e": 1001,
+        "fld_mtchj6vi_l841s2x": "XiaoJianYu",
+        "fld_mtchl93s_do8sp1q": 2,
+        "fld_mtchle67_ad6xztq": 0.5,
+        "fld_mtchlk5j_qd3jbxt": 1,
+        "fld_mtchlqq7_x44wk0d": 4,
+        "fld_mtchlu80_akdq8yj": "小剑鱼",
+        "fld_mtchm27r_1cvr0f1": "Image/FishHead/00_0030_得分底",
+        "fld_mtchm7cw_0zu6q8g": "60.00",
+        "fld_mtchml4v_ikvv4hg": [
+          "rec_mtcf56nd_26s7okd"
+        ],
+        "fld_hpy46es6_8c7512p": 3
+      },
+      "notePath": null,
+      "createdAt": "2026-08-28T05:06:00.313Z",
+      "updatedAt": "2026-09-01T08:00:00.000Z"
+    },
+    {
+      "id": "rec_mtchnw8p_x5ojjyx",
+      "revision": 2,
+      "syncUid": "sync_mtchnw8p_quoz1jn",
+      "values": {
+        "fld_mtchj6vi_nj482di": "HuDieYu",
+        "fld_mtchj6vi_5xcjq6e": 1003,
+        "fld_mtchj6vi_l841s2x": "HuDieYu",
+        "fld_mtchl93s_do8sp1q": 3,
+        "fld_mtchle67_ad6xztq": 0.333333333333333,
+        "fld_mtchlk5j_qd3jbxt": 1,
+        "fld_mtchlqq7_x44wk0d": 3,
+        "fld_mtchlu80_akdq8yj": "蝴蝶鱼",
+        "fld_mtchm7cw_0zu6q8g": "60.00",
+        "fld_mtchml4v_ikvv4hg": [
+          "rec_mtcf56nd_xnbcqni"
+        ],
+        "fld_hpy46es6_8c7512p": 5
+      },
+      "notePath": null,
+      "createdAt": "2026-08-28T05:06:00.313Z",
+      "updatedAt": "2026-09-01T08:00:00.000Z"
+    },
+    {
+      "id": "rec_mtchnw8p_i7y2qi7",
+      "revision": 2,
+      "syncUid": "sync_mtchnw8p_y3zrds1",
+      "values": {
+        "fld_mtchj6vi_nj482di": "ShenXianYu",
+        "fld_mtchj6vi_5xcjq6e": 1006,
+        "fld_mtchj6vi_l841s2x": "ShenXianYu",
+        "fld_mtchl93s_do8sp1q": 5,
+        "fld_mtchle67_ad6xztq": 0.2,
+        "fld_mtchlk5j_qd3jbxt": 1,
+        "fld_mtchlqq7_x44wk0d": 3,
+        "fld_mtchlu80_akdq8yj": "神仙鱼",
+        "fld_mtchm7cw_0zu6q8g": "60.00",
+        "fld_mtchml4v_ikvv4hg": [
+          "rec_mtcf56nd_xnbcqni"
+        ],
+        "fld_hpy46es6_8c7512p": 8
+      },
+      "notePath": null,
+      "createdAt": "2026-08-28T05:06:00.313Z",
+      "updatedAt": "2026-09-01T08:00:00.000Z"
+    },
+    {
+      "id": "rec_mtchnw8p_16fblhe",
+      "revision": 2,
+      "syncUid": "sync_mtchnw8p_u0yo9hm",
+      "values": {
+        "fld_mtchj6vi_nj482di": "CiTun",
+        "fld_mtchj6vi_5xcjq6e": 1010,
+        "fld_mtchj6vi_l841s2x": "CiTun",
+        "fld_mtchl93s_do8sp1q": 7,
+        "fld_mtchle67_ad6xztq": 0.142857142857143,
+        "fld_mtchlk5j_qd3jbxt": 1,
+        "fld_mtchlqq7_x44wk0d": 2,
+        "fld_mtchlu80_akdq8yj": "刺豚",
+        "fld_mtchm7cw_0zu6q8g": "60.00",
+        "fld_mtchml4v_ikvv4hg": [
+          "rec_mtcf56nd_xnbcqni"
+        ],
+        "fld_hpy46es6_8c7512p": 12
+      },
+      "notePath": null,
+      "createdAt": "2026-08-28T05:06:00.313Z",
+      "updatedAt": "2026-09-01T08:00:00.000Z"
+    },
+    {
+      "id": "rec_mtchnw8q_fsi8gb1",
+      "revision": 2,
+      "syncUid": "sync_mtchnw8q_qb1zkyo",
+      "values": {
+        "fld_mtchj6vi_nj482di": "XiaoJianYu_Path圆25",
+        "fld_mtchj6vi_5xcjq6e": 1402,
+        "fld_mtchj6vi_l841s2x": "XiaoJianYu_Path圆25",
+        "fld_mtchl93s_do8sp1q": 2,
+        "fld_mtchle67_ad6xztq": 0.5,
+        "fld_mtchlk5j_qd3jbxt": 1,
+        "fld_mtchlqq7_x44wk0d": 4,
+        "fld_mtchm7cw_0zu6q8g": "60.00",
+        "fld_hpy46es6_8c7512p": 3
+      },
+      "notePath": null,
+      "createdAt": "2026-08-28T05:06:00.314Z",
+      "updatedAt": "2026-09-01T08:00:00.000Z"
+    }
+  ],
+  "views": [
+    {
+      "id": "view_mtchj6vj_vwvev92",
+      "name": "表格",
+      "fieldOrder": [
+        "fld_mtchj6vi_nj482di",
+        "fld_mtchj6vi_5xcjq6e",
+        "fld_mtchj6vi_l841s2x",
+        "fld_mtchl93s_do8sp1q",
+        "fld_mtchle67_ad6xztq",
+        "fld_mtchlk5j_qd3jbxt",
+        "fld_mtchlqq7_x44wk0d",
+        "fld_mtchlu80_akdq8yj",
+        "fld_mtchm27r_1cvr0f1",
+        "fld_mtchm7cw_0zu6q8g",
+        "fld_mtchml4v_ikvv4hg",
+        "fld_hpy46es6_8c7512p"
+      ],
+      "hiddenFields": [],
+      "sorts": [],
+      "filters": [],
+      "filterConjunction": "and",
+      "colorRules": [],
+      "collapsedDetailGroups": [],
+      "type": "grid",
+      "rowHeight": "default",
+      "rowHeights": {},
+      "frozenFieldCount": 1,
+      "groupFieldId": null,
+      "groupBy": [],
+      "collapsedGroups": [],
+      "wrapText": false,
+      "columnSummaries": {}
+    },
+    {
+      "id": "view_mtchj6vj_rwdbcib",
+      "name": "看板",
+      "fieldOrder": [
+        "fld_mtchj6vi_nj482di",
+        "fld_mtchj6vi_5xcjq6e",
+        "fld_mtchj6vi_l841s2x",
+        "fld_mtchl93s_do8sp1q",
+        "fld_mtchle67_ad6xztq",
+        "fld_mtchlk5j_qd3jbxt",
+        "fld_mtchlqq7_x44wk0d",
+        "fld_mtchlu80_akdq8yj",
+        "fld_mtchm27r_1cvr0f1",
+        "fld_mtchm7cw_0zu6q8g",
+        "fld_mtchml4v_ikvv4hg",
+        "fld_hpy46es6_8c7512p"
+      ],
+      "hiddenFields": [],
+      "sorts": [],
+      "filters": [],
+      "filterConjunction": "and",
+      "colorRules": [],
+      "collapsedDetailGroups": [],
+      "type": "kanban",
+      "groupFieldId": "fld_mtchj6vi_5xcjq6e",
+      "titleFieldId": "fld_mtchj6vi_nj482di",
+      "cardFieldIds": [
+        "fld_mtchj6vi_5xcjq6e",
+        "fld_mtchj6vi_l841s2x"
+      ]
+    },
+    {
+      "id": "view_mtchj6vj_clxq8ah",
+      "name": "画廊",
+      "fieldOrder": [
+        "fld_mtchj6vi_nj482di",
+        "fld_mtchj6vi_5xcjq6e",
+        "fld_mtchj6vi_l841s2x",
+        "fld_mtchl93s_do8sp1q",
+        "fld_mtchle67_ad6xztq",
+        "fld_mtchlk5j_qd3jbxt",
+        "fld_mtchlqq7_x44wk0d",
+        "fld_mtchlu80_akdq8yj",
+        "fld_mtchm27r_1cvr0f1",
+        "fld_mtchm7cw_0zu6q8g",
+        "fld_mtchml4v_ikvv4hg",
+        "fld_hpy46es6_8c7512p"
+      ],
+      "hiddenFields": [],
+      "sorts": [],
+      "filters": [],
+      "filterConjunction": "and",
+      "colorRules": [],
+      "collapsedDetailGroups": [],
+      "type": "gallery",
+      "coverFieldId": null,
+      "titleFieldId": "fld_mtchj6vi_nj482di",
+      "cardFieldIds": [
+        "fld_mtchj6vi_5xcjq6e",
+        "fld_mtchj6vi_l841s2x"
+      ],
+      "layoutPreset": "4x4",
+      "coverFit": "smart",
+      "cardClickAction": "select"
+    },
+    {
+      "id": "view_mtchj6vj_pm87h9j",
+      "name": "日历",
+      "fieldOrder": [
+        "fld_mtchj6vi_nj482di",
+        "fld_mtchj6vi_5xcjq6e",
+        "fld_mtchj6vi_l841s2x",
+        "fld_mtchl93s_do8sp1q",
+        "fld_mtchle67_ad6xztq",
+        "fld_mtchlk5j_qd3jbxt",
+        "fld_mtchlqq7_x44wk0d",
+        "fld_mtchlu80_akdq8yj",
+        "fld_mtchm27r_1cvr0f1",
+        "fld_mtchm7cw_0zu6q8g",
+        "fld_mtchml4v_ikvv4hg",
+        "fld_hpy46es6_8c7512p"
+      ],
+      "hiddenFields": [],
+      "sorts": [],
+      "filters": [],
+      "filterConjunction": "and",
+      "colorRules": [],
+      "collapsedDetailGroups": [],
+      "type": "calendar",
+      "dateFieldId": null,
+      "colorFieldId": null,
+      "scheduleStartFieldId": null,
+      "scheduleEndFieldId": null,
+      "scheduleAllDayFieldId": null,
+      "scheduleDayCount": 7,
+      "scheduleSlotMinutes": 30,
+      "scheduleDefaultDurationMinutes": 60,
+      "scheduleStartHour": 8,
+      "titleFieldId": "fld_mtchj6vi_nj482di",
+      "cardFieldIds": [
+        "fld_mtchj6vi_5xcjq6e",
+        "fld_mtchj6vi_l841s2x"
+      ],
+      "month": "2026-08",
+      "displayMode": "month",
+      "anchorDate": "2026-08-28",
+      "taskDisplayMode": "flat",
+      "collapsedTaskRecordIds": []
+    },
+    {
+      "id": "view_mtchj6vj_q07qrdl",
+      "name": "时间线",
+      "fieldOrder": [
+        "fld_mtchj6vi_nj482di",
+        "fld_mtchj6vi_5xcjq6e",
+        "fld_mtchj6vi_l841s2x",
+        "fld_mtchl93s_do8sp1q",
+        "fld_mtchle67_ad6xztq",
+        "fld_mtchlk5j_qd3jbxt",
+        "fld_mtchlqq7_x44wk0d",
+        "fld_mtchlu80_akdq8yj",
+        "fld_mtchm27r_1cvr0f1",
+        "fld_mtchm7cw_0zu6q8g",
+        "fld_mtchml4v_ikvv4hg",
+        "fld_hpy46es6_8c7512p"
+      ],
+      "hiddenFields": [],
+      "sorts": [],
+      "filters": [],
+      "filterConjunction": "and",
+      "colorRules": [],
+      "collapsedDetailGroups": [],
+      "type": "timeline",
+      "startFieldId": null,
+      "endFieldId": null,
+      "colorFieldId": null,
+      "titleFieldId": "fld_mtchj6vi_nj482di",
+      "cardFieldIds": [
+        "fld_mtchj6vi_5xcjq6e",
+        "fld_mtchj6vi_l841s2x"
+      ],
+      "month": "2026-08",
+      "scale": "month",
+      "anchorDate": "2026-08-28",
+      "taskDisplayMode": "flat",
+      "collapsedTaskRecordIds": []
+    }
+  ],
+  "activeViewId": "view_mtchj6vj_vwvev92",
+  "meta": {
+    "createdAt": "2026-08-28T05:02:20.814Z",
+    "updatedAt": "2026-09-04T09:52:54.309Z",
+    "revision": 57,
+    "writerVersion": 8
+  }
+}

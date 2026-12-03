@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.unity -text
+*.asset -text
+*.png binary
+*.jpg binary
+*.fbx binary
+*.wav binary
+*.dll binary
+*.so binary
+*.dylib binary

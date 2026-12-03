@@ -1,0 +1,14 @@
+{
+  "name": "Korlo.UnityGame",
+  "rootNamespace": "Korlo.UnityGame",
+  "references": [ "Korlo.Core" ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

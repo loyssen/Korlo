@@ -1,0 +1,84 @@
+[
+ {
+  "Name": "龙宫海域 · 鱼潮",
+  "Id": "9101",
+  "Duration": 73.0,
+  "SceneId": "龙宫海域",
+  "VolumeForNext": 0,
+  "Timeline": [
+   {
+    "EventId": "289",
+    "TriggerTime": 5.0
+   },
+   {
+    "EventId": "290",
+    "TriggerTime": 5.0
+   },
+   {
+    "EventId": "292",
+    "TriggerTime": 14.0
+   },
+   {
+    "EventId": "292",
+    "TriggerTime": 15.0
+   },
+   {
+    "EventId": "292",
+    "TriggerTime": 16.0
+   },
+   {
+    "EventId": "291",
+    "TriggerTime": 18.0
+   },
+   {
+    "EventId": "292",
+    "TriggerTime": 20.5
+   },
+   {
+    "EventId": "292",
+    "TriggerTime": 21.5
+   },
+   {
+    "EventId": "292",
+    "TriggerTime": 22.5
+   },
+   {
+    "EventId": "294",
+    "TriggerTime": 31.0
+   },
+   {
+    "EventId": "295",
+    "TriggerTime": 31.0
+   },
+   {
+    "EventId": "296",
+    "TriggerTime": 31.0
+   },
+   {
+    "EventId": "293",
+    "TriggerTime": 31.0
+   },
+   {
+    "EventId": "298",
+    "TriggerTime": 47.0
+   },
+   {
+    "EventId": "299",
+    "TriggerTime": 47.0
+   },
+   {
+    "EventId": "300",
+    "TriggerTime": 47.0
+   },
+   {
+    "EventId": "297",
+    "TriggerTime": 47.0
+   },
+   {
+    "EventId": "301",
+    "TriggerTime": 58.0
+   }
+  ],
+  "Volume": 0
+ }
+]

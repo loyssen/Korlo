@@ -1,0 +1,43 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# .NET
+bin/
+obj/
+*.user
+*.userosscache
+*.suo
+.idea/
+.vs/
+TestResults/
+
+# Rust（Native 算法层；产物 so 提交在 Native/lib/）
+Godot/Native/target/
+
+# Obsidian 工作区噪音（插件与配置本体保留入库）
+Godot/Doc/.obsidian/workspace.json
+Godot/Doc/.obsidian/workspace-mobile.json
+Godot/Doc/.trash/
+
+# 本地自动备份与插件运行日志（源表、插件及配置仍保留）
+Godot/Doc/多维表格备份/
+Godot/Doc/**/*.duoweibak
+Godot/Doc/.obsidian/**/*.log
+Godot/Doc/.obsidian/**/logs/
+
+# Python
+__pycache__/
+*.pyc
+
+# Godot 脚本 UID：仅引擎加载的脚本需要（KorloGodot/Game 保留入库）；
+# 纯 C# 工程（KorloCore）与测试不为 Godot 所加载，uid 属噪音
+KorloCore/**/*.uid
+Tests/**/*.uid
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# Obsidian 本地配置与第三方插件（不入库）
+Godot/Doc/.obsidian/

@@ -1,0 +1,339 @@
+{
+  "schemaVersion": 1,
+  "id": "tbl_mtcjn4mu_ud1dp22",
+  "name": "关卡",
+  "fields": [
+    {
+      "id": "fld_mtcjn4mu_r90fk86",
+      "name": "Name",
+      "type": "text",
+      "required": true,
+      "width": 240
+    },
+    {
+      "id": "fld_mtcjn4mu_5pcaep8",
+      "name": "Id",
+      "type": "text",
+      "required": true,
+      "width": 108
+    },
+    {
+      "id": "fld_mtcjn4mu_88uldbh",
+      "name": "Duration",
+      "type": "number",
+      "required": false,
+      "width": 96,
+      "numberFormat": {
+        "style": "plain",
+        "decimals": 2
+      }
+    },
+    {
+      "id": "fld_mtcjnub4_xk6ug9x",
+      "name": "SceneId",
+      "type": "text",
+      "required": false,
+      "width": 180
+    },
+    {
+      "id": "fld_mtcjo5s0_glewwql",
+      "name": "VolumeForNext",
+      "type": "number",
+      "required": false,
+      "width": 128,
+      "numberFormat": {
+        "style": "plain",
+        "decimals": 0
+      }
+    },
+    {
+      "id": "fld_mtcjocfb_gryne2n",
+      "name": "NextLevelIds",
+      "type": "relation",
+      "required": false,
+      "width": 155
+    },
+    {
+      "id": "fld_mtcjog9k_rrm2t2b",
+      "name": "UnlockConditions>List<DataCondition>",
+      "type": "relation",
+      "required": false,
+      "width": 180,
+      "relationTargetPath": "GameData/DuoWei/事件条件.duowei"
+    },
+    {
+      "id": "fld_mtjw0xdr_ivczqwt",
+      "name": "Timeline>List<TimelineEntry>",
+      "type": "relation",
+      "required": false,
+      "width": 180,
+      "relationTargetPath": "GameData/DuoWei/TImeline.duowei",
+      "relationCardinality": "many",
+      "aiConfig": {
+        "prompt": "按[Name]筛选Timeline表ref_name字段并填入其多个引用"
+      }
+    },
+    {
+      "id": "fld_mtmr2pv6_9r4khu5",
+      "name": "Volume",
+      "type": "number",
+      "required": false,
+      "width": 128,
+      "numberFormat": {
+        "style": "plain",
+        "decimals": 0
+      }
+    }
+  ],
+  "records": [
+    {
+      "id": "rec_mtcjozpq_c80pvuz",
+      "revision": 13,
+      "syncUid": "sync_mtcjozpq_o68njn6",
+      "values": {
+        "fld_mtcjn4mu_r90fk86": "龙宫海域 · 鱼潮",
+        "fld_mtcjn4mu_5pcaep8": "9101",
+        "fld_mtcjn4mu_88uldbh": 73,
+        "fld_mtcjnub4_xk6ug9x": "龙宫海域",
+        "fld_mtcjo5s0_glewwql": 0,
+        "fld_mtcjocfb_gryne2n": [],
+        "fld_mtjw0xdr_ivczqwt": [
+          "rec_mtcjdh5q_sw09drg",
+          "rec_mtcjqrq8_euc4gmz",
+          "rec_mtcjqrq8_q3wobrk",
+          "rec_mtcjqrq8_jybm5p6",
+          "rec_mtcjqrq8_b0i9phe",
+          "rec_mtcjqrq8_qo95hnb",
+          "rec_mtcjqrq8_02g46jm",
+          "rec_mtcjqrq8_11kuttl",
+          "rec_mtcjqrq8_k9kw30w",
+          "rec_mtcjqrq8_3tn8dyo",
+          "rec_mtcjqrq8_n1bknjf",
+          "rec_mtcjqrq8_fvnsmc2",
+          "rec_mtcjqrq8_tpt4ce9",
+          "rec_mtcjqrq8_ik63byk",
+          "rec_mtcjqrq8_jip7i7e",
+          "rec_mtcjqrq8_e5jpcc9",
+          "rec_mtcjqrq8_y862ps0",
+          "rec_mtcjqrq8_i113dwj"
+        ],
+        "fld_mtmr2pv6_9r4khu5": 0
+      },
+      "notePath": null,
+      "createdAt": "2026-08-28T06:02:50.702Z",
+      "updatedAt": "2026-09-04T09:27:28.276Z"
+    }
+  ],
+  "views": [
+    {
+      "id": "view_mtcjn4mu_xkfk03e",
+      "name": "表格",
+      "fieldOrder": [
+        "fld_mtcjn4mu_r90fk86",
+        "fld_mtcjn4mu_5pcaep8",
+        "fld_mtcjn4mu_88uldbh",
+        "fld_mtcjnub4_xk6ug9x",
+        "fld_mtcjo5s0_glewwql",
+        "fld_mtmr2pv6_9r4khu5",
+        "fld_mtcjocfb_gryne2n",
+        "fld_mtcjog9k_rrm2t2b",
+        "fld_mtjw0xdr_ivczqwt"
+      ],
+      "hiddenFields": [],
+      "sorts": [
+        {
+          "fieldId": "fld_mtcjn4mu_5pcaep8",
+          "direction": "asc"
+        }
+      ],
+      "filters": [],
+      "filterConjunction": "and",
+      "colorRules": [],
+      "collapsedDetailGroups": [],
+      "type": "grid",
+      "rowHeight": "default",
+      "rowHeights": {},
+      "frozenFieldCount": 1,
+      "groupFieldId": null,
+      "groupBy": [],
+      "collapsedGroups": [],
+      "wrapText": false,
+      "columnSummaries": {}
+    },
+    {
+      "id": "view_mtcjn4mu_3wpo407",
+      "name": "看板",
+      "fieldOrder": [
+        "fld_mtcjn4mu_r90fk86",
+        "fld_mtcjn4mu_5pcaep8",
+        "fld_mtcjn4mu_88uldbh",
+        "fld_mtcjnub4_xk6ug9x",
+        "fld_mtcjo5s0_glewwql",
+        "fld_mtcjocfb_gryne2n",
+        "fld_mtcjog9k_rrm2t2b",
+        "fld_mtjw0xdr_ivczqwt",
+        "fld_mtmr2pv6_9r4khu5"
+      ],
+      "hiddenFields": [],
+      "sorts": [],
+      "filters": [],
+      "filterConjunction": "and",
+      "colorRules": [],
+      "collapsedDetailGroups": [],
+      "type": "kanban",
+      "groupFieldId": "fld_mtcjn4mu_5pcaep8",
+      "titleFieldId": "fld_mtcjn4mu_r90fk86",
+      "cardFieldIds": [
+        "fld_mtcjn4mu_5pcaep8",
+        "fld_mtcjn4mu_88uldbh"
+      ]
+    },
+    {
+      "id": "view_mtcjn4mu_xonesb7",
+      "name": "画廊",
+      "fieldOrder": [
+        "fld_mtcjn4mu_r90fk86",
+        "fld_mtcjn4mu_5pcaep8",
+        "fld_mtcjn4mu_88uldbh",
+        "fld_mtcjnub4_xk6ug9x",
+        "fld_mtcjo5s0_glewwql",
+        "fld_mtcjocfb_gryne2n",
+        "fld_mtcjog9k_rrm2t2b",
+        "fld_mtjw0xdr_ivczqwt",
+        "fld_mtmr2pv6_9r4khu5"
+      ],
+      "hiddenFields": [],
+      "sorts": [],
+      "filters": [],
+      "filterConjunction": "and",
+      "colorRules": [],
+      "collapsedDetailGroups": [],
+      "type": "gallery",
+      "coverFieldId": null,
+      "titleFieldId": "fld_mtcjn4mu_r90fk86",
+      "cardFieldIds": [
+        "fld_mtcjn4mu_5pcaep8",
+        "fld_mtcjn4mu_88uldbh"
+      ],
+      "layoutPreset": "4x4",
+      "coverFit": "smart",
+      "cardClickAction": "select"
+    },
+    {
+      "id": "view_mtcjn4mu_qhyywiv",
+      "name": "日历",
+      "fieldOrder": [
+        "fld_mtcjn4mu_r90fk86",
+        "fld_mtcjn4mu_5pcaep8",
+        "fld_mtcjn4mu_88uldbh",
+        "fld_mtcjnub4_xk6ug9x",
+        "fld_mtcjo5s0_glewwql",
+        "fld_mtcjocfb_gryne2n",
+        "fld_mtcjog9k_rrm2t2b",
+        "fld_mtjw0xdr_ivczqwt",
+        "fld_mtmr2pv6_9r4khu5"
+      ],
+      "hiddenFields": [],
+      "sorts": [],
+      "filters": [],
+      "filterConjunction": "and",
+      "colorRules": [],
+      "collapsedDetailGroups": [],
+      "type": "calendar",
+      "dateFieldId": null,
+      "colorFieldId": null,
+      "scheduleStartFieldId": null,
+      "scheduleEndFieldId": null,
+      "scheduleAllDayFieldId": null,
+      "scheduleDayCount": 7,
+      "scheduleSlotMinutes": 30,
+      "scheduleDefaultDurationMinutes": 60,
+      "scheduleStartHour": 8,
+      "titleFieldId": "fld_mtcjn4mu_r90fk86",
+      "cardFieldIds": [
+        "fld_mtcjn4mu_5pcaep8",
+        "fld_mtcjn4mu_88uldbh"
+      ],
+      "month": "2026-08",
+      "displayMode": "month",
+      "anchorDate": "2026-08-28",
+      "taskDisplayMode": "flat",
+      "collapsedTaskRecordIds": []
+    },
+    {
+      "id": "view_mtcjn4mu_hhbwqxf",
+      "name": "时间线",
+      "fieldOrder": [
+        "fld_mtcjn4mu_r90fk86",
+        "fld_mtcjn4mu_5pcaep8",
+        "fld_mtcjn4mu_88uldbh",
+        "fld_mtcjnub4_xk6ug9x",
+        "fld_mtcjo5s0_glewwql",
+        "fld_mtcjocfb_gryne2n",
+        "fld_mtcjog9k_rrm2t2b",
+        "fld_mtjw0xdr_ivczqwt",
+        "fld_mtmr2pv6_9r4khu5"
+      ],
+      "hiddenFields": [],
+      "sorts": [],
+      "filters": [],
+      "filterConjunction": "and",
+      "colorRules": [],
+      "collapsedDetailGroups": [],
+      "type": "timeline",
+      "startFieldId": null,
+      "endFieldId": null,
+      "colorFieldId": null,
+      "titleFieldId": "fld_mtcjn4mu_r90fk86",
+      "cardFieldIds": [
+        "fld_mtcjn4mu_5pcaep8",
+        "fld_mtcjn4mu_88uldbh"
+      ],
+      "month": "2026-08",
+      "scale": "month",
+      "anchorDate": "2026-08-28",
+      "taskDisplayMode": "flat",
+      "collapsedTaskRecordIds": []
+    },
+    {
+      "id": "view_mtclmd45_s16kkn7",
+      "name": "画廊 2",
+      "fieldOrder": [
+        "fld_mtcjn4mu_r90fk86",
+        "fld_mtcjn4mu_5pcaep8",
+        "fld_mtcjn4mu_88uldbh",
+        "fld_mtcjnub4_xk6ug9x",
+        "fld_mtcjo5s0_glewwql",
+        "fld_mtcjocfb_gryne2n",
+        "fld_mtcjog9k_rrm2t2b",
+        "fld_mtjw0xdr_ivczqwt",
+        "fld_mtmr2pv6_9r4khu5"
+      ],
+      "hiddenFields": [],
+      "sorts": [],
+      "filters": [],
+      "filterConjunction": "and",
+      "colorRules": [],
+      "collapsedDetailGroups": [],
+      "type": "gallery",
+      "coverFieldId": null,
+      "titleFieldId": "fld_mtcjn4mu_r90fk86",
+      "cardFieldIds": [
+        "fld_mtcjn4mu_5pcaep8",
+        "fld_mtcjn4mu_88uldbh",
+        "fld_mtcjnub4_xk6ug9x",
+        "fld_mtcjo5s0_glewwql"
+      ],
+      "layoutPreset": "4x4",
+      "coverFit": "smart",
+      "cardClickAction": "select"
+    }
+  ],
+  "activeViewId": "view_mtcjn4mu_xkfk03e",
+  "meta": {
+    "createdAt": "2026-08-28T06:01:23.766Z",
+    "updatedAt": "2026-09-04T09:42:34.466Z",
+    "revision": 166,
+    "writerVersion": 8
+  }
+}

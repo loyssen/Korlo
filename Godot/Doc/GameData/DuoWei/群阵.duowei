@@ -1,0 +1,560 @@
+{
+  "schemaVersion": 1,
+  "id": "tbl_mtchojrr_mbmlwf9",
+  "name": "群阵",
+  "fields": [
+    {
+      "id": "fld_mtchojrr_tnd7snp",
+      "name": "Name",
+      "type": "text",
+      "required": true,
+      "width": 240
+    },
+    {
+      "id": "fld_mtchojrr_bocxzcu",
+      "name": "Id",
+      "type": "text",
+      "required": false,
+      "width": 140
+    },
+    {
+      "id": "fld_mtchpuan_icy1v06",
+      "name": "Count",
+      "type": "number",
+      "required": false,
+      "width": 128,
+      "numberFormat": {
+        "style": "plain",
+        "decimals": 0
+      }
+    },
+    {
+      "id": "fld_mtchpyvz_5gro3l3",
+      "name": "KillMode",
+      "type": "singleSelect",
+      "required": false,
+      "width": 128,
+      "options": [
+        {
+          "id": "opt_mtl4vfum_6mvg5n4",
+          "name": "Individual",
+          "color": "var(--color-blue)"
+        },
+        {
+          "id": "opt_mtl4w4dr_b7uu0t3",
+          "name": "GroupKill",
+          "color": "var(--color-green)"
+        }
+      ]
+    },
+    {
+      "id": "fld_mtchq3gn_3g73zmy",
+      "name": "Speed",
+      "type": "number",
+      "required": false,
+      "width": 128,
+      "numberFormat": {
+        "style": "plain",
+        "decimals": 2
+      }
+    },
+    {
+      "id": "fld_mtchq8dz_peqkswt",
+      "name": "School-SchoolOffsetRadius",
+      "type": "number",
+      "required": false,
+      "width": 128,
+      "numberFormat": {
+        "style": "plain",
+        "decimals": 2
+      }
+    },
+    {
+      "id": "fld_q93fish_entryint",
+      "name": "Queue-EntryInterval",
+      "type": "number",
+      "required": false,
+      "width": 128,
+      "numberFormat": {
+        "style": "plain",
+        "decimals": 2
+      }
+    },
+    {
+      "id": "fld_mtchqedz_lfeqinm",
+      "name": "Description",
+      "type": "text",
+      "required": false,
+      "width": 180
+    },
+    {
+      "id": "fld_mtchr0zj_snzxcga",
+      "name": "Formation-FormationId",
+      "type": "relation",
+      "required": false,
+      "width": 180,
+      "relationTargetPath": "GameData/DuoWei/阵型.duowei",
+      "relationCardinality": "one"
+    },
+    {
+      "id": "fld_mtchrk1z_5g10dhy",
+      "name": "PathIds",
+      "type": "relation",
+      "required": false,
+      "width": 180,
+      "relationTargetPath": "GameData/DuoWei/路径.duowei",
+      "relationCardinality": "many"
+    },
+    {
+      "id": "fld_mtchrtm7_nid35zd",
+      "name": "FishId",
+      "type": "relation",
+      "required": false,
+      "width": 180,
+      "relationTargetPath": "GameData/DuoWei/鱼种.duowei",
+      "relationCardinality": "one"
+    },
+    {
+      "id": "fld_hpirpeep_bjy2tfe",
+      "name": "Hp",
+      "type": "number",
+      "required": false,
+      "width": 100,
+      "numberFormat": {
+        "style": "plain",
+        "decimals": 0
+      }
+    },
+    {
+      "id": "fld_mtmlo8m9_i49bi6i",
+      "name": "Volume",
+      "type": "number",
+      "required": false,
+      "width": 128
+    }
+  ],
+  "records": [
+    {
+      "id": "rec_mtcizq69_auap7if",
+      "revision": 7,
+      "syncUid": "sync_mtcizq69_19z5akv",
+      "values": {
+        "fld_mtchojrr_tnd7snp": "龙宫鱼潮_矩形轮廓_20×10_左→右",
+        "fld_mtchojrr_bocxzcu": "6401",
+        "fld_mtchpuan_icy1v06": 56,
+        "fld_mtchq3gn_3g73zmy": 2,
+        "fld_mtchqedz_lfeqinm": "56条小剑鱼20×10矩形轮廓，左→右，入口+1屏",
+        "fld_mtchr0zj_snzxcga": [
+          "rec_mtcf7alt_bye0m08"
+        ],
+        "fld_mtchrk1z_5g10dhy": [
+          "rec_mtcf56nd_77nrtv6"
+        ],
+        "fld_mtchrtm7_nid35zd": [
+          "rec_mtchnw8p_o7mt6fw"
+        ],
+        "fld_hpirpeep_bjy2tfe": 0,
+        "fld_mtchpyvz_5gro3l3": "opt_mtl4vfum_6mvg5n4",
+        "fld_mtmlo8m9_i49bi6i": 0
+      },
+      "notePath": null,
+      "createdAt": "2026-08-28T05:43:11.937Z",
+      "updatedAt": "2026-09-04T06:56:24.428Z"
+    },
+    {
+      "id": "rec_mtcizq69_xx2bt17",
+      "revision": 7,
+      "syncUid": "sync_mtcizq69_ywn1o02",
+      "values": {
+        "fld_mtchojrr_tnd7snp": "龙宫鱼潮_实心圆_r4_左→右",
+        "fld_mtchojrr_bocxzcu": "6402",
+        "fld_mtchpuan_icy1v06": 20,
+        "fld_mtchq3gn_3g73zmy": 2,
+        "fld_mtchqedz_lfeqinm": "20条刺豚r=6实心圆，左→右，入口+1屏",
+        "fld_mtchr0zj_snzxcga": [
+          "rec_mtcf7alt_rdpozn6"
+        ],
+        "fld_mtchrk1z_5g10dhy": [
+          "rec_mtcf56nd_77nrtv6"
+        ],
+        "fld_mtchrtm7_nid35zd": [
+          "rec_mtchnw8p_16fblhe"
+        ],
+        "fld_hpirpeep_bjy2tfe": 0,
+        "fld_mtchpyvz_5gro3l3": "opt_mtl4vfum_6mvg5n4",
+        "fld_mtmlo8m9_i49bi6i": 0
+      },
+      "notePath": null,
+      "createdAt": "2026-08-28T05:43:11.937Z",
+      "updatedAt": "2026-09-04T06:56:24.428Z"
+    },
+    {
+      "id": "rec_mtcizq69_sxx4cvq",
+      "revision": 7,
+      "syncUid": "sync_mtcizq69_1etsqv8",
+      "values": {
+        "fld_mtchojrr_tnd7snp": "直线_10条",
+        "fld_mtchojrr_bocxzcu": "6403",
+        "fld_mtchpuan_icy1v06": 10,
+        "fld_mtchq3gn_3g73zmy": 2,
+        "fld_mtchqedz_lfeqinm": "10条蝴蝶鱼横排，左→右，入口+1屏",
+        "fld_mtchr0zj_snzxcga": [
+          "rec_mtcf7alt_k3lin89"
+        ],
+        "fld_mtchrk1z_5g10dhy": [
+          "rec_mtcf56nd_77nrtv6"
+        ],
+        "fld_mtchrtm7_nid35zd": [
+          "rec_mtchnw8p_x5ojjyx"
+        ],
+        "fld_hpirpeep_bjy2tfe": 0,
+        "fld_mtchpyvz_5gro3l3": "opt_mtl4vfum_6mvg5n4",
+        "fld_mtmlo8m9_i49bi6i": 0
+      },
+      "notePath": null,
+      "createdAt": "2026-08-28T05:43:11.937Z",
+      "updatedAt": "2026-09-04T06:56:24.428Z"
+    },
+    {
+      "id": "rec_mtcizq69_qvca31c",
+      "revision": 7,
+      "syncUid": "sync_mtcizq69_30f3szr",
+      "values": {
+        "fld_mtchojrr_tnd7snp": "龙宫鱼潮_4×4填充_左→右",
+        "fld_mtchojrr_bocxzcu": "6404",
+        "fld_mtchpuan_icy1v06": 16,
+        "fld_mtchq3gn_3g73zmy": 2,
+        "fld_mtchqedz_lfeqinm": "16条神仙鱼4×4矩形填充，左→右，入口+1屏",
+        "fld_mtchr0zj_snzxcga": [
+          "rec_mtcf7alt_arn760q"
+        ],
+        "fld_mtchrk1z_5g10dhy": [
+          "rec_mtcf56nd_77nrtv6"
+        ],
+        "fld_mtchrtm7_nid35zd": [
+          "rec_mtchnw8p_i7y2qi7"
+        ],
+        "fld_hpirpeep_bjy2tfe": 0,
+        "fld_mtchpyvz_5gro3l3": "opt_mtl4vfum_6mvg5n4",
+        "fld_mtmlo8m9_i49bi6i": 0
+      },
+      "notePath": null,
+      "createdAt": "2026-08-28T05:43:11.937Z",
+      "updatedAt": "2026-09-04T06:56:24.428Z"
+    },
+    {
+      "id": "rec_mtcizq69_l41w1ck",
+      "revision": 7,
+      "syncUid": "sync_mtcizq69_0q52prx",
+      "values": {
+        "fld_mtchojrr_tnd7snp": "龙宫鱼潮_矩形环_20×12_左→右",
+        "fld_mtchojrr_bocxzcu": "6405",
+        "fld_mtchpuan_icy1v06": 60,
+        "fld_mtchq3gn_3g73zmy": 2,
+        "fld_mtchqedz_lfeqinm": "60条小剑鱼20×12矩形环第1层，左→右，入口+半屏",
+        "fld_mtchr0zj_snzxcga": [
+          "rec_mtcf7alt_rbl6nb1"
+        ],
+        "fld_mtchrk1z_5g10dhy": [
+          "rec_mtcf56nd_77nrtv6"
+        ],
+        "fld_mtchrtm7_nid35zd": [
+          "rec_mtchnw8p_o7mt6fw"
+        ],
+        "fld_hpirpeep_bjy2tfe": 0,
+        "fld_mtchpyvz_5gro3l3": "opt_mtl4vfum_6mvg5n4",
+        "fld_mtmlo8m9_i49bi6i": 0
+      },
+      "notePath": null,
+      "createdAt": "2026-08-28T05:43:11.937Z",
+      "updatedAt": "2026-09-04T06:56:24.428Z"
+    },
+    {
+      "id": "rec_mtcizq69_011j1ec",
+      "revision": 7,
+      "syncUid": "sync_mtcizq69_lbr2rcl",
+      "values": {
+        "fld_mtchojrr_tnd7snp": "龙宫鱼潮_矩形环_16×8_左→右",
+        "fld_mtchojrr_bocxzcu": "6406",
+        "fld_mtchpuan_icy1v06": 44,
+        "fld_mtchq3gn_3g73zmy": 2,
+        "fld_mtchqedz_lfeqinm": "44条小剑鱼16×8矩形环第2层，左→右，入口+半屏",
+        "fld_mtchr0zj_snzxcga": [
+          "rec_mtcf7alt_akm9eex"
+        ],
+        "fld_mtchrk1z_5g10dhy": [
+          "rec_mtcf56nd_77nrtv6"
+        ],
+        "fld_mtchrtm7_nid35zd": [
+          "rec_mtchnw8p_o7mt6fw"
+        ],
+        "fld_hpirpeep_bjy2tfe": 0,
+        "fld_mtchpyvz_5gro3l3": "opt_mtl4vfum_6mvg5n4",
+        "fld_mtmlo8m9_i49bi6i": 0
+      },
+      "notePath": null,
+      "createdAt": "2026-08-28T05:43:11.937Z",
+      "updatedAt": "2026-09-04T06:56:24.428Z"
+    },
+    {
+      "id": "rec_mtcizq69_g9zlxo7",
+      "revision": 7,
+      "syncUid": "sync_mtcizq69_tqz9xba",
+      "values": {
+        "fld_mtchojrr_tnd7snp": "龙宫鱼潮_矩形环_12×4_左→右",
+        "fld_mtchojrr_bocxzcu": "6407",
+        "fld_mtchpuan_icy1v06": 28,
+        "fld_mtchq3gn_3g73zmy": 2,
+        "fld_mtchqedz_lfeqinm": "28条小剑鱼12×4矩形环第3层，左→右，入口+半屏",
+        "fld_mtchr0zj_snzxcga": [
+          "rec_mtcf7alt_ewahkhz"
+        ],
+        "fld_mtchrk1z_5g10dhy": [
+          "rec_mtcf56nd_77nrtv6"
+        ],
+        "fld_mtchrtm7_nid35zd": [
+          "rec_mtchnw8p_o7mt6fw"
+        ],
+        "fld_hpirpeep_bjy2tfe": 0,
+        "fld_mtchpyvz_5gro3l3": "opt_mtl4vfum_6mvg5n4",
+        "fld_mtmlo8m9_i49bi6i": 0
+      },
+      "notePath": null,
+      "createdAt": "2026-08-28T05:43:11.937Z",
+      "updatedAt": "2026-09-04T06:56:24.428Z"
+    },
+    {
+      "id": "rec_mtcizq69_vbtn2j3",
+      "revision": 7,
+      "syncUid": "sync_mtcizq69_gt3hdse",
+      "values": {
+        "fld_mtchojrr_tnd7snp": "龙宫鱼潮_4×4填充_左→右_v2",
+        "fld_mtchojrr_bocxzcu": "6409",
+        "fld_mtchpuan_icy1v06": 16,
+        "fld_mtchq3gn_3g73zmy": 2,
+        "fld_mtchqedz_lfeqinm": "16条神仙鱼8×2矩形填充中心，左→右，入口+半屏",
+        "fld_mtchr0zj_snzxcga": [
+          "rec_mtcf7alt_f7u1jho"
+        ],
+        "fld_mtchrk1z_5g10dhy": [
+          "rec_mtcf56nd_77nrtv6"
+        ],
+        "fld_mtchrtm7_nid35zd": [
+          "rec_mtchnw8p_i7y2qi7"
+        ],
+        "fld_hpirpeep_bjy2tfe": 0,
+        "fld_mtchpyvz_5gro3l3": "opt_mtl4vfum_6mvg5n4",
+        "fld_mtmlo8m9_i49bi6i": 0
+      },
+      "notePath": null,
+      "createdAt": "2026-08-28T05:43:11.937Z",
+      "updatedAt": "2026-09-04T06:56:24.428Z"
+    },
+    {
+      "id": "rec_mtcizq69_3dao91y",
+      "revision": 7,
+      "syncUid": "sync_mtcizq69_xcquvi1",
+      "values": {
+        "fld_mtchojrr_tnd7snp": "龙宫鱼潮_椭圆环_24×14_下→上",
+        "fld_mtchojrr_bocxzcu": "6410",
+        "fld_mtchpuan_icy1v06": 62,
+        "fld_mtchq3gn_3g73zmy": 2,
+        "fld_mtchqedz_lfeqinm": "62条蝴蝶鱼24×14椭圆环第1层，左→右，入口+1屏",
+        "fld_mtchr0zj_snzxcga": [
+          "rec_mtcf7alt_qlnp2rn"
+        ],
+        "fld_mtchrk1z_5g10dhy": [
+          "rec_mtcf56nd_77nrtv6"
+        ],
+        "fld_mtchrtm7_nid35zd": [
+          "rec_mtchnw8p_x5ojjyx"
+        ],
+        "fld_hpirpeep_bjy2tfe": 0,
+        "fld_mtchpyvz_5gro3l3": "opt_mtl4vfum_6mvg5n4",
+        "fld_mtmlo8m9_i49bi6i": 0
+      },
+      "notePath": null,
+      "createdAt": "2026-08-28T05:43:11.937Z",
+      "updatedAt": "2026-09-04T06:56:24.428Z"
+    },
+    {
+      "id": "rec_mtcizq69_qhdbtn7",
+      "revision": 7,
+      "syncUid": "sync_mtcizq69_ali4h3e",
+      "values": {
+        "fld_mtchojrr_tnd7snp": "龙宫鱼潮_椭圆环_20×10_下→上",
+        "fld_mtchojrr_bocxzcu": "6411",
+        "fld_mtchpuan_icy1v06": 50,
+        "fld_mtchq3gn_3g73zmy": 2,
+        "fld_mtchqedz_lfeqinm": "50条蝴蝶鱼20×10椭圆环第2层，左→右，入口+1屏",
+        "fld_mtchr0zj_snzxcga": [
+          "rec_mtcf7alt_38q6wu7"
+        ],
+        "fld_mtchrk1z_5g10dhy": [
+          "rec_mtcf56nd_77nrtv6"
+        ],
+        "fld_mtchrtm7_nid35zd": [
+          "rec_mtchnw8p_x5ojjyx"
+        ],
+        "fld_hpirpeep_bjy2tfe": 0,
+        "fld_mtchpyvz_5gro3l3": "opt_mtl4vfum_6mvg5n4",
+        "fld_mtmlo8m9_i49bi6i": 0
+      },
+      "notePath": null,
+      "createdAt": "2026-08-28T05:43:11.937Z",
+      "updatedAt": "2026-09-04T06:56:24.428Z"
+    },
+    {
+      "id": "rec_mtcizq69_p0n8ydm",
+      "revision": 7,
+      "syncUid": "sync_mtcizq69_e3d25ex",
+      "values": {
+        "fld_mtchojrr_tnd7snp": "龙宫鱼潮_椭圆环_16×6_下→上",
+        "fld_mtchojrr_bocxzcu": "6412",
+        "fld_mtchpuan_icy1v06": 37,
+        "fld_mtchq3gn_3g73zmy": 2,
+        "fld_mtchqedz_lfeqinm": "37条蝴蝶鱼16×6椭圆环第3层，左→右，入口+1屏",
+        "fld_mtchr0zj_snzxcga": [
+          "rec_mtcf7alt_tiwaisi"
+        ],
+        "fld_mtchrk1z_5g10dhy": [
+          "rec_mtcf56nd_77nrtv6"
+        ],
+        "fld_mtchrtm7_nid35zd": [
+          "rec_mtchnw8p_x5ojjyx"
+        ],
+        "fld_hpirpeep_bjy2tfe": 0,
+        "fld_mtchpyvz_5gro3l3": "opt_mtl4vfum_6mvg5n4",
+        "fld_mtmlo8m9_i49bi6i": 0
+      },
+      "notePath": null,
+      "createdAt": "2026-08-28T05:43:11.937Z",
+      "updatedAt": "2026-09-04T06:56:24.428Z"
+    },
+    {
+      "id": "rec_mtcizq69_aiukwdg",
+      "revision": 7,
+      "syncUid": "sync_mtcizq69_r10tvr4",
+      "values": {
+        "fld_mtchojrr_tnd7snp": "龙宫鱼潮_椭圆填充_6×3_下→上",
+        "fld_mtchojrr_bocxzcu": "6414",
+        "fld_mtchpuan_icy1v06": 20,
+        "fld_mtchq3gn_3g73zmy": 2,
+        "fld_mtchqedz_lfeqinm": "20条神仙鱼6×3椭圆填充，左→右，入口+1屏",
+        "fld_mtchr0zj_snzxcga": [
+          "rec_mtcf7alt_6e6b6lb"
+        ],
+        "fld_mtchrk1z_5g10dhy": [
+          "rec_mtcf56nd_77nrtv6"
+        ],
+        "fld_mtchrtm7_nid35zd": [
+          "rec_mtchnw8p_i7y2qi7"
+        ],
+        "fld_hpirpeep_bjy2tfe": 0,
+        "fld_mtchpyvz_5gro3l3": "opt_mtl4vfum_6mvg5n4",
+        "fld_mtmlo8m9_i49bi6i": 0
+      },
+      "notePath": null,
+      "createdAt": "2026-08-28T05:43:11.937Z",
+      "updatedAt": "2026-09-04T06:56:24.428Z"
+    }
+  ],
+  "views": [
+    {
+      "id": "view_mtchojrr_wveuf7z",
+      "name": "表格",
+      "fieldOrder": [
+        "fld_mtchojrr_tnd7snp",
+        "fld_mtchojrr_bocxzcu",
+        "fld_mtchpuan_icy1v06",
+        "fld_mtchpyvz_5gro3l3",
+        "fld_hpirpeep_bjy2tfe",
+        "fld_mtmlo8m9_i49bi6i",
+        "fld_mtchq3gn_3g73zmy",
+        "fld_mtchq8dz_peqkswt",
+        "fld_q93fish_entryint",
+        "fld_mtchqedz_lfeqinm",
+        "fld_mtchr0zj_snzxcga",
+        "fld_mtchrk1z_5g10dhy",
+        "fld_mtchrtm7_nid35zd"
+      ],
+      "hiddenFields": [],
+      "sorts": [
+        {
+          "fieldId": "fld_mtchojrr_bocxzcu",
+          "direction": "asc"
+        }
+      ],
+      "filters": [],
+      "filterConjunction": "and",
+      "colorRules": [],
+      "collapsedDetailGroups": [],
+      "type": "grid",
+      "rowHeight": "default",
+      "rowHeights": {},
+      "frozenFieldCount": 2,
+      "groupFieldId": null,
+      "groupBy": [],
+      "collapsedGroups": [],
+      "wrapText": false,
+      "columnSummaries": {}
+    },
+    {
+      "id": "view_mthzonlz_ssz1l5n",
+      "name": "93",
+      "fieldOrder": [
+        "fld_mtchojrr_tnd7snp",
+        "fld_mtchojrr_bocxzcu",
+        "fld_mtchpuan_icy1v06",
+        "fld_mtchpyvz_5gro3l3",
+        "fld_mtchq3gn_3g73zmy",
+        "fld_mtchq8dz_peqkswt",
+        "fld_q93fish_entryint",
+        "fld_mtchqedz_lfeqinm",
+        "fld_mtchr0zj_snzxcga",
+        "fld_mtchrk1z_5g10dhy",
+        "fld_mtchrtm7_nid35zd",
+        "fld_hpirpeep_bjy2tfe",
+        "fld_mtmlo8m9_i49bi6i"
+      ],
+      "hiddenFields": [],
+      "sorts": [],
+      "filters": [
+        {
+          "fieldId": "fld_mtchojrr_tnd7snp",
+          "op": "contains",
+          "value": "93"
+        },
+        {
+          "fieldId": "fld_q93fish_entryint",
+          "op": "notEmpty",
+          "value": ""
+        },
+        {
+          "fieldId": "fld_mtchrk1z_5g10dhy",
+          "op": "contains",
+          "value": "圆"
+        }
+      ],
+      "filterConjunction": "and",
+      "colorRules": [],
+      "collapsedDetailGroups": [],
+      "type": "grid",
+      "rowHeight": "default",
+      "rowHeights": {},
+      "frozenFieldCount": 1,
+      "groupFieldId": null,
+      "groupBy": [],
+      "collapsedGroups": [],
+      "wrapText": false,
+      "columnSummaries": {}
+    }
+  ],
+  "activeViewId": "view_mtchojrr_wveuf7z",
+  "meta": {
+    "createdAt": "2026-08-28T05:06:30.807Z",
+    "updatedAt": "2026-09-04T08:14:56.244Z",
+    "revision": 170,
+    "writerVersion": 8
+  }
+}

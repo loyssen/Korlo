@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+
+jobs:
+  core:
+    name: Core build + test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Build core
+        run: dotnet build KorloCore/KorloCore.csproj -c Release
+      - name: Test core
+        run: dotnet test Tests/KorloCore.Tests/KorloCore.Tests.csproj -c Release
+
+  unity-package:
+    name: Unity package compile
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: 编译 Unity 包核心副本（不需要 Unity Editor）
+        run: dotnet build Unity/ci~/Korlo.Core.Net/Korlo.Core.Net.csproj -c Release

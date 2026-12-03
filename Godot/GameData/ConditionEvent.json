@@ -1,0 +1,145 @@
+[
+ {
+  "Name": "潮矩形轮廓_20×10_左→右",
+  "Id": 289,
+  "TriggerTime": 0.0,
+  "Loop": false,
+  "LoopInterval": 0.0,
+  "StopOnCondition": false,
+  "EventDelay": -1.0,
+  "TriggerId": "6401",
+  "Count": 1
+ },
+ {
+  "Name": "潮实心圆_r4_左→右",
+  "Id": 290,
+  "TriggerTime": 0.0,
+  "Loop": false,
+  "LoopInterval": 0.0,
+  "StopOnCondition": false,
+  "EventDelay": -1.0,
+  "TriggerId": "6402",
+  "Count": 1
+ },
+ {
+  "Name": "潮4×4填充_左→右",
+  "Id": 291,
+  "TriggerTime": 0.0,
+  "Loop": false,
+  "LoopInterval": 0.0,
+  "StopOnCondition": false,
+  "EventDelay": -1.0,
+  "TriggerId": "6404",
+  "Count": 1
+ },
+ {
+  "Name": "潮直线_10条_左→右",
+  "Id": 292,
+  "TriggerTime": 0.0,
+  "Loop": false,
+  "LoopInterval": 0.0,
+  "StopOnCondition": false,
+  "EventDelay": -1.0,
+  "TriggerId": "6403",
+  "Count": 1
+ },
+ {
+  "Name": "潮4×4填充_左→右_v2",
+  "Id": 293,
+  "TriggerTime": 0.0,
+  "Loop": false,
+  "LoopInterval": 0.0,
+  "StopOnCondition": false,
+  "EventDelay": -1.0,
+  "TriggerId": "6409",
+  "Count": 1
+ },
+ {
+  "Name": "潮矩形环_20×12_左→右",
+  "Id": 294,
+  "TriggerTime": 0.0,
+  "Loop": false,
+  "LoopInterval": 0.0,
+  "StopOnCondition": false,
+  "EventDelay": -1.0,
+  "TriggerId": "6405",
+  "Count": 1
+ },
+ {
+  "Name": "潮矩形环_16×8_左→右",
+  "Id": 295,
+  "TriggerTime": 0.0,
+  "Loop": false,
+  "LoopInterval": 0.0,
+  "StopOnCondition": false,
+  "EventDelay": -1.0,
+  "TriggerId": "6406",
+  "Count": 1
+ },
+ {
+  "Name": "潮矩形环_12×4_左→右",
+  "Id": 296,
+  "TriggerTime": 0.0,
+  "Loop": false,
+  "LoopInterval": 0.0,
+  "StopOnCondition": false,
+  "EventDelay": -1.0,
+  "TriggerId": "6407",
+  "Count": 1
+ },
+ {
+  "Name": "潮椭圆填充_6×3_下→上",
+  "Id": 297,
+  "TriggerTime": 0.0,
+  "Loop": false,
+  "LoopInterval": 0.0,
+  "StopOnCondition": false,
+  "EventDelay": -1.0,
+  "TriggerId": "6414",
+  "Count": 1
+ },
+ {
+  "Name": "潮椭圆环_24×14_下→上",
+  "Id": 298,
+  "TriggerTime": 0.0,
+  "Loop": false,
+  "LoopInterval": 0.0,
+  "StopOnCondition": false,
+  "EventDelay": -1.0,
+  "TriggerId": "6410",
+  "Count": 1
+ },
+ {
+  "Name": "潮椭圆环_20×10_下→上",
+  "Id": 299,
+  "TriggerTime": 0.0,
+  "Loop": false,
+  "LoopInterval": 0.0,
+  "StopOnCondition": false,
+  "EventDelay": -1.0,
+  "TriggerId": "6411",
+  "Count": 1
+ },
+ {
+  "Name": "潮椭圆环_16×6_下→上",
+  "Id": 300,
+  "TriggerTime": 0.0,
+  "Loop": false,
+  "LoopInterval": 0.0,
+  "StopOnCondition": false,
+  "EventDelay": -1.0,
+  "TriggerId": "6412",
+  "Count": 1
+ },
+ {
+  "Name": "小剑鱼 排队·圆2.5圈",
+  "Id": 301,
+  "TriggerTime": 0.0,
+  "Loop": false,
+  "LoopInterval": 0.0,
+  "StopOnCondition": false,
+  "EventDelay": -1.0,
+  "TriggerId": "1402",
+  "Count": 5
+ }
+]

@@ -1,0 +1,45 @@
+[
+ {
+  "__type": "CustomPathConfig",
+  "Name": "直线_左到右_(-30,0)",
+  "Id": "028",
+  "Points": [
+   {
+    "x": -30.0,
+    "y": 0.0
+   },
+   {
+    "x": 30.0,
+    "y": 0.0
+   }
+  ]
+ },
+ {
+  "__type": "RandomPathConfig",
+  "Name": "随机_内3外5_5点",
+  "Id": "041",
+  "BoundInner": {
+   "x": 3.0,
+   "y": 3.0
+  },
+  "BoundOuter": {
+   "x": 5.0,
+   "y": 5.0
+  },
+  "WaypointCount": 5
+ },
+ {
+  "__type": "RandomPathConfig",
+  "Name": "随机_内3外5_7点",
+  "Id": "042",
+  "BoundInner": {
+   "x": 3.0,
+   "y": 3.0
+  },
+  "BoundOuter": {
+   "x": 5.0,
+   "y": 5.0
+  },
+  "WaypointCount": 7
+ }
+]

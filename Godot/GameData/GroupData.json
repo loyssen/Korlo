@@ -1,0 +1,194 @@
+[
+ {
+  "__type": "FormationGroupData",
+  "Name": "龙宫鱼潮_矩形轮廓_20×10_左→右",
+  "Id": "6401",
+  "Count": 56,
+  "KillMode": "Individual",
+  "Speed": 2.0,
+  "Description": "56条小剑鱼20×10矩形轮廓，左→右，入口+1屏",
+  "PathIds": [
+   "028"
+  ],
+  "FishId": "1001",
+  "Hp": 0,
+  "Volume": 0,
+  "FormationId": "020"
+ },
+ {
+  "__type": "FormationGroupData",
+  "Name": "龙宫鱼潮_实心圆_r4_左→右",
+  "Id": "6402",
+  "Count": 20,
+  "KillMode": "Individual",
+  "Speed": 2.0,
+  "Description": "20条刺豚r=6实心圆，左→右，入口+1屏",
+  "PathIds": [
+   "028"
+  ],
+  "FishId": "1010",
+  "Hp": 0,
+  "Volume": 0,
+  "FormationId": "003"
+ },
+ {
+  "__type": "FormationGroupData",
+  "Name": "直线_10条",
+  "Id": "6403",
+  "Count": 10,
+  "KillMode": "Individual",
+  "Speed": 2.0,
+  "Description": "10条蝴蝶鱼横排，左→右，入口+1屏",
+  "PathIds": [
+   "028"
+  ],
+  "FishId": "1003",
+  "Hp": 0,
+  "Volume": 0,
+  "FormationId": "011"
+ },
+ {
+  "__type": "FormationGroupData",
+  "Name": "龙宫鱼潮_4×4填充_左→右",
+  "Id": "6404",
+  "Count": 16,
+  "KillMode": "Individual",
+  "Speed": 2.0,
+  "Description": "16条神仙鱼4×4矩形填充，左→右，入口+1屏",
+  "PathIds": [
+   "028"
+  ],
+  "FishId": "1006",
+  "Hp": 0,
+  "Volume": 0,
+  "FormationId": "015"
+ },
+ {
+  "__type": "FormationGroupData",
+  "Name": "龙宫鱼潮_矩形环_20×12_左→右",
+  "Id": "6405",
+  "Count": 60,
+  "KillMode": "Individual",
+  "Speed": 2.0,
+  "Description": "60条小剑鱼20×12矩形环第1层，左→右，入口+半屏",
+  "PathIds": [
+   "028"
+  ],
+  "FishId": "1001",
+  "Hp": 0,
+  "Volume": 0,
+  "FormationId": "021"
+ },
+ {
+  "__type": "FormationGroupData",
+  "Name": "龙宫鱼潮_矩形环_16×8_左→右",
+  "Id": "6406",
+  "Count": 44,
+  "KillMode": "Individual",
+  "Speed": 2.0,
+  "Description": "44条小剑鱼16×8矩形环第2层，左→右，入口+半屏",
+  "PathIds": [
+   "028"
+  ],
+  "FishId": "1001",
+  "Hp": 0,
+  "Volume": 0,
+  "FormationId": "019"
+ },
+ {
+  "__type": "FormationGroupData",
+  "Name": "龙宫鱼潮_矩形环_12×4_左→右",
+  "Id": "6407",
+  "Count": 28,
+  "KillMode": "Individual",
+  "Speed": 2.0,
+  "Description": "28条小剑鱼12×4矩形环第3层，左→右，入口+半屏",
+  "PathIds": [
+   "028"
+  ],
+  "FishId": "1001",
+  "Hp": 0,
+  "Volume": 0,
+  "FormationId": "018"
+ },
+ {
+  "__type": "FormationGroupData",
+  "Name": "龙宫鱼潮_4×4填充_左→右_v2",
+  "Id": "6409",
+  "Count": 16,
+  "KillMode": "Individual",
+  "Speed": 2.0,
+  "Description": "16条神仙鱼8×2矩形填充中心，左→右，入口+半屏",
+  "PathIds": [
+   "028"
+  ],
+  "FishId": "1006",
+  "Hp": 0,
+  "Volume": 0,
+  "FormationId": "017"
+ },
+ {
+  "__type": "FormationGroupData",
+  "Name": "龙宫鱼潮_椭圆环_24×14_下→上",
+  "Id": "6410",
+  "Count": 62,
+  "KillMode": "Individual",
+  "Speed": 2.0,
+  "Description": "62条蝴蝶鱼24×14椭圆环第1层，左→右，入口+1屏",
+  "PathIds": [
+   "028"
+  ],
+  "FishId": "1003",
+  "Hp": 0,
+  "Volume": 0,
+  "FormationId": "010"
+ },
+ {
+  "__type": "FormationGroupData",
+  "Name": "龙宫鱼潮_椭圆环_20×10_下→上",
+  "Id": "6411",
+  "Count": 50,
+  "KillMode": "Individual",
+  "Speed": 2.0,
+  "Description": "50条蝴蝶鱼20×10椭圆环第2层，左→右，入口+1屏",
+  "PathIds": [
+   "028"
+  ],
+  "FishId": "1003",
+  "Hp": 0,
+  "Volume": 0,
+  "FormationId": "009"
+ },
+ {
+  "__type": "FormationGroupData",
+  "Name": "龙宫鱼潮_椭圆环_16×6_下→上",
+  "Id": "6412",
+  "Count": 37,
+  "KillMode": "Individual",
+  "Speed": 2.0,
+  "Description": "37条蝴蝶鱼16×6椭圆环第3层，左→右，入口+1屏",
+  "PathIds": [
+   "028"
+  ],
+  "FishId": "1003",
+  "Hp": 0,
+  "Volume": 0,
+  "FormationId": "008"
+ },
+ {
+  "__type": "FormationGroupData",
+  "Name": "龙宫鱼潮_椭圆填充_6×3_下→上",
+  "Id": "6414",
+  "Count": 20,
+  "KillMode": "Individual",
+  "Speed": 2.0,
+  "Description": "20条神仙鱼6×3椭圆填充，左→右，入口+1屏",
+  "PathIds": [
+   "028"
+  ],
+  "FishId": "1006",
+  "Hp": 0,
+  "Volume": 0,
+  "FormationId": "006"
+ }
+]

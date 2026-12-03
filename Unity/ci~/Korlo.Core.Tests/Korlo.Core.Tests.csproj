@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RollForward>Major</RollForward>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <!-- 与核心的 InternalsVisibleTo("KorloCore.Tests") 对齐 -->
+    <AssemblyName>KorloCore.Tests</AssemblyName>
+    <!-- 测试源码只有一份：主仓库 Tests/KorloCore.Tests；本工程只换编译目标（Unity 档位的 Core 副本） -->
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../../Tests/KorloCore.Tests/**/*.cs"
+             Exclude="../../../Tests/KorloCore.Tests/obj/**;../../../Tests/KorloCore.Tests/bin/**" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.2" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../ci~/Korlo.Core.Net/Korlo.Core.Net.csproj" />
+  </ItemGroup>
+</Project>

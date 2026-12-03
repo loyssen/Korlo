@@ -1,0 +1,32 @@
+# Unity 生成物
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]serSettings/
+[Mm]emoryCaptures/
+sysinfo.txt
+*.apk
+*.aab
+*.unitypackage
+crashlytics-build.properties
+
+# IDE / 生成的项目文件（保留 ci/ 下的门禁工程）
+.vs/
+.idea/
+.vscode/
+*.sln
+*.csproj
+!ci/**/*.csproj
+*.user
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+
+# .NET 编译输出
+ci/**/bin/
+ci/**/obj/
