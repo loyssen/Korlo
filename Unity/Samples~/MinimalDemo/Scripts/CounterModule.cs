@@ -1,5 +1,5 @@
 using Korlo.Core;
-using Korlo.Unity;
+using Korlo.UnityGame;
 
 namespace Korlo.Samples.MinimalDemo
 {

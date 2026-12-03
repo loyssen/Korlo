@@ -1,14 +1,14 @@
 # Godot 适配概念 → Unity 对应物
 
-本文件说明 Unity 适配层（`Runtime/Unity/`，命名空间 `Korlo.Unity`）如何承载 Godot 适配层
-（`KorloGodot/`，命名空间 `Korlo.Gdt`）的职责，以及哪些部分刻意不同、哪些还没做。
+本文件说明 Unity 适配层（`Runtime/Unity/`，命名空间 `Korlo.UnityGame`）如何承载 Godot 适配层
+（`KorloGodot/`，命名空间 `Korlo.GodotGame`）的职责，以及哪些部分刻意不同、哪些还没做。
 
-依赖方向不变：**Game（业务层） → 适配层（Korlo.Unity） → Korlo.Core**。
+依赖方向不变：**Game（业务层） → 适配层（Korlo.UnityGame） → Korlo.Core**。
 `Runtime/Core/**` 的公共 API 与行为未做任何修改。
 
 ## 1. 总览映射
 
-| Godot（KorloGodot） | Unity（Korlo.Unity） | 状态 | 说明 |
+| Godot（KorloGodot） | Unity（Korlo.UnityGame） | 状态 | 说明 |
 |---------------------|----------------------|------|------|
 | `ArchitectureViewNode`（场景根节点，`_Ready` 装配） | `ArchitectureBootstrap`（MonoBehaviour，`Awake` 装配） | 已实现 | 都持有 `Architecture` 实例并挂 `Architecture.Interface` |
 | `Node`（场景树里的对象） | `GameObject` + 组件 | 概念对应 | Unity 用「组件」而不是「节点继承」，所以一条脚本一个组件 |
@@ -21,7 +21,7 @@
 | `NativeLoader.EnsureLoaded()`（Godot 启动即加载） | `NativeLoader`（**显式选择加载**） | 已实现（语义有意改变） | 见 §4 |
 | `UnRegisterWhenNodeExitTree(Node)` | `UnRegisterWhenDestroyed(Component \| GameObject)` | 已实现 | Unity 没有「即将销毁」事件，用一个内部 `DestroyNotifier` 组件挂到同一个 GameObject 上 |
 | `KorloLog` → `GD.Print / PushWarning / PushError` | `UnityLog.TakeOver()` → `Debug.Log / LogWarning / LogError` | 已实现 | 由装配入口调用，可 `Release()` 还原 |
-| `[GlobalClass]` + 场景脚本桩类（主程序集限制） | 普通 MonoBehaviour + `Korlo.Unity.asmdef` | 已实现 | Unity 没有「脚本必须在主程序集」的限制，无需桩类 |
+| `[GlobalClass]` + 场景脚本桩类（主程序集限制） | 普通 MonoBehaviour + `Korlo.UnityGame.asmdef` | 已实现 | Unity 没有「脚本必须在主程序集」的限制，无需桩类 |
 | `[Export]` / `[ExportGroup]` | `[SerializeField]` / `[Tooltip]` | 已实现 | 只暴露可序列化类型 |
 | `Type[] UtilityTypes`（`[Export]` 不支持 → 代码声明） | 同：`protected virtual Type[] UtilityTypes` | 已实现 | Inspector 里看不到；编辑器校验会用反射读出来做提示 |
 | 信号（Signal）↔ 架构事件的关口翻译 | C# `event` / `UnityEvent`（`Button.onClick` 等）↔ Command/Event | 已实现（模式） | 示例 `CounterView` 演示：`onClick` → `SendCommand` |
@@ -76,7 +76,7 @@ Godot 侧靠 `_Ready` 递归扫描场景树收集模块与系统，顺序 = 场�
 
 - 核心 `NativeAlgorithms` 只认句柄，未注入时调用抛清晰异常（既定语义，适配层不做托管兜底实现）；
 - `NativeInterop.Load(path)` / `GetExport(handle, symbol)` 是 `Korlo.Core` 的 internal 类型，
-  经 `InternalsVisibleTo("Korlo.Unity")` 对适配层可见——适配层是唯一认识「库放哪」的地方；
+  经 `InternalsVisibleTo("Korlo.UnityGame")` 对适配层可见——适配层是唯一认识「库放哪」的地方；
 - `NativeLoader.TryLoad(path?)`：失败告警返回 false（启动不阻断）；`Load(path)`：失败直接抛
   （算法是必需能力时用这个，缺能力就该在装配期炸）；
 - `ArchitectureBootstrap` 的 Inspector 开关 `_loadNativeAlgorithms` **默认关闭**：
@@ -92,7 +92,7 @@ Godot 侧靠 `_Ready` 递归扫描场景树收集模块与系统，顺序 = 场�
 - 适配层 `Runtime/Unity/**` 与 `Editor/**` 用 Roslyn（`netstandard2.1` + `LangVersion 9`，
   分别按 Unity 的编译档位：Nullable 开/关两种配置）对 **Unity 6000.3.29f1（Unity 6.3）自带的
   `UnityEngine*.dll` / `UnityEditor*.dll`** 编译通过（0 错误）；
-  `InternalsVisibleTo("Korlo.Unity")` 的 internal 访问（`NativeInterop`）在上述编译中确认可用。
+  `InternalsVisibleTo("Korlo.UnityGame")` 的 internal 访问（`NativeInterop`）在上述编译中确认可用。
 - `Samples~/MinimalDemo/Scripts/**` 同样编译通过（`UnityEngine.UI` 用临时 stub 顶替）。
   stub 不是交付物，只为在没有 UGUI 程序集的环境里做语法/API 校验。
 - 本机 Unity 自带模板包 `com.unity.template.3d-8.1.3.tgz` 的实际目录结构（用于 `ProjectTemplate~/README.md` 的 Hub 模板说明）。

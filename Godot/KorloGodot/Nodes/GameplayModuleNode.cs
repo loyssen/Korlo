@@ -1,7 +1,7 @@
 using Godot;
 using Korlo.Core;
 
-namespace Korlo.Gdt;
+namespace Korlo.GodotGame;
 
 /// <summary>
 /// 玩法模块节点形态（对应 Core 的 <see cref="GameplayModuleBase"/>）。

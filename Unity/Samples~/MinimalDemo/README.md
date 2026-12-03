@@ -20,7 +20,7 @@
 - Unity 2022.3 LTS。
 - 项目 `Packages/manifest.json` 里有本包（见仓库 `ProjectTemplate~/` 的模板，或直接 `file:` 指向本仓库）。
 - 示例脚本来自 Package Manager 的 **Korlo → Samples → Import**（落到 `Assets/Samples/...`），
-  或手动把 `Samples~/MinimalDemo/` 拷进 `Assets/`。示例自带 asmdef（引用 `Korlo.Core`、`Korlo.Unity`、`UnityEngine.UI`），
+  或手动把 `Samples~/MinimalDemo/` 拷进 `Assets/`。示例自带 asmdef（引用 `Korlo.Core`、`Korlo.UnityGame`、`UnityEngine.UI`），
   手动拷贝时不要把 asmdef 弄丢，否则脚本会掉进 `Assembly-CSharp` 而引用不到包的程序集。
 
 ## 第 1 步：生成装配骨架

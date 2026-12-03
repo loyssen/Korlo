@@ -1,6 +1,6 @@
 using Korlo.Core;
 
-namespace Korlo.Gdt;
+namespace Korlo.GodotGame;
 
 /// <summary>绑定 ActorData 派生数据的实体形态；配置固定，实例就地复原。</summary>
 public partial class PawnNode<T> : PawnNode where T : ActorData

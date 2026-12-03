@@ -1,7 +1,7 @@
 using Godot;
 using Korlo.Core;
 
-namespace Korlo.Gdt;
+namespace Korlo.GodotGame;
 
 /// <summary>
 /// 带玩法主体的流程线节点（对应 Unity 版 FlowLine&lt;TState, TActor&gt;；主动玩法的核心形态）：

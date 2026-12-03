@@ -1,7 +1,7 @@
 using Godot;
 using Korlo.Core;
 
-namespace Korlo.Gdt;
+namespace Korlo.GodotGame;
 
 /// <summary>
 /// 模块层节点基类。挂在 ArchitectureViewNode（场景根 GameManager）子树下，

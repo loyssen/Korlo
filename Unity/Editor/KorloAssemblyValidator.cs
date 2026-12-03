@@ -1,14 +1,14 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
-using Module = Korlo.Unity.Module;
+using Module = Korlo.UnityGame.Module;
 using Korlo.Core;
-using Korlo.Unity;
+using Korlo.UnityGame;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace Korlo.Unity.Editor
+namespace Korlo.UnityGame.Editor
 {
     /// <summary>
     /// 场景装配校验器：编辑器期把「运行期才会炸」的装配问题提前说出来。

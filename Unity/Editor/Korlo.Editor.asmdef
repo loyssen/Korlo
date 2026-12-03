@@ -1,7 +1,7 @@
 {
-  "name": "Korlo.Editor",
-  "rootNamespace": "Korlo.Editor",
-  "references": [ "Korlo.Core", "Korlo.Unity" ],
+  "name": "Korlo.UnityGame.Editor",
+  "rootNamespace": "Korlo.UnityGame.Editor",
+  "references": [ "Korlo.Core", "Korlo.UnityGame" ],
   "includePlatforms": [ "Editor" ],
   "excludePlatforms": [],
   "allowUnsafeCode": false,

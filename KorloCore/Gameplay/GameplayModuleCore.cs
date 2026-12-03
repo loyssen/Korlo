@@ -3,7 +3,7 @@ namespace Korlo.Core;
 /// <summary>
 /// 玩法模块逻辑核——玩法系统宿主与模板/实例数据底座的全部编排逻辑，与宿主形态无关。
 /// 两种宿主共用：纯 C# 的 <see cref="GameplayModuleBase"/>（经 ModuleBase）与引擎适配层的
-/// 节点形态（如 Korlo.Gdt 的 GameplayModuleNode）。宿主负责收集子系统并在"子级系统注册前"
+/// 节点形态（如 Korlo.GodotGame 的 GameplayModuleNode）。宿主负责收集子系统并在"子级系统注册前"
 /// 的编排点调用 <see cref="Initialize"/>（时序语义见框架设计文档 §9.1 的陷阱消解）。
 /// 详细语义见 <see cref="GameplayModuleBase"/> 的类注释（逻辑在此核内实现）。
 /// </summary>

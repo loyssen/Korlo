@@ -1,6 +1,6 @@
 using Godot;
 using Korlo.Core;
-using Korlo.Gdt;
+using Korlo.GodotGame;
 
 namespace Korlo.Demo;
 

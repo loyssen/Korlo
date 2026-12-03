@@ -113,7 +113,7 @@ python Godot/Scripts/gate.py --godot "C:/Tools/Godot/Godot_v4.6.3-stable_mono_wi
 > 「随时改框架」只能走 `file:` 或嵌入式；两者切换就是改 manifest 里的一行。
 
 导入后检查：Package Manager 里能看到 `Korlo`（来源 Local 或 Git），
-Console 没有 `cannot be found`，项目里出现 `Korlo.Core` / `Korlo.Unity` 两个程序集。
+Console 没有 `cannot be found`，项目里出现 `Korlo.Core` / `Korlo.UnityGame` 两个程序集。
 最低 Unity 2022.3；实际在 **Unity 6000.3.29f1** 上使用。
 
 ### Godot

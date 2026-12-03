@@ -2,7 +2,7 @@ using System;
 using Korlo.Core;
 using UnityEngine;
 
-namespace Korlo.Unity
+namespace Korlo.UnityGame
 {
     /// <summary>
     /// 设备模块组件（对应核心 <see cref="DeviceModuleBase"/>，即 KFramework 的 DeviceModule）。

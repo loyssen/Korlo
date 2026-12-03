@@ -2,7 +2,7 @@ using System;
 using Korlo.Core;
 using UnityEngine;
 
-namespace Korlo.Unity
+namespace Korlo.UnityGame
 {
     /// <summary>
     /// 池化玩法实体的 Unity 形态（对应核心 <see cref="IPawn"/>）。

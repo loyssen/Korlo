@@ -1,7 +1,7 @@
 using Godot;
 using Korlo.Core;
 
-namespace Korlo.Gdt;
+namespace Korlo.GodotGame;
 
 /// <summary>
 /// 流程状态节点（对应 Unity 版 Flow）：挂在流程线子树下，代表流程的一个阶段。

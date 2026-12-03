@@ -3,7 +3,7 @@ using System.IO;
 using Korlo.Core;
 using UnityEngine;
 
-namespace Korlo.Unity
+namespace Korlo.UnityGame
 {
     /// <summary>
     /// 调试模块组件（对标 KFramework 的 DebugModule）：通道开关 + 文件日志 + 控制台镜像。

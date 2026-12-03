@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Korlo.Core;
 using UnityEngine;
 
-namespace Korlo.Unity
+namespace Korlo.UnityGame
 {
     /// <summary>
     /// 视觉模块组件（对应核心 <see cref="ViewModuleBase"/>，即 KFramework 的 ViewModule）。

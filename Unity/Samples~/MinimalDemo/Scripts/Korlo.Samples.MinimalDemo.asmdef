@@ -3,7 +3,7 @@
   "rootNamespace": "Korlo.Samples.MinimalDemo",
   "references": [
     "Korlo.Core",
-    "Korlo.Unity",
+    "Korlo.UnityGame",
     "UnityEngine.UI"
   ],
   "includePlatforms": [],

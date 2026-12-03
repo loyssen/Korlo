@@ -5,12 +5,12 @@ using System.Runtime.InteropServices;
 using Korlo.Core;
 using UnityEngine;
 
-namespace Korlo.Unity
+namespace Korlo.UnityGame
 {
     /// <summary>
     /// Rust 算法库（<see cref="NativeAlgorithms"/>）的装载器：适配层唯一认识「库放在哪」的地方。
     /// 核心只认句柄（<see cref="NativeInterop.Load"/> / <see cref="NativeInterop.GetExport"/> 是 internal，
-    /// 经 <c>InternalsVisibleTo("Korlo.Unity")</c> 对适配层可见），路径与加载策略属于引擎知识。
+    /// 经 <c>InternalsVisibleTo("Korlo.UnityGame")</c> 对适配层可见），路径与加载策略属于引擎知识。
     /// <para>
     /// 设计取向是「显式选择」：是否加载由游戏侧决定（<see cref="ArchitectureBootstrap"/> 的 Inspector 开关，
     /// 或直接调用 <see cref="TryLoad"/> / <see cref="Load"/>）。未加载时调用

@@ -1,5 +1,5 @@
 using Godot;
-using Korlo.Gdt;
+using Korlo.GodotGame;
 
 namespace Korlo.Demo;
 

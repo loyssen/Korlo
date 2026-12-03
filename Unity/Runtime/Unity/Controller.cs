@@ -2,7 +2,7 @@ using System;
 using Korlo.Core;
 using UnityEngine;
 
-namespace Korlo.Unity
+namespace Korlo.UnityGame
 {
     /// <summary>
     /// 表现层组件基类（对应核心的 <see cref="IController"/>，也对应 Godot 适配层的 Controller）。

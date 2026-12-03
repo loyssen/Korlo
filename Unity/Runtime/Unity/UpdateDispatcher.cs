@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Korlo.Core;
 using UnityEngine;
 
-namespace Korlo.Unity
+namespace Korlo.UnityGame
 {
     /// <summary>
     /// 固定步长更新契约（Unity FixedUpdate 的适配层对应物）。

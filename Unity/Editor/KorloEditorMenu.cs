@@ -1,12 +1,12 @@
 using System;
-using Korlo.Unity;
+using Korlo.UnityGame;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using Object = UnityEngine.Object;
 
-namespace Korlo.Unity.Editor
+namespace Korlo.UnityGame.Editor
 {
     /// <summary>
     /// Korlo 编辑器菜单：场景装配校验 + 最小装配骨架生成。

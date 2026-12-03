@@ -3,7 +3,7 @@
   "rootNamespace": "Korlo.Tests.PlayMode",
   "references": [
     "Korlo.Core",
-    "Korlo.Unity",
+    "Korlo.UnityGame",
     "UnityEngine.TestRunner",
     "UnityEditor.TestRunner"
   ],

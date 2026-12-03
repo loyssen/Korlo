@@ -1,7 +1,7 @@
 using System.Runtime.InteropServices;
 using Godot;
 
-namespace Korlo.Gdt;
+namespace Korlo.GodotGame;
 
 /// <summary>
 /// Rust 算法库装载器：适配层启动时显式预加载（res:// 路径解析属于引擎知识，归适配层；

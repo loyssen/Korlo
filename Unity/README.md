@@ -20,7 +20,7 @@ Korlo 仓库的 **Unity 适配目录**：一个 Unity Package Manager（UPM）�
 | `Documentation~/` | 文档：Godot→Unity 概念映射、UPM 使用说明 |
 | `ci/` | Unity 之外的门禁工程：按 Unity 的编译档位（C# 9 + netstandard2.1 + 无隐式 using）编译核心并跑上游单元测试 |
 
-依赖方向：**Game → `Korlo.Unity` → `Korlo.Core`**；下层不得获取上层；状态变更走 Command，状态通知走 Event / BindableProperty。
+依赖方向：**Game → `Korlo.UnityGame` → `Korlo.Core`**；下层不得获取上层；状态变更走 Command，状态通知走 Event / BindableProperty。
 
 ## 在 Unity 里安装
 

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Korlo.Core;
 using UnityEngine;
 
-namespace Korlo.Unity
+namespace Korlo.UnityGame
 {
     /// <summary>
     /// 架构事件注销句柄的 GameObject 生命周期扩展。

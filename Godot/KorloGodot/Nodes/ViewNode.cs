@@ -1,7 +1,7 @@
 using Godot;
 using Korlo.Core;
 
-namespace Korlo.Gdt;
+namespace Korlo.GodotGame;
 
 /// <summary>
 /// 视图节点基类（对应 Unity 版 ViewBase）：挂在视觉模块区域（Global/P1~PN）下，

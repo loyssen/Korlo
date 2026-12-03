@@ -2,7 +2,7 @@ using System;
 using Korlo.Core;
 using UnityEngine;
 
-namespace Korlo.Unity
+namespace Korlo.UnityGame
 {
     /// <summary>
     /// 核心日志出口到 Unity 控制台的桥接（组合根职责，对应 Godot 侧把 KorloLog 接管为 GD.Print）。

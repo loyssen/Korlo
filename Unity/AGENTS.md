@@ -20,7 +20,7 @@ Godot 内容一律不进入本仓库。
 | `ci/` | Unity 之外的门禁：按 Unity 档位编译核心 + 跑上游 xUnit 测试 | 保持零外部依赖 |
 | `Samples~/`、`ProjectTemplate~/`、`Documentation~/` | 示例、模板、文档 | 以 `~` 结尾的目录 Unity 不导入 |
 
-依赖方向：`Game → Korlo.Unity → Korlo.Core`。**下层不得获取上层**；
+依赖方向：`Game → Korlo.UnityGame → Korlo.Core`。**下层不得获取上层**；
 状态变更走 Command，通知走 Event / BindableProperty（详见上游设计文档）。
 
 ## 编译档位（硬约束）

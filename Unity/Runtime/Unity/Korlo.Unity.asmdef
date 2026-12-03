@@ -1,6 +1,6 @@
 {
-  "name": "Korlo.Unity",
-  "rootNamespace": "Korlo.Unity",
+  "name": "Korlo.UnityGame",
+  "rootNamespace": "Korlo.UnityGame",
   "references": [ "Korlo.Core" ],
   "includePlatforms": [],
   "excludePlatforms": [],

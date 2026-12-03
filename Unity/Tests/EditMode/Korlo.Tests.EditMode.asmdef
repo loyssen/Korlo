@@ -1,7 +1,7 @@
 {
   "name": "Korlo.Tests.EditMode",
   "rootNamespace": "Korlo.Tests.EditMode",
-  "references": [ "Korlo.Core", "Korlo.Unity", "UnityEngine.TestRunner", "UnityEditor.TestRunner" ],
+  "references": [ "Korlo.Core", "Korlo.UnityGame", "UnityEngine.TestRunner", "UnityEditor.TestRunner" ],
   "includePlatforms": [ "Editor" ],
   "excludePlatforms": [],
   "allowUnsafeCode": false,

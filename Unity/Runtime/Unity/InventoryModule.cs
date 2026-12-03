@@ -1,7 +1,7 @@
 using Korlo.Core;
 using UnityEngine;
 
-namespace Korlo.Unity
+namespace Korlo.UnityGame
 {
     /// <summary>
     /// 背包模块组件（对标 KFramework 的 InventoryModule）：

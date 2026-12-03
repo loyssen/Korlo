@@ -2,7 +2,7 @@ using System;
 using Korlo.Core;
 using UnityEngine;
 
-namespace Korlo.Unity
+namespace Korlo.UnityGame
 {
     /// <summary>
     /// 玩法模块组件（对应核心 <see cref="GameplayModuleBase"/>，即 KFramework 的 Gameplay）。

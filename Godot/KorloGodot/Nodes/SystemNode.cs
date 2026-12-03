@@ -1,7 +1,7 @@
 using Godot;
 using Korlo.Core;
 
-namespace Korlo.Gdt;
+namespace Korlo.GodotGame;
 
 /// <summary>
 /// 系统层节点基类。挂在 ModuleNode 子树下，由模块初始化时按场景树顺序收集注册进架构。
