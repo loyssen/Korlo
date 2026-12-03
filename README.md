@@ -2,8 +2,8 @@
 
 > 当前版本：v0.6-native-and-diagrams
 
-游戏开发框架体系：**C# 框架 + Obsidian 文档/数据体系（多维表格）+ Godot（C# 脚本）引擎**，
-配套项目管理与开发规范，供开发者与 AI 协作开发游戏。
+多引擎游戏开发框架：**一份纯 C# 核心 + 每引擎一个适配 + Obsidian 文档/数据体系（多维表格）**，
+配套项目管理与开发规范，供开发者与 AI 协作开发游戏。当前适配 Godot（4.6 mono）与 Unity。
 
 ## 目录结构
 
@@ -12,13 +12,26 @@
 | `Framework/KorloCore` | 框架核心——纯 C#、无引擎依赖、可单元测试（分层架构 / 模块系统 / 事件 / 数据） |
 | `Framework/KorloGodot` | 引擎框架层——Godot 适配（Node 基类 / 场景桥接 / 生命周期） |
 | `Framework/KorloUnity` | 引擎框架层——Unity 适配（UPM 包 `com.loyssen.korlo`：Module/System 组件、装配入口、编辑器校验） |
-| `Game` | 游戏层——业务脚本与场景 |
-| `Tests` | 单元测试（KorloCore 优先） |
-| `Assets` | 资产：`Art` 美术 / `Audio` 音频 / `Story` 剧情资产（各线制作规范与设计文档在 `Doc` 库） |
+| `project.godot` + `Game` / `Assets` / `GameData` / `Scripts` | **Godot 引擎工程**（仓库根即 Godot 项目根，见下方约束） |
+| `Games/<引擎>` | 以后**不占用仓库根**的引擎工程（如 Unity 游戏）放这里，各自独立 |
+| `Tests` | 单元测试（KorloCore 优先，跨引擎共用） |
 | `Doc` | Obsidian 库：GamePlan 策划需求 / GameDD 详细设计 / GameDM 开发管理 / GameData 多维表格数据 |
 | `Native` | Rust 玩法算法层（Gameplay 模块系统算法，引擎无关） |
 
-依赖方向：`Game → 引擎适配层（KorloGodot / KorloUnity）→ KorloCore`；`KorloCore` 禁止引用任何引擎类型。
+依赖方向：`Game → 对应适配层（KorloGodot / KorloUnity）→ KorloCore`；
+`KorloCore` 禁止引用任何引擎类型；引擎适配之间互不引用。
+
+**分区规则**：`Framework/` 只放框架；`Doc/`、`Native/`、`Tests/` 是跨引擎共享层。
+
+### 为什么 Godot 工程在仓库根
+
+Godot 的 .NET 构建靠「向上查找 `project.godot`」定位项目根，把 C# 程序集统一输出到
+`<项目根>/.godot/mono/temp/bin`。因此 `Framework/KorloGodot`（Godot 适配层）**必须与
+`project.godot` 同树**——把 Godot 工程整体下移到 `Games/` 会让它脱离项目根、程序集落到自己的
+`.godot` 里，运行期所有 C# 脚本都报「associated class could not be found」。实测验证过这条约束。
+
+所以：Godot 工程占根；Unity 以 UPM 包形式在 `Framework/KorloUnity`，靠包内 `.gdignore`
+让 Godot 跳过扫描（UPM 侧忽略 `ci~`/`Samples~`）；将来 Unity 游戏工程没有这个约束，可以放 `Games/Unity`。
 
 **一个仓库，多种引擎适配**：核心只有一份，每个引擎一个适配工程（`Framework/<引擎>`），
 新增引擎照此结构添加（C# 引擎直接复用 `KorloCore`，非 C# 引擎自行封装）。
@@ -36,7 +49,7 @@
 ```bash
 dotnet build Korlo.sln        # 构建全部 C# 工程
 dotnet test                   # 跑单元测试
-python Scripts/gate.py             # 文档/工具测试 + 导出 + 构建/单测 + Demo/初始化契约探针
+python Scripts/gate.py        # 文档/工具测试 + 导出 + 构建/单测 + Demo/初始化契约探针
 godot-mono --headless --path . --quit-after 95   # 无头跑 Demo 场景
 ```
 

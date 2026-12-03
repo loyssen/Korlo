@@ -19,9 +19,10 @@ Korlo（柯络）：游戏开发框架体系 = **C# 框架**（KorloCore 纯核�
 |------|------|------|
 | `Framework/KorloCore` | 框架核心（纯 C#：架构中枢/分层/事件/Gameplay 数据域/Kit） | **禁止引用任何引擎类型**；公开类型须有单元测试 |
 | `Framework/KorloGodot` | Godot 引擎适配层（节点形态/更新分发） | 只做引擎适配；通用机制下沉 Core，具体玩法归 Game |
-| `Framework/KorloUnity` | Unity 引擎适配层（UPM 包 `com.loyssen.korlo`） | 同上；`Runtime/Core` 由 `scripts/port-core.py` 从 KorloCore 生成，**不手改** |
+| `Framework/KorloUnity` | Unity 引擎适配层（UPM 包 `com.loyssen.korlo`） | 同上；`Runtime/Core` 由 `scripts/port-core.py` 从 KorloCore 生成，**不手改**；包内 `.gdignore` 让 Godot 跳过扫描 |
+| `project.godot` / `Game` / `Assets` / `GameData` / `Scripts` | **Godot 引擎工程**（仓库根即 Godot 项目根） | Godot 的 C# 程序集必须与 `project.godot` 同树（`KorloGodot` 因此不能外移）；`res://` 相对仓库根 |
 | `Framework/框架设计文档.md` | 框架宪法 | 行为变更须同步（§8.2 多工程装配 / §九 引擎边界约定尤须遵守） |
-| `Game` | 游戏层（节点/数据/场景） | 场景引用的脚本必须位于主程序集（桩类形态，§8.2-3） |
+| `Game` | Godot 游戏层（节点/数据/场景） | 场景引用的脚本必须位于主程序集（桩类形态，§8.2-3） |
 | `Game/Data/{Actor,Core,Data,Enum,Event}` | 数据管线生成类 | **勿手改**（data_converter 生成） |
 | `GameData` | 管线 json 产物（res:// 运行时加载位） | **勿手改**，随 commit 提交 |
 | `Doc` | Obsidian 文档库（.gdignore 对引擎隐藏） | 各目录自持 AGENTS 规范 |
