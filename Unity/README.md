@@ -78,7 +78,16 @@ python3 scripts/port-core.py to-upstream Runtime/Core  ../KorloCore
 Unity 内引用本包（本地开发）：
 
 ```json
-{ "com.loyssen.korlo": "file:../relative/path/to/korlo/Unity" }
+{ "com.loyssen.korlo": "file:../../../Korlo/Unity" }
+```
+
+> **`file:` 相对路径的基准是 `Packages/` 目录，不是项目根。**
+> 写少一级会解析到项目根外面，Package Manager 报 `The file [.../package.json] cannot be found`。
+
+远程安装：
+
+```json
+{ "com.loyssen.korlo": "https://github.com/loyssen/Korlo.git?path=/Unity" }
 ```
 
 只做机械改写（文件作用域 ↔ 块级 namespace、显式 using 补齐）；遇到

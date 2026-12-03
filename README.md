@@ -69,6 +69,52 @@ python Godot/Scripts/gate.py --godot "C:/Tools/Godot/Godot_v4.6.3-stable_mono_wi
 
 当前 Demo 的 `NativeLoader` 仍固定加载 Linux `.so`，因此 Windows 完整冒烟还需要另行适配原生库产物与装载路径；Python 入口跨平台不表示整个 Demo 已完成 Windows 适配。
 
+## 导入到你的项目
+
+### Unity（UPM 包）
+
+包根是 `Unity/`，包名 `com.loyssen.korlo`。三种接法：
+
+```jsonc
+// 1) 远程（需仓库访问权限；首次拉取要装 git）
+"com.loyssen.korlo": "https://github.com/loyssen/Korlo.git?path=/Unity"
+
+// 2) 本地（开发期推荐，改完即时生效）
+"com.loyssen.korlo": "file:../../../Korlo/Unity"
+```
+
+> **`file:` 的相对路径从 `Packages/` 目录算，不是项目根。**
+> 例：项目在 `~/Projects/Unity/azure-defense` → `Packages` 在它下面，
+> 到 `~/Projects/Korlo/Unity` 是 `../../../Korlo/Unity`（少写一级就会解析到 `~/Projects/Unity/Godot/...` 然后报找不到）。
+
+3) 嵌入式：把 `Unity/` 复制成 `Packages/com.loyssen.korlo/`（离线可用、可改源码，升级要手动同步）。
+
+导入后检查：Package Manager 里能看到 `Korlo`（来源 Local 或 Git），
+Console 没有 `cannot be found`，项目里出现 `Korlo.Core` / `Korlo.Unity` 两个程序集。
+最低 Unity 2022.3；实际在 **Unity 6000.3.29f1** 上使用。
+
+### Godot
+
+`Godot/` 本身就是完整工程，直接打开即可：
+
+```bash
+godot-mono --path ~/Projects/Korlo/Godot
+# 或用 Godot 项目管理器 → 导入 → 选 Korlo/Godot/project.godot
+```
+
+**用框架做自己的 Godot 项目**：把 `KorloCore/` 与 `Godot/KorloGodot/` **放进你的 Godot 项目树内**
+（复制或符号链接到如 `addons/korlo/`），然后在游戏的 `.csproj` 里：
+
+```xml
+<ProjectReference Include="addons/korlo/KorloGodot/KorloGodot.csproj" />
+```
+
+> **不要跨目录直接引用 `Korlo/Godot/KorloGodot`。** Godot 的 .NET SDK 靠向上查找
+> `project.godot` 决定输出目录；`KorloGodot` 一旦在你的项目树外，它会自建 `.godot`、
+> 程序集与游戏程序集分家，运行期所有 C# 脚本报 `associated class could not be found`（实测）。
+
+Godot 侧细节（组件清单、装配要点、`[Export]` 限制）见 `Godot/KorloGodot/README.md`。
+
 ## 数据管线
 
 策划在 Obsidian 多维表格（`Godot/Doc/GameData/DuoWei/*.duowei`）编辑数据 → 导出直出 → 运行时按需灌装：

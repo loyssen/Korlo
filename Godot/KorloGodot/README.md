@@ -5,6 +5,19 @@
 
 依赖方向：`Godot/Game → Godot/KorloGodot → KorloCore`。本目录不得引用任何游戏类型。
 
+## 零、接入到你的 Godot 项目
+
+本仓库的 `Godot/` 是完整工程，直接打开就能跑。要把框架用到**自己的** Godot 项目：
+
+1. 把 `KorloCore/` 和本目录（`KorloGodot/`）复制或 symlink 进你的项目树，例如 `addons/korlo/`。
+2. 在游戏的 `.csproj` 里引用：`<ProjectReference Include="addons/korlo/KorloGodot/KorloGodot.csproj" />`。
+3. 场景里挂 `ArchitectureViewNode` 作为装配根，按 §二 的节点结构建模块与系统。
+
+**不要跨目录引用项目树外的 `KorloGodot`**：Godot 的 .NET SDK 靠向上查找 `project.godot`
+决定输出目录，树外的 `KorloGodot` 会自建 `.godot`、程序集分家，运行期所有 C# 脚本报
+`associated class could not be found`（实测过）。`KorloCore` 是普通 .NET 工程，跨树引用没有这个问题，
+但为了少踩坑，建议两者一起放进树内。
+
 ## 一、组件清单
 
 | 组件                                        | 职责                                                                                                                                                                    |
