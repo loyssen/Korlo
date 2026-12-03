@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using Object = UnityEngine.Object;
 
-namespace Korlo.Editor
+namespace Korlo.Unity.Editor
 {
     /// <summary>
     /// Korlo 编辑器菜单：场景装配校验 + 最小装配骨架生成。

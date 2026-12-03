@@ -8,7 +8,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace Korlo.Editor
+namespace Korlo.Unity.Editor
 {
     /// <summary>
     /// 场景装配校验器：编辑器期把「运行期才会炸」的装配问题提前说出来。
