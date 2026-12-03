@@ -18,10 +18,8 @@ UPM 包。核心在 `../KorloCore`；`Runtime/Core/` 是从核心生成的副本
 
 ## 安装
 
-`Window → Package Manager → + → Add package from git URL`：
-
-```text
-https://github.com/loyssen/Korlo.git?path=/Unity
+```jsonc
+"com.loyssen.korlo": "https://github.com/loyssen/Korlo.git?path=/Unity"
 ```
 
 需要 Unity 2022.3 或更高；开发机验证版本 6000.3.29f1。
