@@ -21,7 +21,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Framework\KorloCore\KorloCore.csproj" />
+    <ProjectReference Include="..\..\KorloCore\KorloCore.csproj" />
   </ItemGroup>
 
 </Project>

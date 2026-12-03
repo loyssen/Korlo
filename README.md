@@ -7,35 +7,39 @@
 
 ## 目录结构
 
+```text
+Korlo/                     ← 框架仓库
+  KorloCore/               ← 核心（纯 C#，一切从这里开始）
+  Godot/                   ← Godot 适配 + Godot 引擎工程
+  Unity/                   ← Unity 适配（UPM 包 com.loyssen.korlo）
+  Tests/ 框架设计文档.md  Korlo.sln  README.md  AGENTS.md
+```
+
 | 目录 | 内容 |
 |------|------|
-| `Framework/KorloCore` | 框架核心——纯 C#、无引擎依赖、可单元测试（分层架构 / 模块系统 / 事件 / 数据） |
-| `Framework/KorloGodot` | 引擎框架层——Godot 适配（Node 基类 / 场景桥接 / 生命周期） |
-| `Framework/KorloUnity` | 引擎框架层——Unity 适配（UPM 包 `com.loyssen.korlo`：Module/System 组件、装配入口、编辑器校验） |
-| `project.godot` + `Game` / `Assets` / `GameData` / `Scripts` | **Godot 引擎工程**（仓库根即 Godot 项目根，见下方约束） |
-| `Games/<引擎>` | 以后**不占用仓库根**的引擎工程（如 Unity 游戏）放这里，各自独立 |
+| `KorloCore` | **框架核心**——纯 C#、无引擎依赖、可单元测试（分层架构 / 模块系统 / 事件 / 数据 / Kit） |
+| `Godot/KorloGodot` | Godot 引擎适配（Node 基类 / 场景桥接 / 生命周期） |
+| `Godot/` 其余 | **Godot 引擎工程**：`project.godot`、`Game`（业务层）、`Assets`、`GameData`、`Scripts`（门禁）、`Doc`（文档库）、`Native`（Rust 算法） |
+| `Unity` | Unity 引擎适配（UPM 包 `com.loyssen.korlo`：Module/System 组件、装配入口、编辑器校验） |
 | `Tests` | 单元测试（KorloCore 优先，跨引擎共用） |
-| `Doc` | Obsidian 库：GamePlan 策划需求 / GameDD 详细设计 / GameDM 开发管理 / GameData 多维表格数据 |
-| `Native` | Rust 玩法算法层（Gameplay 模块系统算法，引擎无关） |
+| `框架设计文档.md` | 框架宪法（架构唯一权威） |
 
-依赖方向：`Game → 对应适配层（KorloGodot / KorloUnity）→ KorloCore`；
-`KorloCore` 禁止引用任何引擎类型；引擎适配之间互不引用。
+依赖方向：`引擎工程 → 该引擎适配目录 → KorloCore`，即
+`Godot/Game → Godot/KorloGodot → KorloCore`、`Unity → KorloCore`。
 
-**分区规则**：`Framework/` 只放框架；`Doc/`、`Native/`、`Tests/` 是跨引擎共享层。
+**分区规则**：`KorloCore` 是唯一核心；`Godot/`、`Unity/` 各自只放该引擎的适配与工程；
+适配之间互不引用，跨引擎通用机制必须下沉 `KorloCore`。
 
-### 为什么 Godot 工程在仓库根
+### 为什么 Godot 适配层与 Godot 工程同目录
 
-Godot 的 .NET 构建靠「向上查找 `project.godot`」定位项目根，把 C# 程序集统一输出到
-`<项目根>/.godot/mono/temp/bin`。因此 `Framework/KorloGodot`（Godot 适配层）**必须与
-`project.godot` 同树**——把 Godot 工程整体下移到 `Games/` 会让它脱离项目根、程序集落到自己的
-`.godot` 里，运行期所有 C# 脚本都报「associated class could not be found」。实测验证过这条约束。
+Godot 的 .NET 构建靠「向上查找 `project.godot`」定位项目根，程序集统一输出到
+`<项目根>/.godot/mono/temp/bin`。`Godot/KorloGodot` 与 `Godot/project.godot` 同树，向上能找到项目根，
+构建才正常；把适配层挪出 `Godot/` 会让它自建 `.godot`、程序集分家，运行期所有 C# 脚本报
+「associated class could not be found」（实测过）。`KorloCore` 在树外没问题——它是普通 .NET 工程，
+产物由 `KorloGodot` 复制进 Godot 的输出目录。
 
-所以：Godot 工程占根；Unity 以 UPM 包形式在 `Framework/KorloUnity`，靠包内 `.gdignore`
-让 Godot 跳过扫描（UPM 侧忽略 `ci~`/`Samples~`）；将来 Unity 游戏工程没有这个约束，可以放 `Games/Unity`。
-
-**一个仓库，多种引擎适配**：核心只有一份，每个引擎一个适配工程（`Framework/<引擎>`），
-新增引擎照此结构添加（C# 引擎直接复用 `KorloCore`，非 C# 引擎自行封装）。
-引擎适配之间互不引用；任何跨引擎的通用机制必须下沉到 `KorloCore`。
+Unity 侧没有这个约束：`Unity/` 是标准 UPM 包，`KorloCore` 通过 `scripts/port-core.py` 生成到
+`Unity/Runtime/Core`。
 
 ## 环境要求
 
@@ -49,16 +53,16 @@ Godot 的 .NET 构建靠「向上查找 `project.godot`」定位项目根，把 
 ```bash
 dotnet build Korlo.sln        # 构建全部 C# 工程
 dotnet test                   # 跑单元测试
-python Scripts/gate.py        # 文档/工具测试 + 导出 + 构建/单测 + Demo/初始化契约探针
-godot-mono --headless --path . --quit-after 95   # 无头跑 Demo 场景
+python Godot/Scripts/gate.py        # 文档/工具测试 + 导出 + 构建/单测 + Demo/初始化契约探针
+godot-mono --headless --path Godot --quit-after 95   # 无头跑 Demo 场景
 ```
 
-门禁主体为 Python 标准库实现，不依赖 Bash、grep 或系统 timeout；Linux 若只有 `python3` 命令，使用 `python3 Scripts/gate.py`。原 `Scripts/gate.sh` 仅转发到同一实现。
+门禁主体为 Python 标准库实现，不依赖 Bash、grep 或系统 timeout；Linux 若只有 `python3` 命令，使用 `python3 Godot/Scripts/gate.py`。原 `Scripts/gate.sh` 仅转发到同一实现。
 
 Windows PowerShell 可指定 Godot **.NET 版**的可执行文件（路径含空格时加引号）：
 
 ```powershell
-python Scripts/gate.py --godot "C:/Tools/Godot/Godot_v4.6.3-stable_mono_win64_console.exe"
+python Godot/Scripts/gate.py --godot "C:/Tools/Godot/Godot_v4.6.3-stable_mono_win64_console.exe"
 ```
 
 也可设置 `GODOT_BIN`；优先级为 `--godot` → `GODOT_BIN` → PATH 中的 `godot-mono`/`godot`。子进程使用当前 Python 解释器，脚本从任意工作目录调用都以仓库根执行。

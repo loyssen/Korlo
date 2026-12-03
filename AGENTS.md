@@ -1,7 +1,7 @@
 # AGENTS.md — Korlo 仓库协作总纲
 
 > AI 会话与开发者的仓库级入口：项目地图、命令、纪律与文档职责。
-> **框架行为规范的唯一权威是 [Framework/框架设计文档.md](Framework/框架设计文档.md)**——改框架行为必须同步该文档与测试。
+> **框架行为规范的唯一权威是 [框架设计文档.md](框架设计文档.md)**——改框架行为必须同步该文档与测试。
 
 ## 项目是什么（一句话）
 
@@ -9,10 +9,12 @@
 
 ## 项目是什么
 
-Korlo（柯络）：游戏开发框架体系 = **C# 框架**（KorloCore 纯核心 + KorloGodot 引擎适配）
+Korlo（柯络）：多引擎游戏开发框架 = **KorloCore 纯核心** + **各引擎适配目录** + Obsidian 文档/数据体系。
 
-- **Godot 4.6 mono 游戏层** + **Obsidian 文档/数据体系**（多维表格数据管线），供开发者与 AI 协作开发游戏。
-  当前承载演示游戏（鱼游戏，使用真实管线数据）。
+**目录语义（硬约束）**：`KorloCore` 是唯一核心，排在最前；`Godot`、`Unity` 是它的适配目录，
+之后新增引擎照此并列（如 `Unreal`）。适配目录只做引擎适配，不实现跨引擎机制。
+
+当前承载：Godot 4.6 mono 演示游戏（鱼游戏，使用真实管线数据）与 Unity 适配包。
 
 ## 目录地图
 
@@ -21,7 +23,7 @@ Korlo（柯络）：游戏开发框架体系 = **C# 框架**（KorloCore 纯核�
 | `KorloCore`                                                        | 框架核心（纯 C#：架构中枢/分层/事件/Gameplay 数据域/Kit） | **禁止引用任何引擎类型**；公开类型须有单元测试                                                                   |
 | `Godot`                                                            | Godot 引擎适配层（节点形态/更新分发）                     | 只做引擎适配；通用机制下沉 Core，具体玩法归 Game                                                                 |
 | `Unity`                                                            | Unity 引擎适配层（UPM 包 `com.loyssen.korlo`）            | 同上；`Runtime/Core` 由 `scripts/port-core.py` 从 KorloCore 生成，**不手改**；包内 `.gdignore` 让 Godot 跳过扫描 |
-| `Godot/project.godot` / `Game` / `Assets` / `GameData` / `Scripts` | **Godot 引擎工程**（仓库根即 Godot 项目根）               | Godot 的 C# 程序集必须与 `project.godot` 同树（`KorloGodot` 因此不能外移）；`res://` 相对仓库根                  |
+| `Godot/project.godot` / `Game` / `Assets` / `GameData` / `Scripts` | **Godot 引擎工程**（`Godot/` 即 Godot 项目根）               | Godot 的 C# 程序集必须与 `project.godot` 同树（`Godot/KorloGodot` 因此不能外移）；`res://` 相对 `Godot/`                  |
 | `框架设计文档.md`                                                  | 框架宪法                                                  | 行为变更须同步（§8.2 多工程装配 / §九 引擎边界约定尤须遵守）                                                     |
 | `Godot/Game`                                                       | Godot 游戏层（节点/数据/场景）                            | 场景引用的脚本必须位于主程序集（桩类形态，§8.2-3）                                                               |
 | `Godot/Game/Data/{Actor,Core,Data,Enum,Event}`                     | 数据管线生成类                                            | **勿手改**（data_converter 生成）                                                                                |
@@ -37,15 +39,15 @@ Korlo（柯络）：游戏开发框架体系 = **C# 框架**（KorloCore 纯核�
 ```bash
 dotnet build Korlo.sln                              # 构建全部 C# 工程
 dotnet test                                         # 单元测试
-godot-mono --headless --fixed-fps 60 --path . --quit-after 800   # 无头跑 Demo（自跑模式）
-python3 Scripts/check_docs.py                       # 文档元数据/来源/链接检查
-python3 Doc/GameData/tools/Program/data_converter.py # 数据管线导出（FAIL=0 才算过；--only json|cs 单侧）
-python Scripts/gate.py                                   # 全量门禁（构建+测试+导出+冒烟）
+godot-mono --headless --fixed-fps 60 --path Godot --quit-after 800   # 无头跑 Demo（自跑模式）
+python3 Godot/Scripts/check_docs.py                 # 文档元数据/来源/链接检查
+python3 Godot/Doc/GameData/tools/Program/data_converter.py  # 数据管线导出（FAIL=0 才算过）
+python Godot/Scripts/gate.py                        # 全量门禁（构建+测试+导出+冒烟）
 ```
 
 ## Code contracts / 代码纪律
 
-1. Keep dependencies `Game → KorloGodot → KorloCore`. Core must not reference engine types. Put generic mechanisms in Core, engine adaptation in KorloGodot, and game-specific rules in Game.
+1. Keep dependencies `引擎工程 → 该引擎适配 → KorloCore`（Godot: `Godot/Game → Godot/KorloGodot → KorloCore`；Unity: `Unity → KorloCore`）。Core must not reference engine types. Put generic mechanisms in `KorloCore`, engine adaptation in `Godot/KorloGodot` or `Unity`, and game-specific rules in the engine's `Game`.
 2. Follow the framework's layering contract (§二): Controllers mutate gameplay state through Commands; presentation operations may call Systems/Modules directly. Notify state changes through Events/BindableProperty. Upper layers may access lower layers; lower layers must not acquire upper layers.
 3. Scene-referenced scripts must belong to the main game assembly. Use concrete game subclasses of the adapter's node base classes (§8.2-3).
 4. Translate engine signals once at the engine boundary; use architecture events for internal business communication (§九).
@@ -69,7 +71,7 @@ python Scripts/gate.py                                   # 全量门禁（构建
 | `Doc/文档地图.md`           | 全文档导航 + 演示层类型速查 | 框架类型速查在框架设计文档附录 A                                      |
 | `Doc/GameDD`                | 详细设计（代码视角）        | `Doc/GameDD/AGENTS.md`（状态流转：策划中 → 开发中 → 已实现 ⇄ 修复中） |
 | `Doc/GameDM`                | 开发管理与任务笔记          | `Doc/GameDM/模板/任务笔记模板.md`                                     |
-| `Framework/框架设计文档.md` | 框架宪法                    | 改框架行为必须同步                                                    |
+| `框架设计文档.md` | 框架宪法                    | 改框架行为必须同步                                                    |
 
 设计文档必须标注来源策划；功能文档 frontmatter `状态` 为跨会话实现状态权威；具体设计统一用 `来源策划: "[[GamePlan/...]]"`；
 改文档必须同步更新 状态/版本/更新日期；策划变更时对应设计文档状态改 `修复中` 并同步内容。
@@ -143,7 +145,7 @@ AGENTS.md owns persistent instructions; SKILL.md owns reusable methods; task not
 | `Doc/GamePlan/` 任何文件 | `Doc/GamePlan/AGENTS.md`                   |
 | `Doc/GameDD/` 任何文件   | `Doc/GameDD/AGENTS.md`                     |
 | `Doc/GameData/` 任何文件 | `Doc/GameData/AGENTS.md`（含转换规则引用） |
-| `Framework/` 任何代码    | `Framework/框架设计文档.md`                |
+| `KorloCore/` 或适配目录任何代码 | `框架设计文档.md` |
 | `Game/Data/` 生成类      | `Doc/GameData/AGENTS.md`（生成物勿手改）   |
 | `Native/` Rust 代码      | `Native/README.md`                         |
 

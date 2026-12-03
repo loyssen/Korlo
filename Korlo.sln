@@ -5,11 +5,11 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Framework", "Framework", "{9A0CCAB9-4303-13B4-2371-F1B97FF5B728}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KorloCore", "Framework\KorloCore\KorloCore.csproj", "{C53C727B-980B-47F2-A319-526196D23A48}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KorloCore", "KorloCore\KorloCore.csproj", "{C53C727B-980B-47F2-A319-526196D23A48}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KorloGodot", "Framework\KorloGodot\KorloGodot.csproj", "{0E3D771E-FC64-43AB-B89A-3A265C75917E}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KorloGodot", "Godot\KorloGodot\KorloGodot.csproj", "{0E3D771E-FC64-43AB-B89A-3A265C75917E}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KorloDemo", "Game\KorloDemo.csproj", "{93A5840A-75B7-415F-AF52-9DD71A5079AB}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KorloDemo", "Godot\Game\KorloDemo.csproj", "{93A5840A-75B7-415F-AF52-9DD71A5079AB}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KorloCore.Tests", "Tests\KorloCore.Tests\KorloCore.Tests.csproj", "{36E7375F-2024-4A3A-A009-63DCD7CB8594}"
 EndProject
