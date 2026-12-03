@@ -10,26 +10,27 @@
 ## 项目是什么
 
 Korlo（柯络）：游戏开发框架体系 = **C# 框架**（KorloCore 纯核心 + KorloGodot 引擎适配）
-+ **Godot 4.6 mono 游戏层** + **Obsidian 文档/数据体系**（多维表格数据管线），供开发者与 AI 协作开发游戏。
-当前承载演示游戏（鱼游戏，使用真实管线数据）。
+
+- **Godot 4.6 mono 游戏层** + **Obsidian 文档/数据体系**（多维表格数据管线），供开发者与 AI 协作开发游戏。
+  当前承载演示游戏（鱼游戏，使用真实管线数据）。
 
 ## 目录地图
 
-| 路径 | 内容 | 约束 |
-|------|------|------|
-| `Framework/KorloCore` | 框架核心（纯 C#：架构中枢/分层/事件/Gameplay 数据域/Kit） | **禁止引用任何引擎类型**；公开类型须有单元测试 |
-| `Framework/KorloGodot` | Godot 引擎适配层（节点形态/更新分发） | 只做引擎适配；通用机制下沉 Core，具体玩法归 Game |
-| `Framework/KorloUnity` | Unity 引擎适配层（UPM 包 `com.loyssen.korlo`） | 同上；`Runtime/Core` 由 `scripts/port-core.py` 从 KorloCore 生成，**不手改**；包内 `.gdignore` 让 Godot 跳过扫描 |
-| `project.godot` / `Game` / `Assets` / `GameData` / `Scripts` | **Godot 引擎工程**（仓库根即 Godot 项目根） | Godot 的 C# 程序集必须与 `project.godot` 同树（`KorloGodot` 因此不能外移）；`res://` 相对仓库根 |
-| `Framework/框架设计文档.md` | 框架宪法 | 行为变更须同步（§8.2 多工程装配 / §九 引擎边界约定尤须遵守） |
-| `Game` | Godot 游戏层（节点/数据/场景） | 场景引用的脚本必须位于主程序集（桩类形态，§8.2-3） |
-| `Game/Data/{Actor,Core,Data,Enum,Event}` | 数据管线生成类 | **勿手改**（data_converter 生成） |
-| `GameData` | 管线 json 产物（res:// 运行时加载位） | **勿手改**，随 commit 提交 |
-| `Doc` | Obsidian 文档库（.gdignore 对引擎隐藏） | 各目录自持 AGENTS 规范 |
-| `Doc/GameData` | 数据管线源头与工具 | `Doc/GameData/AGENTS.md`（含转换规则引用）；`.duowei` 是唯一编辑源 |
-| `Tests/KorloCore.Tests` | Core 单元测试（RollForward=Major） | 新公开类型须补测试 |
-| `Native` | Rust 玩法算法层（P/Invoke，产物 so 提交在 `Native/lib/`） | 引擎无关纯计算；算法无状态、随机数调用方传入 |
-| `Assets` | 美术/音频/剧情资产 | 制作规范文档在 Doc 库 |
+| 路径                                                               | 内容                                                      | 约束                                                                                                             |
+| ------------------------------------------------------------------ | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `KorloCore`                                                        | 框架核心（纯 C#：架构中枢/分层/事件/Gameplay 数据域/Kit） | **禁止引用任何引擎类型**；公开类型须有单元测试                                                                   |
+| `Godot`                                                            | Godot 引擎适配层（节点形态/更新分发）                     | 只做引擎适配；通用机制下沉 Core，具体玩法归 Game                                                                 |
+| `Unity`                                                            | Unity 引擎适配层（UPM 包 `com.loyssen.korlo`）            | 同上；`Runtime/Core` 由 `scripts/port-core.py` 从 KorloCore 生成，**不手改**；包内 `.gdignore` 让 Godot 跳过扫描 |
+| `Godot/project.godot` / `Game` / `Assets` / `GameData` / `Scripts` | **Godot 引擎工程**（仓库根即 Godot 项目根）               | Godot 的 C# 程序集必须与 `project.godot` 同树（`KorloGodot` 因此不能外移）；`res://` 相对仓库根                  |
+| `框架设计文档.md`                                                  | 框架宪法                                                  | 行为变更须同步（§8.2 多工程装配 / §九 引擎边界约定尤须遵守）                                                     |
+| `Godot/Game`                                                       | Godot 游戏层（节点/数据/场景）                            | 场景引用的脚本必须位于主程序集（桩类形态，§8.2-3）                                                               |
+| `Godot/Game/Data/{Actor,Core,Data,Enum,Event}`                     | 数据管线生成类                                            | **勿手改**（data_converter 生成）                                                                                |
+| `Godot/GameData`                                                   | 管线 json 产物（res:// 运行时加载位）                     | **勿手改**，随 commit 提交                                                                                       |
+| `Godot/Doc`                                                        | Obsidian 文档库（.gdignore 对引擎隐藏）                   | 各目录自持 AGENTS 规范                                                                                           |
+| `Godot/Doc/GameData`                                               | 数据管线源头与工具                                        | `Doc/GameData/AGENTS.md`（含转换规则引用）；`.duowei` 是唯一编辑源                                               |
+| `Tests/KorloCore.Tests`                                            | Core 单元测试（RollForward=Major）                        | 新公开类型须补测试                                                                                               |
+| `Godot/Native`                                                     | Rust 玩法算法层（P/Invoke，产物 so 提交在 `Native/lib/`） | 引擎无关纯计算；算法无状态、随机数调用方传入                                                                     |
+| `Godot/Assets`                                                     | 美术/音频/剧情资产                                        | 制作规范文档在 Doc 库                                                                                            |
 
 ## 常用命令
 
@@ -61,14 +62,14 @@ python Scripts/gate.py                                   # 全量门禁（构建
 
 ## 文档体系与职责（多会话协作）
 
-| 目录 | 职责 | 规范 |
-|------|------|------|
-| `Doc/GamePlan` | 策划需求 | `Doc/GamePlan/AGENTS.md`（模板在 `Doc/GamePlan/模板/`） |
-| `Doc/新游戏起手式.md` | 新游戏项目起手步骤 | 清内容/留规范的处置清单 |
-| `Doc/文档地图.md` | 全文档导航 + 演示层类型速查 | 框架类型速查在框架设计文档附录 A |
-| `Doc/GameDD` | 详细设计（代码视角） | `Doc/GameDD/AGENTS.md`（状态流转：策划中 → 开发中 → 已实现 ⇄ 修复中） |
-| `Doc/GameDM` | 开发管理与任务笔记 | `Doc/GameDM/模板/任务笔记模板.md` |
-| `Framework/框架设计文档.md` | 框架宪法 | 改框架行为必须同步 |
+| 目录                        | 职责                        | 规范                                                                  |
+| --------------------------- | --------------------------- | --------------------------------------------------------------------- |
+| `Doc/GamePlan`              | 策划需求                    | `Doc/GamePlan/AGENTS.md`（模板在 `Doc/GamePlan/模板/`）               |
+| `Doc/新游戏起手式.md`       | 新游戏项目起手步骤          | 清内容/留规范的处置清单                                               |
+| `Doc/文档地图.md`           | 全文档导航 + 演示层类型速查 | 框架类型速查在框架设计文档附录 A                                      |
+| `Doc/GameDD`                | 详细设计（代码视角）        | `Doc/GameDD/AGENTS.md`（状态流转：策划中 → 开发中 → 已实现 ⇄ 修复中） |
+| `Doc/GameDM`                | 开发管理与任务笔记          | `Doc/GameDM/模板/任务笔记模板.md`                                     |
+| `Framework/框架设计文档.md` | 框架宪法                    | 改框架行为必须同步                                                    |
 
 设计文档必须标注来源策划；功能文档 frontmatter `状态` 为跨会话实现状态权威；具体设计统一用 `来源策划: "[[GamePlan/...]]"`；
 改文档必须同步更新 状态/版本/更新日期；策划变更时对应设计文档状态改 `修复中` 并同步内容。
@@ -79,16 +80,16 @@ python Scripts/gate.py                                   # 全量门禁（构建
 
 ### 分支模型
 
-| 分支 | 从 | 合到 | 命名示例 | 规则 |
-|------|----|------|---------|------|
-| `main` | — | — | main | **发布线**：每个 commit 都可发布；只接受 release/hotfix 合入；不 force push / 不 rebase 历史 |
-| `develop` | main | — | develop | **开发集成线**：日常合并目标；门禁全绿才进 |
-| `feature/*` | develop | develop | `feature/kill-reward-two-stage` | 新功能 |
-| `fix/*` | develop | develop | `fix/gameover-view-missing` | 缺陷修复 |
-| `refactor/*` / `docs/*` / `chore/*` | develop | develop | `refactor/move-core` | 重构 / 文档 / 杂务（构建·工具·依赖） |
-| `experiment/*` | develop | （可弃） | `experiment/damage-algo` | **研发试验田**：允许门禁红、允许烂尾；结论必须写回任务笔记 |
-| `release/<版本>` | develop | main + develop | `release/v0.5` | **发布预备**：只做版本收尾（版本号/文档同步/小修）；完成 = 合 main 打 tag + 回合 develop |
-| `hotfix/*` | main | main + develop | `hotfix/score-overflow` | **线上紧急修复**：完成 = 合 main 补 tag + 回合 develop |
+| 分支                                | 从      | 合到           | 命名示例                        | 规则                                                                                         |
+| ----------------------------------- | ------- | -------------- | ------------------------------- | -------------------------------------------------------------------------------------------- |
+| `main`                              | —       | —              | main                            | **发布线**：每个 commit 都可发布；只接受 release/hotfix 合入；不 force push / 不 rebase 历史 |
+| `develop`                           | main    | —              | develop                         | **开发集成线**：日常合并目标；门禁全绿才进                                                   |
+| `feature/*`                         | develop | develop        | `feature/kill-reward-two-stage` | 新功能                                                                                       |
+| `fix/*`                             | develop | develop        | `fix/gameover-view-missing`     | 缺陷修复                                                                                     |
+| `refactor/*` / `docs/*` / `chore/*` | develop | develop        | `refactor/move-core`            | 重构 / 文档 / 杂务（构建·工具·依赖）                                                         |
+| `experiment/*`                      | develop | （可弃）       | `experiment/damage-algo`        | **研发试验田**：允许门禁红、允许烂尾；结论必须写回任务笔记                                   |
+| `release/<版本>`                    | develop | main + develop | `release/v0.5`                  | **发布预备**：只做版本收尾（版本号/文档同步/小修）；完成 = 合 main 打 tag + 回合 develop     |
+| `hotfix/*`                          | main    | main + develop | `hotfix/score-overflow`         | **线上紧急修复**：完成 = 合 main 补 tag + 回合 develop                                       |
 
 ### 提交规范
 
@@ -137,14 +138,14 @@ AGENTS.md owns persistent instructions; SKILL.md owns reusable methods; task not
 
 > Before operating in a routed area, read the listed authority. Nested rules are not automatically injected; this routing step is required.
 
-| 操作范围 | 必读规范 |
-|---------|---------|
-| `Doc/GamePlan/` 任何文件 | `Doc/GamePlan/AGENTS.md` |
-| `Doc/GameDD/` 任何文件 | `Doc/GameDD/AGENTS.md` |
+| 操作范围                 | 必读规范                                   |
+| ------------------------ | ------------------------------------------ |
+| `Doc/GamePlan/` 任何文件 | `Doc/GamePlan/AGENTS.md`                   |
+| `Doc/GameDD/` 任何文件   | `Doc/GameDD/AGENTS.md`                     |
 | `Doc/GameData/` 任何文件 | `Doc/GameData/AGENTS.md`（含转换规则引用） |
-| `Framework/` 任何代码 | `Framework/框架设计文档.md` |
-| `Game/Data/` 生成类 | `Doc/GameData/AGENTS.md`（生成物勿手改） |
-| `Native/` Rust 代码 | `Native/README.md` |
+| `Framework/` 任何代码    | `Framework/框架设计文档.md`                |
+| `Game/Data/` 生成类      | `Doc/GameData/AGENTS.md`（生成物勿手改）   |
+| `Native/` Rust 代码      | `Native/README.md`                         |
 
 ## Task workflow / AI 会话工作法
 
