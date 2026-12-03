@@ -1,6 +1,6 @@
 {
   "name": "com.loyssen.korlo",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "displayName": "Korlo",
   "description": "Korlo 游戏框架的 Unity 适配。纯 C# 核心（分层架构、模块/系统/数据、事件、绑定属性、对象池）+ Unity 适配层（MonoBehaviour 节点基类、场景扫描注册、生命周期桥接）。",
   "unity": "2022.3",

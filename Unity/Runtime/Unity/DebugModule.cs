@@ -10,7 +10,7 @@ namespace Korlo.Unity
     /// <para>文件日志写 <see cref="Application.persistentDataPath"/>（打包后可写；StreamingAssets 打包后只读，不能写那里）。</para>
     /// <para>Editor 里默认关闭（避免污染日常调试输出），由 <see cref="_enableInEditor"/> 显式打开。</para>
     /// </summary>
-    public class DebugModule : ModuleNode
+    public class DebugModule : ModuleHost
     {
         [Tooltip("Editor 里是否也启用（默认关，避免污染日常调试输出）")]
         [SerializeField]

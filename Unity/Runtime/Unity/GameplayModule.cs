@@ -11,7 +11,7 @@ namespace Korlo.Unity
     /// <para>数据灌装经静态口 <see cref="DataFiller"/> 注入（游戏层在装配前注册），
     /// 编排时机在子级系统注册之前，子系统 OnInit 内即可取用 DataView。</para>
     /// </summary>
-    public class GameplayModule : ModuleNode
+    public class GameplayModule : ModuleHost
     {
         private readonly GameplayModuleCore _core = new();
 

@@ -10,7 +10,7 @@ namespace Korlo.Unity
     /// 下划线分组随机（Enemy_01/Enemy_02 → 组 Enemy）与精确名语义由核心池保证。
     /// <para>池根节点默认挂在本对象下：池化实例不出场景，回收即隐藏。</para>
     /// </summary>
-    public class PawnModule : ModuleNode
+    public class PawnModule : ModuleHost
     {
         [Serializable]
         public class PrefabEntry

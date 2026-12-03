@@ -5,8 +5,8 @@ using UnityEngine;
 namespace Korlo.Unity
 {
     /// <summary>
-    /// 表现层组件基类（对应核心的 <see cref="IController"/>，也对应 Godot 适配层的 ControllerNode）。
-    /// 玩法脚本继承它即可收发 Command/Query/Event、订阅架构事件并获取 Module/System/Data/Utility——
+    /// 表现层组件基类（对应核心的 <see cref="IController"/>，也对应 Godot 适配层的 Controller）。
+    /// 玩法脚本继承它即可收发 Command/Query/Event、订阅架构事件并获取 ModuleHost/System/Data/Utility——
     /// 全部是转发，核心 API 一个字没改。
     /// <para>
     /// 架构引用取自全局访问点 <see cref="Korlo.Core.Architecture.Interface"/>（由
@@ -21,7 +21,7 @@ namespace Korlo.Unity
     /// </para>
     /// </summary>
     /// <remarks>未在 Unity Editor 内运行验证（见交付说明）。</remarks>
-    public class ControllerNode : MonoBehaviour, IController
+    public class Controller : MonoBehaviour, IController
     {
         /// <summary>
         /// 取本场景的架构实例；未装配时抛异常（说明该场景缺 <see cref="ArchitectureBootstrap"/>，

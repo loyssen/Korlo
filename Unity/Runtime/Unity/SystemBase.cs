@@ -5,14 +5,14 @@ using UnityEngine;
 namespace Korlo.Unity
 {
     /// <summary>
-    /// 系统层组件基类（对应核心的 <see cref="AbstractSystem"/>，也对应 Godot 适配层的 SystemNode）。
+    /// 系统层组件基类（对应核心的 <see cref="AbstractSystem"/>，也对应 Godot 适配层的 SystemBase）。
     /// 挂在模块声明的子级系统列表里，随模块初始化注册进架构——<see cref="OnInit"/> 在架构编排时触发，
     /// 此时数据层已就绪（核心的「数据先行」硬约定）。
     /// <para>系统属于哪个模块由「谁把它列进自己的系统列表」表达；不需要引擎生命周期时，
     /// 用核心的 <see cref="AbstractSystem"/> 纯 C# 形态更轻（无 GameObject 开销）。</para>
     /// </summary>
     /// <remarks>未在 Unity Editor 内运行验证（见交付说明）。</remarks>
-    public class SystemNode : MonoBehaviour, ISystem
+    public class SystemBase : MonoBehaviour, ISystem
     {
         private IArchitecture? _architecture;
 

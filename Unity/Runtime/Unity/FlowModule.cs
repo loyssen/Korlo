@@ -10,7 +10,7 @@ namespace Korlo.Unity
     /// Update / LateUpdate / FixedUpdate 统一转发。
     /// <para>流程线由游戏层构造并挂入（状态枚举各不同，无法在 Inspector 里序列化）。</para>
     /// </summary>
-    public class FlowModule : ModuleNode
+    public class FlowModule : ModuleHost
     {
         private readonly FlowModuleCore _core = new();
 

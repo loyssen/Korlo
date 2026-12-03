@@ -10,7 +10,7 @@ namespace Korlo.Samples.MinimalDemo
     /// OnInit 是「架构已装配完成」的第一个安全时机（数据层已就绪），比 MonoBehaviour 的 OnEnable 更可靠。
     /// </para>
     /// </summary>
-    public sealed class CounterSystem : SystemNode, IUpdate
+    public sealed class CounterSystem : SystemBase, IUpdate
     {
         private double _elapsedSeconds;
 

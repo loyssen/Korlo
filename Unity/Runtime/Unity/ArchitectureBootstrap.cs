@@ -44,7 +44,7 @@ namespace Korlo.Unity
         /// <summary>
         /// 脚本执行顺序（越小越早）。为什么需要：装配必须在其它脚本的 <c>Awake</c>/<c>Start</c>
         /// 取用模块之前完成，否则那些脚本会撞上 <c>Architecture.Interface == null</c>。
-        /// 注意：Unity 未承诺销毁顺序同为逆序，因此销毁路径上的取用仍须自行判空（见 <see cref="ControllerNode"/>）。
+        /// 注意：Unity 未承诺销毁顺序同为逆序，因此销毁路径上的取用仍须自行判空（见 <see cref="Controller"/>）。
         /// </summary>
         public const int BootstrapExecutionOrder = -10000;
 
@@ -57,7 +57,7 @@ namespace Korlo.Unity
 
         [Tooltip("显式声明的模块，按列表顺序注册（顺序 = 模块初始化顺序与 Deinit 逆序）。留空表示纯代码装配。")]
         [SerializeField]
-        private ModuleNode[] _modules = Array.Empty<ModuleNode>();
+        private ModuleHost[] _modules = Array.Empty<ModuleHost>();
 
         [Tooltip("GameParams 的 JSON 数组（Name/Type/Value）。推荐用 TextAsset：它在各平台（含 Android 打包）都能直接读。")]
         [SerializeField]
@@ -107,7 +107,7 @@ namespace Korlo.Unity
         /// <summary>
         /// 场景模块注册之后的代码装配钩子，用于直注册 Data / System（数据先行的正规位置）。
         /// 为什么要单独一个钩子：模块的 OnInit 发生在 Initialize 过程中的模块阶段，
-        /// 在那里注册 Data 就晚了——核心的编排是「Data → System → Module」，数据必须在这个钩子里先就位。
+        /// 在那里注册 Data 就晚了——核心的编排是「Data → System → ModuleHost」，数据必须在这个钩子里先就位。
         /// </summary>
         protected virtual void ConfigureArchitecture(IArchitecture architecture)
         {
@@ -266,7 +266,7 @@ namespace Korlo.Unity
         {
             if (_modules == null || _modules.Length == 0) return;
 
-            var seen = new HashSet<ModuleNode>();
+            var seen = new HashSet<ModuleHost>();
             foreach (var module in _modules)
             {
                 if (module == null)
@@ -279,11 +279,11 @@ namespace Korlo.Unity
                 architecture.RegisterModule(module.GetType(), module);
 
                 // 基类别名：框架代码按基类型取模块时（GetModule<某适配层基类>()）也能拿到。
-                // 只沿适配层基类链走，止于 ModuleNode 本身（多个模块会撞同一个键）。
+                // 只沿适配层基类链走，止于 ModuleHost 本身（多个模块会撞同一个键）。
                 for (var baseType = module.GetType().BaseType; baseType != null; baseType = baseType.BaseType)
                 {
-                    if (baseType == typeof(ModuleNode)) break;
-                    if (baseType.Namespace != typeof(ModuleNode).Namespace) break;
+                    if (baseType == typeof(ModuleHost)) break;
+                    if (baseType.Namespace != typeof(ModuleHost).Namespace) break;
                     architecture.RegisterModule(baseType, module);
                 }
             }

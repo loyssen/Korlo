@@ -2,6 +2,19 @@
 
 本文件记录 Korlo Unity 适配（UPM 包 com.loyssen.korlo）的变更。版本号遵循 SemVer。
 
+## [0.2.1] — 2026-12-03
+
+### 变更（破坏性，重命名）
+Unity 适配层不再使用 Godot 的 `Node` 命名（Unity 是组件模型，没有节点树）：
+
+| 旧名 | 新名 | 原因 |
+| --- | --- | --- |
+| `ControllerNode` | `Controller` | — |
+| `SystemNode` | `SystemBase` | `System` 是命名空间，不能直接用 |
+| `ModuleNode` | `ModuleHost` | `Module` 会与 `System.Reflection.Module` 冲突 |
+
+模块组件名（`DataModule`/`PawnModule`/…）不变。示例与映射文档已同步。
+
 ## [0.2.0] — 2026-11-30
 
 ### 新增

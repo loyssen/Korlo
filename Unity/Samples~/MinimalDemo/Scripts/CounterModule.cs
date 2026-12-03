@@ -10,7 +10,7 @@ namespace Korlo.Samples.MinimalDemo
     /// 因此这里不需要写任何「收集子节点」的代码——模块只负责自己领域的初始化。
     /// </para>
     /// </summary>
-    public sealed class CounterModule : ModuleNode
+    public sealed class CounterModule : ModuleHost
     {
         /// <summary>子级系统全部注册（并已各自初始化）之后触发。</summary>
         protected override void OnInit() =>

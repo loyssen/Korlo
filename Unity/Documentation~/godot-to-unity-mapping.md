@@ -13,9 +13,9 @@
 | `ArchitectureViewNode`（场景根节点，`_Ready` 装配） | `ArchitectureBootstrap`（MonoBehaviour，`Awake` 装配） | 已实现 | 都持有 `Architecture` 实例并挂 `Architecture.Interface` |
 | `Node`（场景树里的对象） | `GameObject` + 组件 | 概念对应 | Unity 用「组件」而不是「节点继承」，所以一条脚本一个组件 |
 | 场景树顺序 = 注册顺序 | Inspector 显式列表顺序 = 注册顺序 | **刻意不同** | 见 §2 |
-| `ControllerNode` | `ControllerNode` | 已实现 | 表现层基类，转发 `Get*` / `SendCommand` / `SendQuery` / `SendEvent` / `RegisterEvent` |
-| `ModuleNode` | `ModuleNode` | 已实现 | 含 `AddSystem` / `ChildSystems` / `OnBeforeRegisterChildren` / `OnInit` / `OnDeinit`，与核心 `ModuleBase` 时机一致 |
-| `SystemNode` | `SystemNode` | 已实现 | 与核心 `AbstractSystem` 对等 |
+| `ControllerNode` | `Controller` | 已实现 | 表现层基类，转发 `Get*` / `SendCommand` / `SendQuery` / `SendEvent` / `RegisterEvent` |
+| `ModuleNode` | `ModuleHost` | 已实现 | 含 `AddSystem` / `ChildSystems` / `OnBeforeRegisterChildren` / `OnInit` / `OnDeinit`，与核心 `ModuleBase` 时机一致；Unity 不用 Node 后缀（`Module` 会撞 `System.Reflection.Module`） |
+| `SystemNode` | `SystemBase` | 已实现 | 与核心 `AbstractSystem` 对等；`System` 是命名空间，故用 `SystemBase` |
 | `UpdateDispatcherNode`（`_Process` 分发 + 高优先级子节点做 LateUpdate） | `UpdateDispatcher`（`Update` / `LateUpdate` / `FixedUpdate` 三路合并委托） | 已实现 | 逐帧不遍历列表；`Instance` 静态口 + `RegisterTick` / `UnregisterTick` 扩展 |
 | `ITick` 的 `IUpdate` / `ILateUpdate` | 同核心接口；另加适配层 `IFixedUpdate` | 已实现 | 核心没有固定步长概念，物理步长属于引擎知识 → 契约放适配层 |
 | `NativeLoader.EnsureLoaded()`（Godot 启动即加载） | `NativeLoader`（**显式选择加载**） | 已实现（语义有意改变） | 见 §4 |
@@ -26,9 +26,9 @@
 | `Type[] UtilityTypes`（`[Export]` 不支持 → 代码声明） | 同：`protected virtual Type[] UtilityTypes` | 已实现 | Inspector 里看不到；编辑器校验会用反射读出来做提示 |
 | 信号（Signal）↔ 架构事件的关口翻译 | C# `event` / `UnityEvent`（`Button.onClick` 等）↔ Command/Event | 已实现（模式） | 示例 `CounterView` 演示：`onClick` → `SendCommand` |
 | 内置调试器 | Unity Console + 编辑器校验工具 | 部分 | 装配校验已做；运行时观测面板未做 |
-| `GameplayModuleNode` / `GameplaySystemNode<T>` | —— | **待实现** | 核心 `GameplayModuleCore` 已就绪，缺 Unity 宿主组件 |
-| `FlowModuleNode` / `FlowLineNode<TState>` / `FlowStateNode<TState>` | —— | **待实现** | 核心 `FlowLineBase` / `Condition` 已就绪，缺节点组件形态 |
-| `ViewModuleNode` / `ViewNode` / `EffectNode` | —— | **待实现** | 核心 `ViewModuleCore` / `EffectQueue` 已就绪 |
+| `GameplayModuleNode` | `GameplayModule` | 已实现 | 组合 `GameplayModuleCore`，灌装早于子级系统注册 |
+| `FlowModuleNode` / `FlowStateNode<TState>` | `FlowModule`（流程线由代码构造挂入） | 已实现 | 三路驱动转发；流程状态无需组件形态 |
+| `ViewModuleNode` / `ViewNode` / `EffectNode` | `ViewModule`（视图由 Inspector 声明） | 已实现 | 视图开合与特效队列复用核心逻辑核 |
 | `PawnNode` / `PawnModuleNode`（对象池宿主） | —— | **待实现** | 核心 `TypedPoolHub` / `ObjectPool` 已就绪，缺 Unity 的 Prefab 工厂与回收宿主 |
 | `ArchitectureViewNode` 的角色/玩家分区扫描 | —— | 明确不做（当前） | 先按显式列表走，等 Gameplay/View 适配层落地时再定 |
 | 场景树自动收集（递归 `GetChildren`） | 显式列表 + 编辑器校验 | **明确不做运行期扫描** | 见 §2 |

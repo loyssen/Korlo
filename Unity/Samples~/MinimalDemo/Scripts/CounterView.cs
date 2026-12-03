@@ -12,7 +12,7 @@ namespace Korlo.Samples.MinimalDemo
     /// 读绑定属性做显示、发命令表达玩家意图。这正是分层规则想要的样子。
     /// </para>
     /// </summary>
-    public sealed class CounterView : ControllerNode
+    public sealed class CounterView : Controller
     {
         [Tooltip("显示计数的 Text（本示例用旧版 UI Text，避免依赖 TMP 资源导入）。")]
         [SerializeField]
