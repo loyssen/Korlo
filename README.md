@@ -73,13 +73,25 @@ python Godot/Scripts/gate.py --godot "C:/Tools/Godot/Godot_v4.6.3-stable_mono_wi
 
 ### Unity（UPM 包）
 
-包根是 `Unity/`，包名 `com.loyssen.korlo`。三种接法：
+包根是 `Unity/`，包名 `com.loyssen.korlo`。**推荐直接走 GitHub**：
 
 ```jsonc
-// 1) 远程（需仓库访问权限；首次拉取要装 git）
+// 主方式：GitHub 仓库的 Unity 子目录
 "com.loyssen.korlo": "https://github.com/loyssen/Korlo.git?path=/Unity"
 
-// 2) 本地（开发期推荐，改完即时生效）
+// 仓库私有时的 SSH 写法（本仓库当前是私有）
+"com.loyssen.korlo": "ssh://git@github.com/loyssen/Korlo.git?path=/Unity"
+```
+
+或在 Unity 里：`Window → Package Manager → + → Add package from git URL`，粘贴上面的地址。
+
+- 需要本机装 **git**；私有仓库走 SSH 时还需 **SSH key 免密可读**（`ssh -T git@github.com` 通过）。
+- 首次拉取会把整个仓库克隆进 `Library/PackageCache`（约 70 MB，含 Godot 工程），之后有缓存。
+- 更新：Package Manager 里点 Refresh，或改 URL 后的 ref（如 `#v0.2.0`）。
+
+开发期想让改动即时生效，可临时换成本地路径：
+
+```jsonc
 "com.loyssen.korlo": "file:../../../Korlo/Unity"
 ```
 
@@ -87,7 +99,7 @@ python Godot/Scripts/gate.py --godot "C:/Tools/Godot/Godot_v4.6.3-stable_mono_wi
 > 例：项目在 `~/Projects/Unity/azure-defense` → `Packages` 在它下面，
 > 到 `~/Projects/Korlo/Unity` 是 `../../../Korlo/Unity`（少写一级就会解析到 `~/Projects/Unity/Godot/...` 然后报找不到）。
 
-3) 嵌入式：把 `Unity/` 复制成 `Packages/com.loyssen.korlo/`（离线可用、可改源码，升级要手动同步）。
+离线或要改包源码时：把 `Unity/` 复制成 `Packages/com.loyssen.korlo/`（嵌入式，升级要手动同步）。
 
 导入后检查：Package Manager 里能看到 `Korlo`（来源 Local 或 Git），
 Console 没有 `cannot be found`，项目里出现 `Korlo.Core` / `Korlo.Unity` 两个程序集。

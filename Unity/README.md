@@ -75,7 +75,19 @@ python3 scripts/port-core.py to-unity   ../KorloCore  Runtime/Core
 python3 scripts/port-core.py to-upstream Runtime/Core  ../KorloCore
 ```
 
-Unity 内引用本包（本地开发）：
+Unity 内引用本包（推荐走 GitHub）：
+
+```json
+// 公开仓库
+{ "com.loyssen.korlo": "https://github.com/loyssen/Korlo.git?path=/Unity" }
+// 私有仓库走 SSH
+{ "com.loyssen.korlo": "ssh://git@github.com/loyssen/Korlo.git?path=/Unity" }
+```
+
+或 `Window → Package Manager → + → Add package from git URL` 粘贴地址。
+需要本机装 git；私有仓库还需 SSH key 免密。首次拉取会克隆整个仓库（约 70 MB），之后有缓存。
+
+开发期要改包源码并即时生效，临时换本地路径：
 
 ```json
 { "com.loyssen.korlo": "file:../../../Korlo/Unity" }
@@ -83,12 +95,6 @@ Unity 内引用本包（本地开发）：
 
 > **`file:` 相对路径的基准是 `Packages/` 目录，不是项目根。**
 > 写少一级会解析到项目根外面，Package Manager 报 `The file [.../package.json] cannot be found`。
-
-远程安装：
-
-```json
-{ "com.loyssen.korlo": "https://github.com/loyssen/Korlo.git?path=/Unity" }
-```
 
 只做机械改写（文件作用域 ↔ 块级 namespace、显式 using 补齐）；遇到
 `System.Text.Json`/`ThrowIfNull`/`Random.Shared`/`NativeLibrary` 直接拒绝，要求人工处理。
