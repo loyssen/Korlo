@@ -101,6 +101,17 @@ python Godot/Scripts/gate.py --godot "C:/Tools/Godot/Godot_v4.6.3-stable_mono_wi
 
 离线或要改包源码时：把 `Unity/` 复制成 `Packages/com.loyssen.korlo/`（嵌入式，升级要手动同步）。
 
+**选哪种取决于你要不要改包源码**：
+
+| 场景 | 用法 | 机制 |
+| --- | --- | --- |
+| 要随时改 Unity 适配 | `file:` 指向 `Korlo/Unity` | 软引用，改完 Unity 即时重编译 |
+| 只消费固定版本 | git URL（可加 `#v0.2.0` 锁版本） | 克隆到 `Library/PackageCache/com.loyssen.korlo@<hash>`，只读副本 |
+| 项目自带源码、离线 | 复制到 `Packages/com.loyssen.korlo/` | 项目内文件，随项目提交，升级手动同步 |
+
+> git URL 拿到的不是原目录：`Library/PackageCache` 里那份是克隆副本，直接改它会在 Refresh 时被覆盖。
+> 「随时改框架」只能走 `file:` 或嵌入式；两者切换就是改 manifest 里的一行。
+
 导入后检查：Package Manager 里能看到 `Korlo`（来源 Local 或 Git），
 Console 没有 `cannot be found`，项目里出现 `Korlo.Core` / `Korlo.Unity` 两个程序集。
 最低 Unity 2022.3；实际在 **Unity 6000.3.29f1** 上使用。
