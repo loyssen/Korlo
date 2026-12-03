@@ -57,7 +57,7 @@ namespace Korlo.Unity
 
         [Tooltip("显式声明的模块，按列表顺序注册（顺序 = 模块初始化顺序与 Deinit 逆序）。留空表示纯代码装配。")]
         [SerializeField]
-        private ModuleHost[] _modules = Array.Empty<ModuleHost>();
+        private Module[] _modules = Array.Empty<Module>();
 
         [Tooltip("GameParams 的 JSON 数组（Name/Type/Value）。推荐用 TextAsset：它在各平台（含 Android 打包）都能直接读。")]
         [SerializeField]
@@ -107,7 +107,7 @@ namespace Korlo.Unity
         /// <summary>
         /// 场景模块注册之后的代码装配钩子，用于直注册 Data / System（数据先行的正规位置）。
         /// 为什么要单独一个钩子：模块的 OnInit 发生在 Initialize 过程中的模块阶段，
-        /// 在那里注册 Data 就晚了——核心的编排是「Data → System → ModuleHost」，数据必须在这个钩子里先就位。
+        /// 在那里注册 Data 就晚了——核心的编排是「Data → System → Module」，数据必须在这个钩子里先就位。
         /// </summary>
         protected virtual void ConfigureArchitecture(IArchitecture architecture)
         {
@@ -266,7 +266,7 @@ namespace Korlo.Unity
         {
             if (_modules == null || _modules.Length == 0) return;
 
-            var seen = new HashSet<ModuleHost>();
+            var seen = new HashSet<Module>();
             foreach (var module in _modules)
             {
                 if (module == null)
@@ -279,11 +279,11 @@ namespace Korlo.Unity
                 architecture.RegisterModule(module.GetType(), module);
 
                 // 基类别名：框架代码按基类型取模块时（GetModule<某适配层基类>()）也能拿到。
-                // 只沿适配层基类链走，止于 ModuleHost 本身（多个模块会撞同一个键）。
+                // 只沿适配层基类链走，止于 Module 本身（多个模块会撞同一个键）。
                 for (var baseType = module.GetType().BaseType; baseType != null; baseType = baseType.BaseType)
                 {
-                    if (baseType == typeof(ModuleHost)) break;
-                    if (baseType.Namespace != typeof(ModuleHost).Namespace) break;
+                    if (baseType == typeof(Module)) break;
+                    if (baseType.Namespace != typeof(Module).Namespace) break;
                     architecture.RegisterModule(baseType, module);
                 }
             }

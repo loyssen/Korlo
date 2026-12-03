@@ -9,7 +9,7 @@ namespace Korlo.Unity
     /// <see cref="InventorySystemBase"/> 子类即可在 OnInit 内取到容器。
     /// <para>Pawn 回收时必须调用系统的 Release，避免池化对象当字典键泄漏。</para>
     /// </summary>
-    public class InventoryModule : ModuleHost
+    public class InventoryModule : Module
     {
         /// <summary>全局背包容器（模块自持，注册为 IData）。</summary>
         public InventoryModel Model { get; } = new();

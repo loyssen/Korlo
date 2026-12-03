@@ -6,7 +6,7 @@ namespace Korlo.Unity
 {
     /// <summary>
     /// 表现层组件基类（对应核心的 <see cref="IController"/>，也对应 Godot 适配层的 Controller）。
-    /// 玩法脚本继承它即可收发 Command/Query/Event、订阅架构事件并获取 ModuleHost/System/Data/Utility——
+    /// 玩法脚本继承它即可收发 Command/Query/Event、订阅架构事件并获取 Module/System/Data/Utility——
     /// 全部是转发，核心 API 一个字没改。
     /// <para>
     /// 架构引用取自全局访问点 <see cref="Korlo.Core.Architecture.Interface"/>（由

@@ -47,7 +47,7 @@ python Godot/Scripts/gate.py                                # 全量门禁（构
 3. 场景引用的脚本必须属于主游戏程序集，用适配层节点基类的具体游戏子类（§8.2-3）。
 4. 引擎信号在引擎边界翻译一次；内部业务通信一律走架构事件（§九）。
 5. 常驻节点的订阅与节点退出树绑定（`UnRegisterWhenNodeExitTree`）；池化实体的每次出场订阅用 `Lifetime.Track` 登记，回收即失效。
-6. 适配层基类命名跟着引擎走：Godot 用 `Node` 后缀（`ControllerNode` / `ModuleNode` / `SystemNode`，它本来就有节点树）；Unity 用组件名（`Controller` / `ModuleHost` / `SystemBase`），不加 Node。游戏侧命名可以短（`GameManager`、`DamageSystem`），与场景对象一致。
+6. 适配层基类命名跟着引擎走：Godot 用 `Node` 后缀（`ControllerNode` / `ModuleNode` / `SystemNode`，它本来就有节点树）；Unity 用组件名（`Controller` / `Module` / `SystemBase`），不加 Node。游戏侧命名可以短（`GameManager`、`DamageSystem`），与场景对象一致。
 7. XML 文档注释写中文；公共 API 行为变更必须同步框架文档与测试。
 
 ## 数据管线纪律

@@ -11,7 +11,7 @@ Unity 适配层不再使用 Godot 的 `Node` 命名（Unity 是组件模型，�
 | --- | --- | --- |
 | `ControllerNode` | `Controller` | — |
 | `SystemNode` | `SystemBase` | `System` 是命名空间，不能直接用 |
-| `ModuleNode` | `ModuleHost` | `Module` 会与 `System.Reflection.Module` 冲突 |
+| `ModuleNode` | `Module` | `Module` 会与 `System.Reflection.Module` 冲突 |
 
 模块组件名（`DataModule`/`PawnModule`/…）不变。示例与映射文档已同步。
 

@@ -14,7 +14,7 @@
 | `Node`（场景树里的对象） | `GameObject` + 组件 | 概念对应 | Unity 用「组件」而不是「节点继承」，所以一条脚本一个组件 |
 | 场景树顺序 = 注册顺序 | Inspector 显式列表顺序 = 注册顺序 | **刻意不同** | 见 §2 |
 | `ControllerNode` | `Controller` | 已实现 | 表现层基类，转发 `Get*` / `SendCommand` / `SendQuery` / `SendEvent` / `RegisterEvent` |
-| `ModuleNode` | `ModuleHost` | 已实现 | 含 `AddSystem` / `ChildSystems` / `OnBeforeRegisterChildren` / `OnInit` / `OnDeinit`，与核心 `ModuleBase` 时机一致；Unity 不用 Node 后缀（`Module` 会撞 `System.Reflection.Module`） |
+| `ModuleNode` | `Module` | 已实现 | 含 `AddSystem` / `ChildSystems` / `OnBeforeRegisterChildren` / `OnInit` / `OnDeinit`，与核心 `ModuleBase` 时机一致；Unity 不用 Node 后缀（`Module` 会撞 `System.Reflection.Module`） |
 | `SystemNode` | `SystemBase` | 已实现 | 与核心 `AbstractSystem` 对等；`System` 是命名空间，故用 `SystemBase` |
 | `UpdateDispatcherNode`（`_Process` 分发 + 高优先级子节点做 LateUpdate） | `UpdateDispatcher`（`Update` / `LateUpdate` / `FixedUpdate` 三路合并委托） | 已实现 | 逐帧不遍历列表；`Instance` 静态口 + `RegisterTick` / `UnregisterTick` 扩展 |
 | `ITick` 的 `IUpdate` / `ILateUpdate` | 同核心接口；另加适配层 `IFixedUpdate` | 已实现 | 核心没有固定步长概念，物理步长属于引擎知识 → 契约放适配层 |

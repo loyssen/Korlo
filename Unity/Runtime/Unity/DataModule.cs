@@ -10,7 +10,7 @@ namespace Korlo.Unity
     /// 使子系统 OnInit 与条件系统（propertyPath 按类型短名解析）立即可用。
     /// <para>纯 C# 数据对象（AbstractData 子类）走代码入口 Register 登记。</para>
     /// </summary>
-    public class DataModule : ModuleHost
+    public class DataModule : Module
     {
         [Tooltip("场景里实现 IData 的组件，按列表顺序预加载")]
         [SerializeField]

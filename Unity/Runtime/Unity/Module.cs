@@ -6,7 +6,7 @@ using UnityEngine;
 namespace Korlo.Unity
 {
     /// <summary>
-    /// 模块层组件基类（对应核心的 <see cref="ModuleBase"/>，也对应 Godot 适配层的 ModuleHost）。
+    /// 模块层组件基类（对应核心的 <see cref="ModuleBase"/>，也对应 Godot 适配层的 Module）。
     /// 挂进场景、由 <see cref="ArchitectureBootstrap"/> 的显式列表注册进架构；
     /// 架构 <see cref="IArchitecture.Initialize"/> 时，本模块按声明的系统顺序把子级系统逐个注册进架构
     /// （注册即初始化），全部就绪后再执行 <see cref="OnInit"/>。
@@ -15,7 +15,7 @@ namespace Korlo.Unity
     /// <para>一个模块实例只能挂到一个装配入口、一个系统实例只能属于一个模块——重复注册由核心容器抛异常（不静默覆盖）。</para>
     /// </summary>
     /// <remarks>未在 Unity Editor 内运行验证（见交付说明）。</remarks>
-    public class ModuleHost : MonoBehaviour, IModule
+    public class Module : MonoBehaviour, IModule
     {
         [Tooltip("本模块的子级系统，按列表顺序注册（先注册者先初始化）。留空表示本模块没有系统。")]
         [SerializeField]

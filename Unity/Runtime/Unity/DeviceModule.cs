@@ -11,7 +11,7 @@ namespace Korlo.Unity
     /// <para>框架不绑定具体输入后端（Input System / 原生触摸都不依赖）：
     /// 设备实现由游戏层提供，框架只保证「语义动作」这一层稳定。</para>
     /// </summary>
-    public class DeviceModule : ModuleHost
+    public class DeviceModule : Module
     {
         [Tooltip("实现 IDevice 的组件（键鼠/触屏/手柄），按类型登记")]
         [SerializeField]

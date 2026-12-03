@@ -62,7 +62,7 @@ namespace Korlo.Editor
             NewChild(root, "UpdateDispatcher").AddComponent<UpdateDispatcher>();
             var modulesRoot = NewChild(root, "Modules");
             var moduleObject = NewChild(modulesRoot, "DemoModule");
-            var module = moduleObject.AddComponent<ModuleHost>();
+            var module = moduleObject.AddComponent<Module>();
             var systemObject = NewChild(moduleObject, "DemoSystem");
             var system = systemObject.AddComponent<SystemBase>();
 
@@ -112,7 +112,7 @@ namespace Korlo.Editor
         /// <summary>把骨架的引用关系写进序列化字段（避免让用户手拖）。字段名变化会在这里报出来，而不是静默生成半成品。</summary>
         private static bool WireReferences(
             ArchitectureBootstrap bootstrap,
-            ModuleHost module,
+            Module module,
             SystemBase system,
             out string error)
         {

@@ -31,7 +31,7 @@
 Korlo                        (ArchitectureBootstrap)
 ├─ UpdateDispatcher          (UpdateDispatcher)
 └─ Modules
-   └─ DemoModule             (ModuleHost)
+   └─ DemoModule             (Module)
       └─ DemoSystem          (SystemBase)
 ```
 
@@ -42,7 +42,7 @@ Korlo                        (ArchitectureBootstrap)
 
 1. `Korlo` 上的 `ArchitectureBootstrap` → **Replace Component** 换成 `DemoBootstrap`
    （或保留原组件、禁用掉，另加 `DemoBootstrap`；但**一个场景只能有一个启用的装配入口**，否则运行时报错并自我停用）。
-2. `DemoModule` 上的 `ModuleHost` → 换成 `CounterModule`。
+2. `DemoModule` 上的 `Module` → 换成 `CounterModule`。
 3. `DemoSystem` 上的 `SystemBase` → 换成 `CounterSystem`，
    并确认 `CounterModule` 的 **Systems** 列表里仍然是 `CounterSystem`（换组件会断开引用，需要重拖或点列表回收）。
 4. 把 `Samples~/MinimalDemo/GameParams.json` 拖到 `DemoBootstrap` 的 **Game Params Json** 槽位。

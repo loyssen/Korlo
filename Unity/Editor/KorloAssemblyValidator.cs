@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
+using Module = Korlo.Unity.Module;
 using Korlo.Core;
 using Korlo.Unity;
 using UnityEditor;
@@ -43,7 +44,7 @@ namespace Korlo.Editor
             }
 
             var bootstraps = SceneQuery.FindComponents<ArchitectureBootstrap>(scene);
-            var modules = SceneQuery.FindComponents<ModuleHost>(scene);
+            var modules = SceneQuery.FindComponents<Module>(scene);
             var systems = SceneQuery.FindComponents<SystemBase>(scene);
             var controllers = SceneQuery.FindComponents<Controller>(scene);
             var dispatchers = SceneQuery.FindComponents<UpdateDispatcher>(scene);
@@ -61,7 +62,7 @@ namespace Korlo.Editor
         private static void InspectBootstraps(
             Report report,
             ArchitectureBootstrap[] bootstraps,
-            ModuleHost[] modules,
+            Module[] modules,
             UpdateDispatcher[] dispatchers)
         {
             if (bootstraps.Length == 0)
@@ -79,10 +80,10 @@ namespace Korlo.Editor
                     + "第二个入口会在运行期自我停用并报错；请只保留一个，多套架构需求请用 ExposeAsGlobalInterface=false 明确表达。");
             }
 
-            var collected = new HashSet<ModuleHost>();
+            var collected = new HashSet<Module>();
             foreach (var bootstrap in bootstraps)
             {
-                var declared = SceneQuery.ReadSerializedArray<ModuleHost>(bootstrap, "_modules");
+                var declared = SceneQuery.ReadSerializedArray<Module>(bootstrap, "_modules");
                 if (declared == null)
                 {
                     report.Errors.Add($"{Describe(bootstrap)} 读不到模块列表字段 _modules——可能是校验工具与适配层代码版本不一致。");
@@ -135,7 +136,7 @@ namespace Korlo.Editor
         {
             foreach (var bootstrap in bootstraps)
             {
-                var declared = SceneQuery.ReadSerializedArray<ModuleHost>(bootstrap, "_modules");
+                var declared = SceneQuery.ReadSerializedArray<Module>(bootstrap, "_modules");
                 if (declared == null) continue;
 
                 var pool = IndexOfFirst<PawnModule>(declared);
@@ -158,7 +159,7 @@ namespace Korlo.Editor
             }
         }
 
-        private static int IndexOfFirst<T>(ModuleHost[] modules) where T : ModuleHost
+        private static int IndexOfFirst<T>(Module[] modules) where T : Module
         {
             for (var i = 0; i < modules.Length; i++)
             {
@@ -171,7 +172,7 @@ namespace Korlo.Editor
         private static void InspectModules(
             Report report,
             ArchitectureBootstrap[] bootstraps,
-            ModuleHost[] modules,
+            Module[] modules,
             SystemBase[] systems)
         {
             var owners = new Dictionary<SystemBase, string>();
@@ -215,7 +216,7 @@ namespace Korlo.Editor
             }
 
             if (systems.Length > 0 && modules.Length == 0)
-                report.Errors.Add($"场景里有 {systems.Length} 个 SystemBase，却没有 ModuleHost——系统必须由模块收集。");
+                report.Errors.Add($"场景里有 {systems.Length} 个 SystemBase，却没有 Module——系统必须由模块收集。");
 
             if (bootstraps.Length > 1 && modules.Length > 0)
                 report.Infos.Add("多装配入口的场景下，模块归属由各自的模块列表决定；请确认没有跨入口引用同一个模块。");
@@ -260,11 +261,11 @@ namespace Korlo.Editor
                     continue;
                 }
 
-                if (behaviour is IModule && !(behaviour is ModuleHost))
+                if (behaviour is IModule && !(behaviour is Module))
                 {
                     report.Warnings.Add(
-                        $"{Describe(behaviour)} 实现了 IModule，但不是 ModuleHost 派生——"
-                        + "装配入口的模块列表只收 ModuleHost，它不会被注册；请改成继承 ModuleHost。");
+                        $"{Describe(behaviour)} 实现了 IModule，但不是 Module 派生——"
+                        + "装配入口的模块列表只收 Module，它不会被注册；请改成继承 Module。");
                 }
             }
         }
