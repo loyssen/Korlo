@@ -1,7 +1,7 @@
 using Godot;
 using Korlo.Core;
 
-namespace Korlo.Adapter;
+namespace Korlo.Gdt;
 
 /// <summary>
 /// 对象池模块节点（对应 Unity 版 PawnModule）。编排逻辑共用 Core 的

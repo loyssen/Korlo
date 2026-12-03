@@ -1,6 +1,6 @@
 using Korlo.Core;
 
-namespace Korlo.Adapter;
+namespace Korlo.Gdt;
 
 /// <summary>
 /// 玩法系统泛型节点形态——T 为本系统所属玩家数据域（GameplayData 子类，注册为 IData）。

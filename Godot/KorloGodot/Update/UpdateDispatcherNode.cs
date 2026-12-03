@@ -1,7 +1,7 @@
 using Godot;
 using Korlo.Core;
 
-namespace Korlo.Adapter;
+namespace Korlo.Gdt;
 
 /// <summary>
 /// 更新分发节点（MainUpdateDispatcher 的 Godot 形态）：

@@ -1,7 +1,7 @@
 # Godot 适配概念 → Unity 对应物
 
 本文件说明 Unity 适配层（`Runtime/Unity/`，命名空间 `Korlo.Unity`）如何承载 Godot 适配层
-（`KorloGodot/`，命名空间 `Korlo.Adapter`）的职责，以及哪些部分刻意不同、哪些还没做。
+（`KorloGodot/`，命名空间 `Korlo.Gdt`）的职责，以及哪些部分刻意不同、哪些还没做。
 
 依赖方向不变：**Game（业务层） → 适配层（Korlo.Unity） → Korlo.Core**。
 `Runtime/Core/**` 的公共 API 与行为未做任何修改。

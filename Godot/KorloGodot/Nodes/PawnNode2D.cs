@@ -1,8 +1,8 @@
 using Godot;
-using Korlo.Adapter;
+using Korlo.Gdt;
 using Korlo.Core;
 
-namespace Korlo.Adapter;
+namespace Korlo.Gdt;
 
 /// <summary>
 /// 2D 视觉池化节点：ApplyPoolActive 联动 Visible（池内休眠 = 隐藏 + 停进程，

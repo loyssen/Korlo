@@ -1,7 +1,7 @@
 using Godot;
 using Korlo.Core;
 
-namespace Korlo.Adapter;
+namespace Korlo.Gdt;
 
 /// <summary>流程线节点基类（非泛型锚点：流程模块按此收集；泛型形态见 FlowLineNode）。 </summary>
 public abstract partial class FlowLineNodeBase : Node

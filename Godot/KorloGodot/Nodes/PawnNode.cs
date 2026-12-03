@@ -1,7 +1,7 @@
 using Godot;
 using Korlo.Core;
 
-namespace Korlo.Adapter;
+namespace Korlo.Gdt;
 
 /// <summary>
 /// 池化节点契约：任何节点形态（Node/Node2D/Node3D…）实现即可进对象池

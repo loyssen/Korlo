@@ -1,7 +1,7 @@
 using Godot;
 using Korlo.Core;
 
-namespace Korlo.Adapter;
+namespace Korlo.Gdt;
 
 /// <summary>
 /// 特效节点基类（对应 Unity 版 Effect）：经对象池租借（PawnModuleNode 注册工厂，

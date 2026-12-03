@@ -1,6 +1,6 @@
 # Godot 适配层（KorloGodot）
 
-命名空间 `Korlo.Adapter`。本文件是 Godot 侧的**适配细节权威**：组件清单、多工程装配要点、
+命名空间 `Korlo.Gdt`。本文件是 Godot 侧的**适配细节权威**：组件清单、多工程装配要点、
 引擎边界约定。框架的通用分层与规则见 [`../../框架设计文档.md`](../../框架设计文档.md)。
 
 依赖方向：`Godot/Game → Godot/KorloGodot → KorloCore`。本目录不得引用任何游戏类型。

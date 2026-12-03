@@ -1,7 +1,7 @@
 using Godot;
 using Korlo.Core;
 
-namespace Korlo.Adapter;
+namespace Korlo.Gdt;
 
 /// <summary>
 /// 流程模块节点（对应 Unity 版 FlowModule）：收集子级流程线并初始化，
