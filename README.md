@@ -10,7 +10,7 @@
 | `Godot/KorloGodot/` | Godot 4.x 适配 | `Korlo.GodotGame` |
 | `Unity/` | Unity 适配（UPM `com.loyssen.korlo`） | `Korlo.UnityGame` |
 | `Tests/` | 核心单元测试 | — |
-| `Doc/` | 文档体系（策划 / 设计 / 管理 / 数据） | — |
+| `Godot/Doc/` | 文档体系（策划 / 设计 / 管理 / 数据） | — |
 | `框架设计文档.md` | 架构基准 | — |
 
 依赖方向：引擎工程 → 该引擎适配 → `KorloCore`。适配之间互不引用。
@@ -36,16 +36,6 @@ dotnet test  Tests/KorloCore.Tests/KorloCore.Tests.csproj  # 核心单测
 "com.loyssen.korlo": "https://github.com/loyssen/Korlo.git?path=/Unity"
 ```
 
-或 `Window → Package Manager → + → Add package from git URL`。
-
-本地开发改包源码时，指向 `Korlo/Unity`（相对 `Packages/` 目录解析）：
-
-```jsonc
-"com.loyssen.korlo": "file:../../../Korlo/Unity"
-```
-
-`file:` 与嵌入式（复制到 `Packages/com.loyssen.korlo/`）可改源码；git URL 是只读克隆副本。
-
 ### Godot
 
 `KorloCore/` 与 `Godot/KorloGodot/` 放入项目树（如 `addons/korlo/`），游戏 `.csproj` 引用两者：
@@ -59,7 +49,9 @@ Godot 靠向上查找 `project.godot` 定位输出目录，适配层须在项目
 
 ## 数据管线
 
-多维表格 `.duowei` → `data_converter` → JSON + C# 生成类。规范见 `Doc/GameData/AGENTS.md`。
+`.duowei` 是 Obsidian 多维表格插件 **Duowei Table Pro** 的文件格式（商业插件，需自行购买：<https://peyote.info/>）。
+
+流程：`.duowei` → `data_converter` → JSON + C# 生成类。规范见 `Godot/Doc/GameData/AGENTS.md`。
 
 ## 来源与致谢
 

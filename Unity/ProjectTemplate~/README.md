@@ -79,9 +79,8 @@ Hub 认的是「包」不是「目录」：模板包必须满足 `package.json` 
 "com.loyssen.korlo": "file:../../Korlo/Unity"
 ```
 
-注意：`file:` 相对路径的解析基准（项目根目录 vs `Packages/` 目录）**本机未在 Editor 内验证**；
-拿不准就用绝对路径 `"file:/home/loysan/Projects/Unity/korlo-unity"`，
-改完在 Package Manager 的 In Project 列表里确认解析到了本地目录（而不是缓存副本）。
+`file:` 相对路径的解析基准是 `Packages/` 目录，不是项目根。解析结果在 Package Manager 的
+In Project 列表里确认（应指向本地目录，而不是缓存副本）。
 
 用 `file:` 时 Package Manager 不会拷贝内容，直接引用磁盘目录，改代码即生效——
 这正是「本仓库内联调试」想要的行为。
