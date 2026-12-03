@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Korlo.UnityGame
 {
     /// <summary>
-    /// 玩法模块组件（对应核心 <see cref="GameplayModuleBase"/>，即 KFramework 的 Gameplay）。
+    /// 玩法模块组件（对应核心 <see cref="GameplayModuleCore"/>，即 KFramework 的 Gameplay）。
     /// 承载被动玩法数据流：模板/实例数据底座 + 玩法系统宿主。
     /// <para>必须挂在 Pool 之后、Flow 之前——装配校验会检查这个位置约束。</para>
     /// <para>数据灌装经静态口 <see cref="DataFiller"/> 注入（游戏层在装配前注册），

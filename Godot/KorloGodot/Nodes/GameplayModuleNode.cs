@@ -4,7 +4,7 @@ using Korlo.Core;
 namespace Korlo.GodotGame;
 
 /// <summary>
-/// 玩法模块节点形态（对应 Core 的 <see cref="GameplayModuleBase"/>）。
+/// 玩法模块节点形态（对应 Core 的 <see cref="GameplayModuleCore"/>）。
 /// 编排逻辑共用 <see cref="GameplayModuleCore"/>：在"子级系统注册前"（ModuleNode 的
 /// OnBeforeRegisterChildren 编排点）触发灌装与从实例分配。
 /// 数据注册/注销/释放一律经本节点 API（主数据写入口唯一，从实例自动同步）。

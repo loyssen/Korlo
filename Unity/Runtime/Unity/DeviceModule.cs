@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Korlo.UnityGame
 {
     /// <summary>
-    /// 设备模块组件（对应核心 <see cref="DeviceModuleBase"/>，即 KFramework 的 DeviceModule）。
+    /// 设备模块组件（对应核心 <see cref="DeviceModuleCore"/>，即 KFramework 的 DeviceModule）。
     /// 场景里挂实现 <see cref="IDevice"/> 的组件（键鼠/触屏/手柄各自一个），
     /// 模块初始化时按类型登记；每帧推进玩家设备的动作状态。
     /// <para>框架不绑定具体输入后端（Input System / 原生触摸都不依赖）：

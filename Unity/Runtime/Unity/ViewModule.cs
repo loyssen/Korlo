@@ -6,7 +6,7 @@ using UnityEngine;
 namespace Korlo.UnityGame
 {
     /// <summary>
-    /// 视觉模块组件（对应核心 <see cref="ViewModuleBase"/>，即 KFramework 的 ViewModule）。
+    /// 视觉模块组件（对应核心 <see cref="ViewModuleCore"/>，即 KFramework 的 ViewModule）。
     /// 负责视图登记/开合与特效顺序播放；UI 区域扫描由场景显式列表表达（不靠运行期反射找对象）。
     /// </summary>
     public class ViewModule : Module

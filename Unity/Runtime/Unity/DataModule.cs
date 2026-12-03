@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Korlo.UnityGame
 {
     /// <summary>
-    /// 数据模块组件（对应核心 <see cref="DataModuleBase"/>，即 KFramework 的 DataModule）。
+    /// 数据模块组件（对应核心 <see cref="DataModuleCore"/>，即 KFramework 的 DataModule）。
     /// Inspector 里挂实现 IData 的组件；模块初始化时在子级系统注册前进入架构，
     /// 使子系统 OnInit 与条件系统（propertyPath 按类型短名解析）立即可用。
     /// <para>纯 C# 数据对象（AbstractData 子类）走代码入口 Register 登记。</para>

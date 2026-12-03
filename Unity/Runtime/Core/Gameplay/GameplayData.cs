@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 namespace Korlo.Core
 {
@@ -8,7 +8,7 @@ namespace Korlo.Core
     /// 模板（静态出厂数据，InitData/懒灌装填充）与实例（运行时注册/注销）各自独立成字典；
     /// Id 前 4 位仅为数据格式约定，不参与键结构（无 Substring 分配、无双层哈希），按类型枚举走类型索引。
     /// 本容器实例分主从两种角色：
-    /// 主实例 = GameplayModuleBase 自建并持有的数据底座（灌装/注册/注销唯一写入面，公共 API 全量可用）；
+    /// 主实例 = GameplayModuleCore 自建并持有的数据底座（灌装/注册/注销唯一写入面，公共 API 全量可用）；
     /// 从实例 = 模块为每系统分配的查询视图（internal CreateSlave 工厂构建）——类型索引内层容器
     /// 与主实例同引用（共享零拷贝：模板桶=同 List、实例桶=同 Dictionary），模板扁平字典由模块按
     /// 系统声明类型（含子类）过滤同步推送（internal SyncTemplate 口，条目=同 ActorData 引用，
@@ -112,7 +112,7 @@ namespace Korlo.Core
             {
                 if (_isSlave)
                 {
-                    KorloLog.Error("[GameplayData] 从实例不支持实例按 Id 查询（DataDict 约定为空；实例按 Id 查询仅主实例支持，经 GameplayModuleBase Data/API）");
+                    KorloLog.Error("[GameplayData] 从实例不支持实例按 Id 查询（DataDict 约定为空；实例按 Id 查询仅主实例支持，经 GameplayModuleCore Data/API）");
                     return null;
                 }
 
@@ -164,7 +164,7 @@ namespace Korlo.Core
 
         /// <summary>
         /// 注销单个模板（同步移出模板类型索引；从实例拒绝写入）。
-        /// 供 GameplayModuleBase 的 UnregisterTemplate 转发（与 UnregisterInstance 语义对齐）。
+        /// 供 GameplayModuleCore 的 UnregisterTemplate 转发（与 UnregisterInstance 语义对齐）。
         /// </summary>
         /// <returns>true = 注销成功；false = 键不存在</returns>
         public bool UnregisterTemplate(string id)
@@ -266,7 +266,7 @@ namespace Korlo.Core
         /// 释放指定类型的模板数据（玩法退场/数据卸载；从实例拒绝调用——会清空共享索引列表）。
         /// 安全约束：实例中仍存在该类型（含子类）的运行时实例（场上活物体）时拒绝释放并告警——
         /// 先回收物体（实例注销）再释放；释放后懒灌装标记复位，可 EnsureLoaded 重灌。
-        /// 主实例侧释放一律建议经 GameplayModuleBase 的 TryRelease 包装（转发本口并
+        /// 主实例侧释放一律建议经 GameplayModuleCore 的 TryRelease 包装（转发本口并
         /// 同步推送各从实例扁平字典移除）；直调本口无从实例同步，仅限确认无从实例时使用。
         /// </summary>
         /// <returns>true = 已释放（或本就无该类型模板）；false = 拒绝（存在活实例）</returns>
@@ -312,7 +312,7 @@ namespace Korlo.Core
         // ══════════ 类型索引分配访问（internal，索引引用分配用）══════════
 
         /// <summary>
-        /// 取或建指定类型的模板索引列表（internal：GameplayModuleBase 在主实例上分配从实例索引引用用）。
+        /// 取或建指定类型的模板索引列表（internal：GameplayModuleCore 在主实例上分配从实例索引引用用）。
         /// 返回主索引中该类型内层列表的引用——类型尚无数据时预建占位空列表，后续灌装/注册
         /// （AddToTemplateIndex）复用同一列表对象，共享该引用的从实例即时可见新增数据（同引用无同步）。
         /// </summary>
@@ -342,10 +342,10 @@ namespace Korlo.Core
             return dict;
         }
 
-        // ══════════ 从实例构建与同步（internal，GameplayModuleBase 专用）══════════
+        // ══════════ 从实例构建与同步（internal，GameplayModuleCore 专用）══════════
 
         /// <summary>
-        /// 从实例工厂（internal：GameplayModuleBase 为每系统分配从实例用）。
+        /// 从实例工厂（internal：GameplayModuleCore 为每系统分配从实例用）。
         /// 从实例 = 系统级查询视图：模板索引经 AssignTemplateTypeIndex 填入主实例内层列表引用
         /// （声明类型 + SyncTemplate 口按可见数据补挂的具体子类类型），模板扁平字典经 SyncTemplate
         /// 按声明类型（含子类）过滤同步；实例索引经 AssignInstanceTypeIndex 填入主实例内层字典
@@ -403,14 +403,14 @@ namespace Korlo.Core
         /// <summary>
         /// 从实例写拒绝检查：从实例是模块同步的只读查询视图——直写会绕过主实例（主从分叉），
         /// 且会污染共享的类型索引内层列表（主实例与其他从实例随之串档）。
-        /// 数据注册/注销一律经 GameplayModuleBase API，由模块转发主实例并同步推送各从实例。
+        /// 数据注册/注销一律经 GameplayModuleCore API，由模块转发主实例并同步推送各从实例。
         /// </summary>
         /// <param name="api">被拒绝的写入口名（日志定位用）</param>
         /// <returns>true = 本实例为从实例且写已被拒绝；false = 主实例，允许写</returns>
         private bool RejectSlaveWrite(string api)
         {
             if (!_isSlave) return false;
-            KorloLog.Error($"[GameplayData] 从实例不允许直接调用 {api}（数据注册/注销一律经 GameplayModuleBase API，由模块同步主从）");
+            KorloLog.Error($"[GameplayData] 从实例不允许直接调用 {api}（数据注册/注销一律经 GameplayModuleCore API，由模块同步主从）");
             return true;
         }
 

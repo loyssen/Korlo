@@ -54,7 +54,7 @@ namespace Korlo.Core
 
         /// <summary>
         /// 子级系统注册前的编排点（默认空）。此时系统已收集但尚未注册进架构（未触发其 OnInit）——
-        /// 需要为子系统预备数据/视图的模块（如 GameplayModuleBase 的灌装与从实例分配）在此完成，
+        /// 需要为子系统预备数据/视图的模块（如 GameplayModuleCore 的灌装与从实例分配）在此完成，
         /// 使子系统 OnInit 内即可安全取用。
         /// </summary>
         protected virtual void OnBeforeRegisterChildren(IArchitecture architecture) { }

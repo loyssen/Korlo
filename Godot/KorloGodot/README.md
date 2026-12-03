@@ -25,7 +25,7 @@
 | `ControllerNode`                            | 表现层节点基类（IController 全量能力，走 `Architecture.Interface`）                                                                                                     |
 | `SystemNode` / `ModuleNode`                 | 系统/模块 Node 形态；模块 `_Ready` 按场景树顺序收集后代 SystemNode（嵌套模块子树除外）；`OnBeforeRegisterChildren` 编排点与 Core 对等                                   |
 | `GameplaySystemNode` / `<T>`                | 玩法系统节点形态（实现 `IGameplaySystem`；泛型版 OnInit 密封防覆盖丢绑定）                                                                                              |
-| `GameplayModuleNode`                        | 玩法模块节点形态（组合 `GameplayModuleCore`，与 Core 的 GameplayModuleBase 共用同一逻辑核）                                                                             |
+| `GameplayModuleNode`                        | 玩法模块节点形态（组合 `GameplayModuleCore`，与 Core 的 GameplayModuleCore 共用同一逻辑核）                                                                             |
 | `UpdateDispatcherNode`                      | 逐帧分发（合并委托；LateUpdate 经高 `process_priority` 子节点同帧末尾驱动）                                                                                             |
 | `FlowModuleNode`                            | 流程模块：收集子级流程线并初始化；类型聚合 GetFlowlines<T>（同类型多条并存——每玩家一条；注册在模块自有类型表而非架构容器）                                              |
 | `FlowLineNode<TState>` / `<TState,TActor>`  | 流程线节点：收集子级状态构建状态机（§8.3 转换双轨制），\_Process 自驱动；Actor 版以玩法主体为上下文（主体经 ActorPath 或子树自动解析）                                  |

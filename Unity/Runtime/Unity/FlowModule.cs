@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Korlo.UnityGame
 {
     /// <summary>
-    /// 流程模块组件（对应核心 <see cref="FlowModuleBase"/>，即 KFramework 的 FlowModule）。
+    /// 流程模块组件（对应核心 <see cref="FlowModuleCore"/>，即 KFramework 的 FlowModule）。
     /// 容纳多条流程线（场景流程 + 每个玩家的游戏流程），三路驱动由本组件的
     /// Update / LateUpdate / FixedUpdate 统一转发。
     /// <para>流程线由游戏层构造并挂入（状态枚举各不同，无法在 Inspector 里序列化）。</para>

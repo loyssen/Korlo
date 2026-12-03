@@ -32,7 +32,7 @@ public class DemoGameDomain : GameplayData
         InitialSceneLength = parameters.Get<float>("场景-长度");
         base.OnDataInit();
 
-		GameplayModuleBase.DataFiller += data =>
+		GameplayModuleCore.DataFiller += data =>
 		{
 			// 懒灌装：按系统声明按需加载（EnsureLoaded 驱动）
 			data.RegisterLazyFill<FishData>(() =>

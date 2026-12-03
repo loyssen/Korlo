@@ -3,7 +3,7 @@ namespace Korlo.Core
 {
 
     /// <summary>
-    /// 玩法系统非泛型基类——GameplayModuleBase 的枚举/校验/分发点：
+    /// 玩法系统非泛型基类——GameplayModuleCore 的枚举/校验/分发点：
     /// 壳经本类统一收集子系统的数据声明（UsedActorTypes），并在系统注册进模块时（分配时机早于
     /// 子系统 OnInit——Korlo 消解了 0.4.0 的时序陷阱）为其分配从实例
     /// <see cref="DataView"/>（注册即分配，注销即释放）：
@@ -21,7 +21,7 @@ namespace Korlo.Core
 
         /// <summary>
         /// 本系统消费的物体数据类型声明（数据依赖面）：
-        /// GameplayModuleBase 壳据此执行按需灌装（EnsureLoaded）与启动期就绪校验，
+        /// GameplayModuleCore 壳据此执行按需灌装（EnsureLoaded）与启动期就绪校验，
         /// 并按声明为本系统分配从实例（索引与扁平字典均仅含声明类型及其子类，声明外类型对系统不可见）；
         /// 空数组 = 不依赖注册表（纯玩家数据玩法）。
         /// </summary>
@@ -49,7 +49,7 @@ namespace Korlo.Core
                 if (_dataView == null && !_warnedDataViewMissing)
                 {
                     _warnedDataViewMissing = true;
-                    KorloLog.Warning($"[GameplaySystem] {GetType().Name} 的 DataView 未分配（注册进 GameplayModuleBase 后由壳按 UsedActorTypes 分配），取数被拒绝");
+                    KorloLog.Warning($"[GameplaySystem] {GetType().Name} 的 DataView 未分配（注册进 GameplayModuleCore 后由壳按 UsedActorTypes 分配），取数被拒绝");
                 }
 
                 return _dataView;

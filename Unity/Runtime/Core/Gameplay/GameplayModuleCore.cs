@@ -6,10 +6,10 @@ namespace Korlo.Core
 
     /// <summary>
     /// 玩法模块逻辑核——玩法系统宿主与模板/实例数据底座的全部编排逻辑，与宿主形态无关。
-    /// 两种宿主共用：纯 C# 的 <see cref="GameplayModuleBase"/>（经 ModuleBase）与引擎适配层的
+    /// 两种宿主共用：纯 C# 的 <see cref="GameplayModuleCore"/>（经 ModuleBase）与引擎适配层的
     /// 节点形态（如 Korlo.GodotGame 的 GameplayModuleNode）。宿主负责收集子系统并在"子级系统注册前"
     /// 的编排点调用 <see cref="Initialize"/>（时序语义见框架设计文档 §9.1 的陷阱消解）。
-    /// 详细语义见 <see cref="GameplayModuleBase"/> 的类注释（逻辑在此核内实现）。
+    /// 详细语义见 <see cref="GameplayModuleCore"/> 的类注释（逻辑在此核内实现）。
     /// </summary>
     public class GameplayModuleCore
     {
@@ -61,7 +61,7 @@ namespace Korlo.Core
             }
             else
             {
-                KorloLog.Warning("[GameplayModule] 数据灌装委托未注册（需在模块初始化前经游戏层 GameplayModuleBase.DataFiller 注册，主数据当前为空，校验将报缺数据）");
+                KorloLog.Warning("[GameplayModule] 数据灌装委托未注册（需在模块初始化前经游戏层 GameplayModuleCore.DataFiller 注册，主数据当前为空，校验将报缺数据）");
             }
 
             CollectAndAssign();
@@ -151,7 +151,7 @@ namespace Korlo.Core
         // ══════════ 系统从实例分配与校验（注册即分配）══════════
 
         /// <summary>
-        /// 收集子系统并执行数据就绪校验 + 分配从实例（语义详见 GameplayModuleBase 类注释）。
+        /// 收集子系统并执行数据就绪校验 + 分配从实例（语义详见 GameplayModuleCore 类注释）。
         /// 玩法激活集变化（如小游戏上线/退场）后可再次调用（Recollect，重建从实例，旧实例整体丢弃）。
         /// </summary>
         public void CollectAndAssign()
