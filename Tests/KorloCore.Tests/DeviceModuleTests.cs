@@ -143,13 +143,13 @@ public class DeviceModuleCoreTests
     public void Player_IsCreatedOncePerId_AndTicked()
     {
         var core = new DeviceModuleCore();
-        var p1 = core.Player("p1");
+        var p1 = core.Player(0);
 
         p1.SetButton("Confirm", true);
         core.Tick(0.016f);
 
-        Assert.Same(p1, core.Player("p1"));
-        Assert.True(core.Player("p1").Button("Confirm").Held);
-        Assert.False(core.Player("p2").Button("Confirm").Held);
+        Assert.Same(p1, core.Player(0));
+        Assert.True(core.Player(0).Button("Confirm").Held);
+        Assert.False(core.Player(1).Button("Confirm").Held);
     }
 }

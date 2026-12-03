@@ -21,7 +21,7 @@ namespace Korlo.Unity
         public DeviceModuleCore Devices { get; } = new();
 
         /// <summary>取玩家设备包装器（动作名 → 三态/轴值）。</summary>
-        public PlayerDevice Player(string playerId = "p1") => Devices.Player(playerId);
+        public PlayerDevice Player(int playerId = 0) => Devices.Player(playerId);
 
         protected override void OnInit()
         {

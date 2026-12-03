@@ -41,7 +41,7 @@ Hub 认的是「包」不是「目录」：模板包必须满足 `package.json` 
   "unity": "2022.3",
   "description": "Korlo 分层框架的 Unity 起步项目。",
   "dependencies": {
-    "com.loyssen.korlo": "https://github.com/loyssen/korlo-unity.git"
+    "com.loyssen.korlo": "https://github.com/loyssen/Korlo.git?path=/Unity"
   }
 }
 ```
@@ -68,7 +68,7 @@ Hub 认的是「包」不是「目录」：模板包必须满足 `package.json` 
 `manifest.json` 默认写 git URL（供新项目使用）：
 
 ```json
-"com.loyssen.korlo": "https://github.com/loyssen/korlo-unity.git"
+"com.loyssen.korlo": "https://github.com/loyssen/Korlo.git?path=/Unity"
 ```
 
 需要锁版本就补分支或标签：`"...korlo-unity.git#v0.1.0"`。前提是该 URL 已发布并且机器上装了 git。
@@ -76,7 +76,7 @@ Hub 认的是「包」不是「目录」：模板包必须满足 `package.json` 
 **在本仓库内调试**（改适配层代码就要立刻见效）时改成相对路径：
 
 ```json
-"com.loyssen.korlo": "file:../../korlo-unity"
+"com.loyssen.korlo": "file:../../Korlo/Unity"
 ```
 
 注意：`file:` 相对路径的解析基准（项目根目录 vs `Packages/` 目录）**本机未在 Editor 内验证**；

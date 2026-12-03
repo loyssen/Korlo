@@ -1,4 +1,4 @@
-# AGENTS.md — korlo-unity 协作总纲
+# AGENTS.md — Korlo Unity 适配协作总纲
 
 本仓库是 **Korlo 游戏框架的 Unity 适配版**（UPM 包 + 项目模板）。
 上游 Godot 版在 `~/Projects/Godot/Demo/Korlo`，其 `AGENTS.md` 与

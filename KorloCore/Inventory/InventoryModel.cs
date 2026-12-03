@@ -87,19 +87,15 @@ public abstract class InventorySystemBase : AbstractSystem
         Model.Assign(pawn, config);
         var inventory = Model.Get(pawn);
 
-        inventory.SlotChanged += (slot, item) =>
-        {
-            if (item != null)
-            {
-                this.SendEvent(new ItemAddedEvent
-                {
-                    Pawn = pawn, Slot = slot, Item = item, Count = item.Count,
-                });
-                return;
-            }
+        // 精确事件转发：SlotChanged 只是「栏位变了」，不区分放入/移出/移动，不能拿来当业务事件。
+        inventory.ItemAdded += (slot, item, count) =>
+            this.SendEvent(new ItemAddedEvent { Pawn = pawn, Slot = slot, Item = item, Count = count });
 
-            this.SendEvent(new ItemRemovedEvent { Pawn = pawn, ItemName = string.Empty, Count = 0 });
-        };
+        inventory.ItemRemoved += (slot, itemName, count) =>
+            this.SendEvent(new ItemRemovedEvent { Pawn = pawn, ItemName = itemName, Count = count });
+
+        inventory.ItemMoved += (from, to) =>
+            this.SendEvent(new ItemMovedEvent { Pawn = pawn, From = from, To = to });
 
         inventory.Overflow += (item, overflow) =>
             this.SendEvent(new InventoryFullEvent { Pawn = pawn, Item = item, Overflow = overflow });

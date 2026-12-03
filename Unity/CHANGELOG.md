@@ -1,6 +1,6 @@
 # Changelog
 
-本文件记录 korlo-unity（Unity 适配版）的变更。版本号遵循 SemVer。
+本文件记录 Korlo Unity 适配（UPM 包 com.loyssen.korlo）的变更。版本号遵循 SemVer。
 
 ## [0.2.0] — 2026-11-30
 

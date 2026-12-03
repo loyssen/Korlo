@@ -27,13 +27,13 @@ Korlo 仓库的 **Unity 适配目录**：一个 Unity Package Manager（UPM）�
 `Window → Package Manager → + → Add package from git URL`：
 
 ```
-https://github.com/loyssen/korlo-unity.git
+https://github.com/loyssen/Korlo.git?path=/Unity
 ```
 
 或写进 `Packages/manifest.json`：
 
 ```json
-{ "dependencies": { "com.loyssen.korlo": "https://github.com/loyssen/korlo-unity.git" } }
+{ "dependencies": { "com.loyssen.korlo": "https://github.com/loyssen/Korlo.git?path=/Unity" } }
 ```
 
 需要 Unity **2022.3 LTS 或更高**（本包按 C# 9 / .NET Standard 2.1 编译）。

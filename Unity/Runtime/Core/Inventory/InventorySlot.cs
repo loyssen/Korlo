@@ -72,8 +72,17 @@ namespace Korlo.Core
         private readonly ItemData?[] _slots;
         private readonly InventoryConfig _config;
 
-        /// <summary>栏位变化（下标, 当前内容或 null）。</summary>
+        /// <summary>栏位变化（下标, 当前内容或 null）。UI 刷新用，不区分语义。</summary>
         public event Action<int, ItemData?>? SlotChanged;
+
+        /// <summary>物品放入（下标, 该栏位物品, 本次实际放入数量）。堆叠合并与占用空栏位都算放入。</summary>
+        public event Action<int, ItemData, int>? ItemAdded;
+
+        /// <summary>物品移出（下标, 物品名, 本次实际移出数量）。</summary>
+        public event Action<int, string, int>? ItemRemoved;
+
+        /// <summary>栏位间移动（来源下标, 目标下标）。</summary>
+        public event Action<int, int>? ItemMoved;
 
         /// <summary>满仓且未能放下。</summary>
         public event Action<ItemData, int>? Overflow;
@@ -143,6 +152,7 @@ namespace Korlo.Core
                 _slots[i] = item.Prototype.CreateInstance(placed);
                 remaining -= placed;
                 SlotChanged?.Invoke(i, _slots[i]);
+                ItemAdded?.Invoke(i, _slots[i]!, placed);
             }
 
             var added = item.Count - remaining;
@@ -160,6 +170,7 @@ namespace Korlo.Core
             var merged = Math.Min(space, available);
             slot.Count += merged;
             SlotChanged?.Invoke(index, slot);
+            ItemAdded?.Invoke(index, slot, merged);
             return merged;
         }
 
@@ -181,6 +192,7 @@ namespace Korlo.Core
 
                 if (slot.Count == 0) _slots[i] = null;
                 SlotChanged?.Invoke(i, _slots[i]);
+                ItemRemoved?.Invoke(i, itemName, taken);
             }
 
             return count - remaining;
@@ -205,6 +217,7 @@ namespace Korlo.Core
             _slots[to] = source;
             SlotChanged?.Invoke(from, _slots[from]);
             SlotChanged?.Invoke(to, _slots[to]);
+            ItemMoved?.Invoke(from, to);
         }
 
         /// <summary>拆分：从某栏位取出指定数量，生成新实例（原栏位不足则返回 null）。</summary>
@@ -216,10 +229,12 @@ namespace Korlo.Core
             var slot = _slots[index];
             if (slot == null || slot.Count < count) return null;
 
+            var itemName = slot.Name;
             slot.Count -= count;
             var split = slot.Prototype.CreateInstance(count);
             if (slot.Count == 0) _slots[index] = null;
             SlotChanged?.Invoke(index, _slots[index]);
+            ItemRemoved?.Invoke(index, itemName, count);
             return split;
         }
 

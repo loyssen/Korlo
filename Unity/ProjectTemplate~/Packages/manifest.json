@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "com.loyssen.korlo": "https://github.com/loyssen/korlo-unity.git",
+    "com.loyssen.korlo": "https://github.com/loyssen/Korlo.git?path=/Unity",
     "com.unity.ide.visualstudio": "2.0.22",
     "com.unity.test-framework": "1.1.33",
     "com.unity.ugui": "1.0.0",

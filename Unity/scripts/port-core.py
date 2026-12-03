@@ -27,7 +27,8 @@ MANUAL_MARKERS = [
 ]
 
 USING_RULES = [
-    ("using System;", re.compile(r"\b(Action|Func<|\w*Exception|IDisposable|IEquatable<|Array\.|Math\.|StringComparison|DateTime|TimeSpan|Guid|EventArgs|EventHandler|Enum)\b")),
+    # 注意：DeviceType/GameplayData 这类复合名不能命中，用后顾断言排除「前面是字母」的情况
+    ("using System;", re.compile(r"\b(Action|Func<|\w*Exception|IDisposable|IEquatable<|Array\.|Math\.|StringComparison|DateTime|TimeSpan|Guid|EventArgs|EventHandler)\b|(?<![A-Za-z])Type\b|(?<![A-Za-z])Enum\b")),
     ("using System.Collections.Generic;", re.compile(r"\b(List<|Dictionary<|IEnumerable<|IReadOnlyList<|IReadOnlyDictionary<|HashSet<|Queue<|Stack<|KeyValuePair<)[^>]*>")),
     ("using System.Linq;", re.compile(r"\.(Select|Where|ToArray|ToList|Any|All|Count|First|FirstOrDefault|OrderBy|Distinct)\s*\(")),
 ]
@@ -52,7 +53,7 @@ def split_namespace(text):
         body = after[:idx] + after[idx + 1:]
         return before, m.group(1), body, "block"
 
-    raise SystemExit("找不到 namespace 声明")
+    raise ManualPortRequired("无 namespace 声明（如 AssemblyInfo）")
 
 
 def dedent(text):
@@ -99,10 +100,14 @@ def to_upstream(src):
     return (head + "\n\n" if head else "") + f"namespace {name};\n\n{body}\n"
 
 
+class ManualPortRequired(Exception):
+    """该文件含上游专有 API，必须人工移植；调用方跳过它而不是中止整批。"""
+
+
 def check_manual(src):
     for marker in MANUAL_MARKERS:
         if marker in src:
-            raise SystemExit(f"该文件含 {marker}，须人工移植（不做机械转换）。")
+            raise ManualPortRequired(marker)
 
 
 def main():
@@ -115,13 +120,19 @@ def main():
         raise SystemExit(f"源目录不存在：{src_dir}")
 
     changed = 0
+    skipped = 0
     for src in sorted(src_dir.rglob("*.cs")):
         if any(part in {"bin", "obj"} for part in src.parts):
             continue
         rel = src.relative_to(src_dir)
         dst = dst_dir / rel
         text = src.read_text(encoding="utf-8-sig")
-        out = to_unity(text) if mode == "to-unity" else to_upstream(text)
+        try:
+            out = to_unity(text) if mode == "to-unity" else to_upstream(text)
+        except ManualPortRequired as exc:
+            print(f"跳过（需人工移植，含 {exc}）：{rel}")
+            skipped += 1
+            continue
         if dst.exists() and dst.read_text(encoding="utf-8-sig") == out:
             continue
         dst.parent.mkdir(parents=True, exist_ok=True)
@@ -129,7 +140,7 @@ def main():
         print(f"{mode}: {rel}")
         changed += 1
 
-    print(f"完成：{changed} 个文件")
+    print(f"完成：{changed} 个文件已同步，{skipped} 个需人工移植（已跳过）")
     return 0
 
 

@@ -12,7 +12,8 @@ namespace Korlo.Core;
 public class DeviceModuleCore
 {
     private readonly Dictionary<DeviceType, IDevice> _devices = new();
-    private readonly Dictionary<string, PlayerDevice> _players = new(StringComparer.Ordinal);
+    // 玩家标识统一用 int（0 = 全局/默认座位），与 ViewModuleCore 的 playerId 语义一致
+    private readonly Dictionary<int, PlayerDevice> _players = new();
     private readonly HashSet<DeviceType> _required = new();
 
     /// <summary>声明一类设备需求（由输入系统在初始化时登记）。</summary>
@@ -33,10 +34,9 @@ public class DeviceModuleCore
     /// <summary>取设备（未注册返回 null——调用方须自行处理缺失，不做默认值兜底）。</summary>
     public IDevice? Get(DeviceType type) => _devices.TryGetValue(type, out var device) ? device : null;
 
-    /// <summary>取玩家设备包装器（首次访问创建）。</summary>
-    public PlayerDevice Player(string playerId = "p1")
+    /// <summary>取玩家设备包装器（首次访问创建；0 = 全局/默认座位）。</summary>
+    public PlayerDevice Player(int playerId = 0)
     {
-        if (playerId == null) throw new ArgumentNullException(nameof(playerId));
         if (_players.TryGetValue(playerId, out var device)) return device;
         device = new PlayerDevice();
         _players[playerId] = device;
