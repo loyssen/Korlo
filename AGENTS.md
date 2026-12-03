@@ -78,16 +78,16 @@ python Godot/Scripts/gate.py                                # 全量门禁（构
 
 ### 分支模型
 
-| 分支                                | 从      | 合到           | 命名示例                        | 规则                                                                                         |
-| ----------------------------------- | ------- | -------------- | ------------------------------- | -------------------------------------------------------------------------------------------- |
-| `main`                              | —       | —              | main                            | **发布线**：每个 commit 都可发布；只接受 release/hotfix 合入；不 force push / 不 rebase 历史 |
-| `dev`                               | main    | —              | develop                         | **开发集成线**：日常合并目标；门禁全绿才进                                                   |
-| `feat/*`                            | develop | develop        | `feature/kill-reward-two-stage` | 新功能                                                                                       |
-| `fix/*`                             | develop | develop        | `fix/gameover-view-missing`     | 缺陷修复                                                                                     |
-| `refactor/*` / `docs/*` / `chore/*` | develop | develop        | `refactor/move-core`            | 重构 / 文档 / 杂务（构建·工具·依赖）                                                         |
-| `exp/*`                             | develop | （可弃）       | `experiment/damage-algo`        | **研发试验田**：允许门禁红、允许烂尾；结论必须写回任务笔记                                   |
-| `release/<版本>`                    | develop | main + develop | `release/v0.5`                  | **发布预备**：只做版本收尾；完成 = 合 main 打 tag + 回合 develop                             |
-| `hotfix/*`                          | main    | main + develop | `hotfix/score-overflow`         | **线上紧急修复**：完成 = 合 main 补 tag + 回合 develop                                       |
+| 分支 | 从 | 合到 | 命名示例 | 规则 |
+| --- | --- | --- | --- | --- |
+| `main` | — | — | main | **发布线**：每个 commit 都可发布；只接受 release/hotfix 合入；不 force push / 不 rebase 历史 |
+| `dev` | main | — | dev | **开发集成线**：日常合并目标；门禁全绿才进 |
+| `feat/*` | dev | dev | `feat/kill-reward-two-stage` | 新功能 |
+| `fix/*` | dev | dev | `fix/gameover-view-missing` | 缺陷修复 |
+| `refactor/*` / `docs/*` / `chore/*` | dev | dev | `refactor/move-core` | 重构 / 文档 / 杂务（构建·工具·依赖） |
+| `exp/*` | dev | （可弃） | `exp/damage-algo` | **研发试验田**：允许门禁红、允许烂尾；结论必须写回任务笔记 |
+| `release/<版本>` | dev | main + dev | `release/v0.5` | **发布预备**：只做版本收尾；完成 = 合 main 打 tag + 回合 dev |
+| `hotfix/*` | main | main + dev | `hotfix/score-overflow` | **线上紧急修复**：完成 = 合 main 补 tag + 回合 dev |
 
 ### 提交规范
 
@@ -98,9 +98,9 @@ python Godot/Scripts/gate.py                                # 全量门禁（构
 ### 发布流程
 
 1. **研发**：`experiment/*` 验证方向，结论写任务笔记后分支可弃。
-2. **开发**：任务分支实现 → 门禁全绿 → 合 `develop`；develop 常绿随时可发布。
-3. **发布**：里程碑到点 → 从 develop 拉 `release/<版本>` 收尾 → 合 `main` + 打 tag
-   （`v<主>.<次>-<里程碑名>`）→ 回合 develop。**tag 由负责人确认**（AI 可提议不代打）；
+2. **开发**：任务分支实现 → 门禁全绿 → 合 `dev`；dev 常绿随时可发布。
+3. **发布**：里程碑到点 → 从 dev 拉 `release/<版本>` 收尾 → 合 `main` + 打 tag
+   （`v<主>.<次>-<里程碑名>`）→ 回合 dev。**tag 由负责人确认**（AI 可提议不代打）；
    框架行为破坏性变更主版本号 +1。
 
 ## AI 会话行为规范
@@ -157,8 +157,8 @@ AGENTS.md 管长期约定；SKILL.md 管可复用方法；任务笔记管当前�
 
 ## AI 会话工作法
 
-1. 在 `Godot/Doc/GameManager/任务/` 用现有模板建任务笔记（`type/status/requester/start/depends`），从 `develop` 拉对应前缀的任务分支。
+1. 在 `Godot/Doc/GameManager/任务/` 用现有模板建任务笔记（`type/status/requester/start/depends`），从 `dev` 拉对应前缀的任务分支。
 2. 按设计与本约定实现并自测；试验分支允许门禁红，结论如实记录。
 3. 跑 `python Godot/Scripts/gate.py`（文档、工具、导出、构建、单测、冒烟），看完整结果。
-4. 门禁通过后用 `--no-ff` 合入本地 `develop`。
+4. 门禁通过后用 `--no-ff` 合入本地 `dev`。
 5. 交付范围内的事情做完才把任务 `status: done`，并记录产物与验证；行为变更同步框架宪法；剩余工作转后续任务。里程碑 tag 向负责人提议，不代打。
